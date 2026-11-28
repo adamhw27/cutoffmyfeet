@@ -757,6 +757,13 @@
   .pcx-done h1 { font-size: 34px; margin: 0 0 8px; } .pcx-done p { color: #5d6b78; font-size: 16px; margin: 0 0 6px; }
   .pcx-done .ph { margin-top: 22px; }
   .fadein { animation: fadein .5s ease-out; } @keyframes fadein { from { opacity: 0; transform: translateY(8px); } }
+  #dtref { background: #000; }
+  #dtref .dtc { position: absolute; inset: 6% 5%; display: flex; gap: 18px; }
+  #dtref figure { margin: 0; display: flex; flex-direction: column; min-height: 0; }
+  #dtref .big { flex: 1.45; } #dtref .col { flex: 1; display: flex; flex-direction: column; gap: 18px; } #dtref .col figure { flex: 1; }
+  #dtref img { flex: 1; min-height: 0; width: 100%; object-fit: cover; display: block; }
+  #dtref figcaption { font: italic 12px Georgia, serif; color: #8a8a8a; text-align: right; margin-top: 5px; min-height: 14px; }
+  #dtref.on .dtc { animation: dtfade 1.2s ease-out; } @keyframes dtfade { from { opacity: 0; } }
   /* rehearsal overlay (press D) */
   #hud { position: fixed; right: 8px; bottom: 8px; z-index: 99; background: rgba(0,0,0,.7); color: #0f0; font: 12px "Courier New", monospace; padding: 6px 8px; display: none; pointer-events: none; white-space: pre; }
   #hud.on { display: block; }
@@ -827,6 +834,10 @@
   <div id="dt" class="scr">
     <div class="room"><div class="dtitle">DINNERTIME</div></div>
   </div>
+  <div id="dtref" class="scr"><div class="dtc">
+    <figure class="big"><img src="img/dt1.jpg" alt=""><figcaption>Bonafont "Aligérate" (2023)</figcaption></figure>
+    <div class="col"><figure><img src="img/dt2.jpg" alt=""><figcaption></figcaption></figure><figure><img src="img/dt3.jpg" alt=""><figcaption></figcaption></figure></div>
+  </div></div>
   <div id="pc" class="scr"><div class="mb">
     <div class="mbtop"><div class="dots"><i></i><i></i><i></i></div><div class="mtab"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#123b2f"/><path d="M13 27c4-1 7-4 9-8 1-2 3-3 5-3 2 0 3 1 4 2l3-1-2 3c0 5-4 9-10 10l-4 4-1-4c-2 0-3-1-4-3z" fill="#fff"/></svg>Careers | Paloma County</div></div>
     <div class="mbar"><span class="nav">&larr;&rarr;&#8635;</span><div class="omni">&#128274; <span id="pcurl"></span></div></div>
@@ -1042,6 +1053,7 @@ const STEPS = [];
   add(tab('nl', 'nl', 0), 'page', 'character 1');
   add(tab('nl', 'nl', 1), 'page', 'character 2');
   add(tab('cl', 'cl', 0), 'page', 'Josh & Tim (cityslist)');
+  add(tab('cmf', 'cmf', 'home'), 'page', 'back to homepage');
   add(tab('cmf', 'cmf', 'funding'), 'page', 'funding');
   add(tab('bb', 'bb', 0), 'page', 'cameras');
   add(tab('cmf', 'cmf', 'home'), 'page', 'back to cutoffmyfeet');
@@ -1052,13 +1064,14 @@ const STEPS = [];
   add({ pc: 'nda' }, 'pc', 'NDA');
   add({ pc: 'ndaBottom' }, 'scroll', 'NDA: zoom to bottom');
   add({ pc: 'signed' }, 'sign', 'NDA: auto-sign, next page');
+  add({ screen: 'dtref' }, 'dtref', 'DINNERTIME: reference images');
 })();
 
 /* ================= RENDERING ================= */
 let step = 0, gen = 0;
 const wait = (ms, g) => new Promise(r => setTimeout(() => r(g === gen), ms));
 const $ = id => document.getElementById(id);
-function showScreen(name) { ['login', 'title', 'desktop', 'crash', 'black', 'dt', 'pc'].forEach(s => $(s).classList.toggle('on', s === name)); }
+function showScreen(name) { ['login', 'title', 'desktop', 'crash', 'black', 'dt', 'pc', 'dtref'].forEach(s => $(s).classList.toggle('on', s === name)); }
 function setField(id, text, focus) { const f = $(id); f.querySelector('span').textContent = text; f.classList.toggle('focus', !!focus); }
 
 async function typeInto(id, text, g) {
@@ -1316,8 +1329,7 @@ function pcNda() {
 }
 function pcDone() {
   return pcHead() + `<div class="pcx-done fadein"><div><div class="ok">&#10003;</div><h1>Agreement signed.</h1>
-    <p>Thank you, ${PC_SIGNER}. Your onboarding begins tonight.</p><p>Report to the Lower Level of City Hall at 9:00 PM. Ask for Roger.</p>
-    ${IMG('dinnertime_next.jpg', 'next page: coming soon', 520, 220)}</div></div>`;
+    <p>Thank you, ${PC_SIGNER}. Your onboarding begins tonight.</p></div></div>`;
 }
 function pcRender(st, a, g) {
   const page = st.pc === 'home' ? 'home' : st.pc === 'signed' ? (a === 'sign' ? 'nda' : 'done') : 'nda';
