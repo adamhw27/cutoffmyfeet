@@ -603,6 +603,7 @@
   .cl ul { margin: 6px 0 12px 20px; padding: 0; }
   .cl .clpost { border-bottom: 1px solid #ddd; padding-bottom: 6px; margin-bottom: 8px; }
   .cl .clpost h2 { font-size: 18px; margin: 4px 0 2px; } .cl .clpost .meta { margin-bottom: 8px; } .cl .clpost p { margin: 0 0 6px; } .cl .clpost ul { margin: 2px 0 6px 20px; }
+  .cl .clfig { margin: 0; text-align: center; } .cl .clfig figcaption { font: italic 12px Arial, sans-serif; color: #555; margin-top: 4px; }
   .cl .foot { margin-top: 22px; padding-top: 8px; border-top: 1px solid #ccc; font: 11px Arial, sans-serif; color: #777; }
 
   /* bidBay (auction listings) */
@@ -852,14 +853,14 @@ const CONTENT = {
       ['Marital Status', 'Single'], ['Hobbies', 'Finance, tennis, running'], ['Computers', 'Dell Dimension, DSL'],
       ['Occupation', 'Logistics management'], ['Personal Quote', '"Just do it." - Nike'] ] }
   ],
-  operators: [
-    { title: 'camera operator needed for live internet broadcast', pay: '$[PAY]', img: 'operator1.jpg', name: '[CAMERA OPERATOR #1]',
-      body: ['[Placeholder: who this person is and what the post says.]', '[Placeholder: what the job is.]'],
-      list: ['[requirement]', '[requirement]', '[requirement]'] },
-    { title: 'second camera op wanted - one night only', pay: '$[PAY]', img: 'operator2.jpg', name: '[CAMERA OPERATOR #2]',
-      body: ['[Placeholder: who this person is and what the post says.]', '[Placeholder: what the job is.]'],
-      list: ['[requirement]', '[requirement]', '[requirement]'] }
-  ],
+  techs: {
+    title: 'TECH SPECIALISTS FOR HIRE!!! websites, coding, LAN parties',
+    pay: '$50 + a case of Mountain Dew Code Red', img: 'joshtim.jpg',
+    body: ['Hi. We are Josh and Tim. Between the two of us we have a combined 20 YEARS of tech specialty experience.',
+           'No job too big or too small. We can do:'],
+    list: ['Websites (HTML, banners, guestbooks, hit counters)', 'Coding of all kinds', 'Webcams and streaming video', 'LAN party setup and networking (we bring the cables)', 'Virus removal / computer tune ups'],
+    sign: 'Serious inquiries only. We can start tonight.'
+  },
   budget: {
     goal: '$[TOTAL]',
     rows: [['Cast', '$ ____'], ['Crew', '$ ____'], ['Cameras & Equipment', '$ ____'], ['Locations', '$ ____'], ['Production Design', '$ ____'],
@@ -992,18 +993,16 @@ function nlPage(i) {
         ${IMG(c.img, 'photo', 170, 230).replace('<img ', '<img style="object-position:50% 30%" ')}</div>
       <div class="pbtns"><button class="b98">Send IM</button><button class="b98">Add Buddy</button><button class="b98">OK</button></div></div></div>`;
 }
-function clPost(o, i) {
-  return `<div class="clpost chunk"><h2>${esc(o.title)} - ${T(o.pay)} <span class="purple">(Las Vegas)</span></h2>
-    <div class="meta">Date: 2002-01-0${5 + i}, ${i ? '2:17AM' : '11:42PM'} PST &nbsp;&middot;&nbsp; Reply to: <a>job-${83716 + i * 91}@cityslist.org</a> &nbsp;&middot;&nbsp; PostingID: ${238471 + i * 1129}</div>
-    <div class="post"><div class="txt"><p><b>${T(o.name)}</b></p>${o.body.map(p => `<p>${T(p)}</p>`).join('')}
-      <ul>${o.list.map(l => `<li>${T(l)}</li>`).join('')}</ul>
-      <p>Compensation: ${T(o.pay)} &middot; Principals only. Please, no phone calls about this job.</p></div>
-      ${IMG(o.img, 'photo', 180, 135)}</div></div>`;
-}
 function clPage() {
-  return `<div class="cl"><div class="crumb chunk"><b>cityslist</b> &gt; <a>las vegas</a> &gt; <a>gigs</a> &gt; <a>crew gigs</a> &nbsp;<span style="color:#777">(2 results for "camera operator")</span></div>
-    ${CONTENT.operators.map(clPost).join('')}
-    <div class="foot chunk"><a>email these postings to a friend</a> &nbsp;&middot;&nbsp; <a>flag as miscategorized</a></div></div>`;
+  const o = CONTENT.techs;
+  return `<div class="cl"><div class="crumb chunk"><b>cityslist</b> &gt; <a>salt lake city</a> &gt; <a>services</a> &gt; <a>computer services</a></div>
+    <h2 class="chunk">${esc(o.title)} <span class="purple">(Salt Lake City)</span></h2>
+    <div class="meta chunk">Date: 2001-11-18, 1:37AM MST &nbsp;&middot;&nbsp; Reply to: <a>serv-41187@cityslist.org</a></div>
+    <div class="post chunk"><div class="txt">${o.body.map(p => `<p>${esc(p)}</p>`).join('')}
+      <ul>${o.list.map(l => `<li>${esc(l)}</li>`).join('')}</ul>
+      <p><b>Rates:</b> ${esc(o.pay)}</p><p>${esc(o.sign)}</p><p>- Josh &amp; Tim</p></div>
+      <figure class="clfig">${IMG(o.img, 'photo', 380, 242)}<figcaption>us at our last LAN party</figcaption></figure></div>
+    <div class="foot chunk">PostingID: 41187263 &nbsp;&middot;&nbsp; <a>email this posting to a friend</a> &nbsp;&middot;&nbsp; <a>flag as miscategorized</a></div></div>`;
 }
 function bbPage() {
   return `<div class="bb"><div class="bbhead chunk"><div class="bblogo"><span class="a">bid</span><span class="b">Bay</span></div><div class="bbsearch"><div>cameras</div><span>Search</span></div></div>
@@ -1015,7 +1014,7 @@ function bbPage() {
 const PAGE = {
   cmf: k => ({ title: 'CutOffMyFeet', url: 'http://www.cutoffmyfeet.net/' + (k === 'home' ? 'main' : k) + '.html', html: cmfPage(k), icon: 'globe' }),
   nl: i => ({ title: 'NetLink Member Profile', url: 'http://members.netlink.com/profile?sn=' + CONTENT.characters[i].sn, html: nlPage(i), icon: 'im' }),
-  cl: () => ({ title: 'cityslist: crew gigs', url: 'http://lasvegas.cityslist.org/search/crg?query=camera+operator', html: clPage(), icon: 'page' }),
+  cl: () => ({ title: 'cityslist: computer services', url: 'http://saltlakecity.cityslist.org/cps/41187263.html', html: clPage(), icon: 'page' }),
   bb: () => ({ title: 'bidBay: cameras', url: 'http://search.bidbay.com/cameras', html: bbPage(), icon: 'star' })
 };
 
@@ -1040,7 +1039,7 @@ const STEPS = [];
   add(tab('cmf', 'cmf', 'meets'), 'page', 'X meets Y');
   add(tab('nl', 'nl', 0), 'page', 'character 1');
   add(tab('nl', 'nl', 1), 'page', 'character 2');
-  add(tab('cl', 'cl', 0), 'page', 'camera operators');
+  add(tab('cl', 'cl', 0), 'page', 'Josh & Tim (cityslist)');
   add(tab('cmf', 'cmf', 'funding'), 'page', 'funding');
   add(tab('bb', 'bb', 0), 'page', 'cameras');
   add(tab('cmf', 'cmf', 'home'), 'page', 'back to cutoffmyfeet');
