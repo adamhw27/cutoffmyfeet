@@ -844,9 +844,9 @@ const CONTENT = {
   meets:   { a: { img: 'poster1.jpg', name: 'Dog Day Afternoon (1975)' }, b: { img: 'poster2.jpg', name: 'Totally F***ed Up (1993)' } },
   characters: [
     { sn: 'JimmyM1967', img: 'jimmy.jpg', rows: [
-      ['Member Name', 'James "Jimmy" Miller'], ['Location', '[placeholder]'], ['Birthdate', '[placeholder]'], ['Sex', 'Male'],
-      ['Marital Status', '[placeholder]'], ['Hobbies', 'Fishing. [placeholder]'], ['Computers', '[placeholder]'],
-      ['Occupation', '[placeholder]'], ['Personal Quote', '"[placeholder]"'] ] },
+      ['Member Name', 'James "Jimmy" Miller'], ['Location', 'Salt Lake City, Utah'], ['Birthdate', 'November 4, 1967'], ['Sex', 'Male'],
+      ['Marital Status', 'Single'], ['Hobbies', 'Fishing, watching football, computers'], ['Computers', 'Gateway Pentium II, 56k modem'],
+      ['Occupation', 'Currently unemployed'], ['Personal Quote', '"As strong as my legs are, it is my mind that has made me a champion." - Michael Johnson'] ] },
     { sn: '[ScreenName2]', img: 'character2.jpg', rows: [
       ['Member Name', '[CHARACTER TWO]'], ['Location', '[placeholder]'], ['Birthdate', '[placeholder]'], ['Sex', 'Female'],
       ['Marital Status', '[placeholder]'], ['Hobbies', '[placeholder]'], ['Computers', '[placeholder]'],
@@ -989,7 +989,7 @@ function nlPage(i) {
   return `<div class="nl"><div class="nlbar chunk"><div class="logo"><i></i>NetLink</div><div class="tb2"><span>Mail</span><span>Chat</span><span>People</span><span>Sign Off</span></div></div>
     <div class="prof chunk"><div class="title"><span class="t">Member Profile: ${esc(c.sn)}</span><button class="tb x">✕</button></div>
       <div class="pbody"><table class="pf"><tr><td>Screen Name:</td><td>${T(c.sn)}</td></tr>${c.rows.map(([a, b]) => `<tr><td>${esc(a)}:</td><td>${T(b)}</td></tr>`).join('')}</table>
-        ${IMG(c.img, 'photo', 170, 210)}</div>
+        ${IMG(c.img, 'photo', 170, 230).replace('<img ', '<img style="object-position:50% 30%" ')}</div>
       <div class="pbtns"><button class="b98">Send IM</button><button class="b98">Add Buddy</button><button class="b98">OK</button></div></div></div>`;
 }
 function clPost(o, i) {
