@@ -595,6 +595,8 @@
   .cl .post { display: flex; gap: 20px; }
   .cl .post .txt { flex: 1; line-height: 1.5; }
   .cl ul { margin: 6px 0 12px 20px; padding: 0; }
+  .cl .clpost { border-bottom: 1px solid #ddd; padding-bottom: 6px; margin-bottom: 8px; }
+  .cl .clpost h2 { font-size: 18px; margin: 4px 0 2px; } .cl .clpost .meta { margin-bottom: 8px; } .cl .clpost p { margin: 0 0 6px; } .cl .clpost ul { margin: 2px 0 6px 20px; }
   .cl .foot { margin-top: 22px; padding-top: 8px; border-top: 1px solid #ccc; font: 11px Arial, sans-serif; color: #777; }
 
   /* bidBay (auction listings) */
@@ -828,9 +830,9 @@
    ===================================================================== */
 const CONTENT = {
   login: { user: 'BRADLEY_GEIGER', pass: 'LAS_VEGAS_22' },
-  premise: { title: 'The Premise', img: 'premise.png', credit: 'Tom at the Farm (2014)', text: 'The year is 2001. Jimmy Miller, partially paralyzed from a car accident, launches cutoffmyfeet.net, fundraising for new prosthetic legs. The catch? If he reaches his goal, he will cut off his feet - LIVE!' },
-  story:   { title: 'The Story',   img: 'story.jpg',   text: '[Placeholder: beginning, middle and end of the story.]' },
-  world:   { title: 'The World',   img: 'world.jpg',   text: '[Placeholder: the time, the place, the internet in 2001.]' },
+  premise: { title: 'The Story', part: 'Part One',  img: 'premise.png', credit: 'Tom at the Farm (2014)', text: 'The year is 2001. Jimmy Miller, partially paralyzed from a car accident, launches cutoffmyfeet.net, fundraising for new prosthetic legs. The catch? If he reaches his goal, he will cut off his feet - LIVE!' },
+  story:   { title: 'The Story', part: 'Part Two',   img: 'story2.jpg', text: '[Placeholder: what happens next. The middle of the story.]' },
+  world:   { title: 'The Story', part: 'Part Three', img: 'story3.jpg', text: '[Placeholder: how it ends.]' },
   meets:   { a: { img: 'poster1.jpg', name: '[MOVIE ONE]' }, b: { img: 'poster2.jpg', name: '[MOVIE TWO]' } },
   characters: [
     { sn: 'JimmyM1967', img: 'jimmy.jpg', rows: [
@@ -838,7 +840,7 @@ const CONTENT = {
       ['Marital Status', '[placeholder]'], ['Hobbies', 'Fishing. [placeholder]'], ['Computers', '[placeholder]'],
       ['Occupation', '[placeholder]'], ['Personal Quote', '"[placeholder]"'] ] },
     { sn: '[ScreenName2]', img: 'character2.jpg', rows: [
-      ['Member Name', '[CHARACTER TWO]'], ['Location', '[placeholder]'], ['Birthdate', '[placeholder]'], ['Sex', '[placeholder]'],
+      ['Member Name', '[CHARACTER TWO]'], ['Location', '[placeholder]'], ['Birthdate', '[placeholder]'], ['Sex', 'Female'],
       ['Marital Status', '[placeholder]'], ['Hobbies', '[placeholder]'], ['Computers', '[placeholder]'],
       ['Occupation', '[placeholder]'], ['Personal Quote', '"[placeholder]"'] ] }
   ],
@@ -945,7 +947,7 @@ const isPh = t => /^\[|placeholder|\$ ____|\$\[/.test(t);
 const T = t => isPh(t) ? `<span class="ptext">${esc(t)}</span>` : esc(t);
 const wave = s => s.split('').map((c, i) => c === ' ' ? '&nbsp;' : c).join('');
 
-const CMF_NAV = [['home', 'Home'], ['premise', 'The Premise'], ['story', 'The Story'], ['world', 'The World'], ['meets', 'Think of it like...'], ['funding', 'Funding']];
+const CMF_NAV = [['home', 'Home'], ['premise', 'Story: Part 1'], ['story', 'Story: Part 2'], ['world', 'Story: Part 3'], ['meets', 'Think of it like...'], ['funding', 'Funding']];
 function cmfPage(key) {
   const C = CONTENT; let body = '';
   if (key === 'home') body = `
@@ -953,8 +955,8 @@ function cmfPage(key) {
     <div class="homerow chunk"><p class="body16" style="text-align:left;margin:0">Prepare yourself for an adventure like you have never before experienced. In an unprecedented event... LIVE via webcam access... you can watch me amputate my legs with a homemade guillotine!</p>
       <div class="photo90"><img src="img/guilpaul.jpg" alt=""><div class="cap90">Me with my homemade guillotine!</div></div></div>`;
   else if (['premise', 'story', 'world'].includes(key)) { const s = C[key]; body = `
-    <div class="sec chunk">${esc(s.title)}</div>
-    <div class="imgrow chunk"${s.credit ? ' style="flex-direction:column;align-items:center;gap:3px"' : ''}>${IMG(s.img, s.title + ' image', s.credit ? 480 : 560, s.credit ? 240 : 300)}${s.credit ? `<div class="credit">${esc(s.credit)}</div>` : ''}</div>
+    <div class="sec chunk">${esc(s.title)}${s.part ? ` <span style="font-size:.7em">&middot; ${esc(s.part)}</span>` : ''}</div>
+    <div class="imgrow chunk"${s.credit ? ' style="flex-direction:column;align-items:center;gap:3px"' : ''}>${IMG(s.img, s.part + ' image', 480, 240)}${s.credit ? `<div class="credit">${esc(s.credit)}</div>` : ''}</div>
     <p class="body16 chunk">${T(s.text)}</p>`; }
   else if (key === 'meets') body = `
     <div class="sec chunk">Think of it like...</div>
@@ -979,16 +981,18 @@ function nlPage(i) {
         ${IMG(c.img, 'photo', 170, 210)}</div>
       <div class="pbtns"><button class="b98">Send IM</button><button class="b98">Add Buddy</button><button class="b98">OK</button></div></div></div>`;
 }
-function clPage(i) {
-  const o = CONTENT.operators[i];
-  return `<div class="cl"><div class="crumb chunk"><b>cityslist</b> &gt; <a>las vegas</a> &gt; <a>gigs</a> &gt; <a>crew gigs</a></div>
-    <h2 class="chunk">${esc(o.title)} - ${T(o.pay)} <span class="purple">(Las Vegas)</span></h2>
-    <div class="meta chunk">Date: 2002-01-0${5 + i}, ${i ? '2:17AM' : '11:42PM'} PST &nbsp;&middot;&nbsp; Reply to: <a>job-${83716 + i * 91}@cityslist.org</a></div>
-    <div class="post chunk"><div class="txt"><p><b>${T(o.name)}</b></p>${o.body.map(p => `<p>${T(p)}</p>`).join('')}
+function clPost(o, i) {
+  return `<div class="clpost chunk"><h2>${esc(o.title)} - ${T(o.pay)} <span class="purple">(Las Vegas)</span></h2>
+    <div class="meta">Date: 2002-01-0${5 + i}, ${i ? '2:17AM' : '11:42PM'} PST &nbsp;&middot;&nbsp; Reply to: <a>job-${83716 + i * 91}@cityslist.org</a> &nbsp;&middot;&nbsp; PostingID: ${238471 + i * 1129}</div>
+    <div class="post"><div class="txt"><p><b>${T(o.name)}</b></p>${o.body.map(p => `<p>${T(p)}</p>`).join('')}
       <ul>${o.list.map(l => `<li>${T(l)}</li>`).join('')}</ul>
-      <p>Compensation: ${T(o.pay)}<br>Principals only. Please, no phone calls about this job.</p></div>
-      ${IMG(o.img, 'photo', 240, 180)}</div>
-    <div class="foot chunk">PostingID: ${238471 + i * 1129} &nbsp;&middot;&nbsp; <a>email this posting to a friend</a> &nbsp;&middot;&nbsp; <a>flag as miscategorized</a></div></div>`;
+      <p>Compensation: ${T(o.pay)} &middot; Principals only. Please, no phone calls about this job.</p></div>
+      ${IMG(o.img, 'photo', 180, 135)}</div></div>`;
+}
+function clPage() {
+  return `<div class="cl"><div class="crumb chunk"><b>cityslist</b> &gt; <a>las vegas</a> &gt; <a>gigs</a> &gt; <a>crew gigs</a> &nbsp;<span style="color:#777">(2 results for "camera operator")</span></div>
+    ${CONTENT.operators.map(clPost).join('')}
+    <div class="foot chunk"><a>email these postings to a friend</a> &nbsp;&middot;&nbsp; <a>flag as miscategorized</a></div></div>`;
 }
 function bbPage() {
   return `<div class="bb"><div class="bbhead chunk"><div class="bblogo"><span class="a">bid</span><span class="b">Bay</span></div><div class="bbsearch"><div>cameras</div><span>Search</span></div></div>
@@ -1000,7 +1004,7 @@ function bbPage() {
 const PAGE = {
   cmf: k => ({ title: 'CutOffMyFeet', url: 'http://www.cutoffmyfeet.net/' + (k === 'home' ? 'main' : k) + '.html', html: cmfPage(k), icon: 'globe' }),
   nl: i => ({ title: 'NetLink Member Profile', url: 'http://members.netlink.com/profile?sn=' + CONTENT.characters[i].sn, html: nlPage(i), icon: 'im' }),
-  cl: i => ({ title: 'cityslist: crew gigs', url: 'http://lasvegas.cityslist.org/crg/' + (238471 + i * 1129) + '.html', html: clPage(i), icon: 'page' }),
+  cl: () => ({ title: 'cityslist: crew gigs', url: 'http://lasvegas.cityslist.org/search/crg?query=camera+operator', html: clPage(), icon: 'page' }),
   bb: () => ({ title: 'bidBay: cameras', url: 'http://search.bidbay.com/cameras', html: bbPage(), icon: 'star' })
 };
 
@@ -1019,14 +1023,13 @@ const STEPS = [];
   add({ popups: true }, 'storm', 'pop-up storm');
   add({ popups: false }, 'clear', 'clear pop-ups');
   add(tab('cmf', 'cmf', 'home'), 'page', 'cutoffmyfeet.net');
-  add(tab('cmf', 'cmf', 'premise'), 'page', 'story: premise');
-  add(tab('cmf', 'cmf', 'story'), 'page', 'story: story');
-  add(tab('cmf', 'cmf', 'world'), 'page', 'story: world');
+  add(tab('cmf', 'cmf', 'premise'), 'page', 'story part 1');
+  add(tab('cmf', 'cmf', 'story'), 'page', 'story part 2');
+  add(tab('cmf', 'cmf', 'world'), 'page', 'story part 3');
   add(tab('cmf', 'cmf', 'meets'), 'page', 'X meets Y');
   add(tab('nl', 'nl', 0), 'page', 'character 1');
   add(tab('nl', 'nl', 1), 'page', 'character 2');
-  add(tab('cl', 'cl', 0), 'page', 'camera operator 1');
-  add(tab('cl', 'cl', 1), 'page', 'camera operator 2');
+  add(tab('cl', 'cl', 0), 'page', 'camera operators');
   add(tab('cmf', 'cmf', 'funding'), 'page', 'funding');
   add(tab('bb', 'bb', 0), 'page', 'cameras');
   add(tab('cmf', 'cmf', 'home'), 'page', 'back to cutoffmyfeet');
