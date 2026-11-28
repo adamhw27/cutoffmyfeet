@@ -616,7 +616,8 @@
   .bb .bbsearch div { flex: 1; border: 2px inset #ccc; padding: 4px 6px; font-size: 13px; }
   .bb .bbsearch span { background: #1a3f8f; color: #fff; padding: 5px 12px; font: bold 12px Arial, sans-serif; }
   .bb .bbsub { padding: 6px 16px; background: #eef2fa; font-size: 12px; border-bottom: 1px solid #c9d3e8; }
-  .bb .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px 16px; }
+  .bb .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 14px 16px; }
+  .bb .item .ph { width: 100% !important; height: auto !important; aspect-ratio: 4 / 3; }
   .bb .item { border: 1px solid #c9d3e8; padding: 8px; font-size: 12px; }
   .bb .item .ttl { color: #00c; text-decoration: underline; font-weight: bold; margin: 4px 0 2px; font-size: 13px; }
   .bb .item .use { color: #444; margin-bottom: 3px; }
@@ -869,12 +870,10 @@ const CONTENT = {
     note: '[Placeholder: how the money will be raised and spent.]'
   },
   cameras: [
-    { img: 'cam1.jpg', name: '[CAMERA 1: make / model]', use: '[what it shoots in the film]', price: '$0.00', bids: 3, left: '1d 04h' },
-    { img: 'cam2.jpg', name: '[CAMERA 2: make / model]', use: '[what it shoots in the film]', price: '$0.00', bids: 7, left: '2d 11h' },
-    { img: 'cam3.jpg', name: '[CAMERA 3: make / model]', use: '[what it shoots in the film]', price: '$0.00', bids: 1, left: '6h 22m' },
-    { img: 'cam4.jpg', name: '[CAMERA 4: make / model]', use: '[what it shoots in the film]', price: '$0.00', bids: 12, left: '3d 02h' },
-    { img: 'cam5.jpg', name: '[CAMERA 5: make / model]', use: '[what it shoots in the film]', price: '$0.00', bids: 0, left: '4d 19h' },
-    { img: 'cam6.jpg', name: '[CAMERA 6: make / model]', use: '[what it shoots in the film]', price: '$0.00', bids: 5, left: '12h 40m' }
+    { img: 'cam1.jpg', name: 'Sony DCR-SR80 Handycam', use: 'Consumer camcorder', price: '$249.99', bids: 7, left: '1d 04h' },
+    { img: 'cam2.jpg', name: 'Panasonic AG-DVX100', use: 'MiniDV, 24p, 4:3', price: '$1,850.00', bids: 12, left: '2d 11h' },
+    { img: 'cam3.jpg', name: 'Apple iMac G3 + webcam', use: 'The broadcast feed', price: '$310.00', bids: 3, left: '6h 22m' },
+    { img: 'cam4.jpg', name: 'RED Digital Cinema', use: 'Courtesy of the U', price: 'NOT FOR SALE', bids: 0, left: 'ended' }
   ]
 };
 
@@ -1004,10 +1003,10 @@ function clPage() {
 }
 function bbPage() {
   return `<div class="bb"><div class="bbhead chunk"><div class="bblogo"><span class="a">bid</span><span class="b">Bay</span></div><div class="bbsearch"><div>cameras</div><span>Search</span></div></div>
-    <div class="bbsub chunk">All Categories &gt; Cameras &amp; Video &nbsp;&middot;&nbsp; ${CONTENT.cameras.length} items found</div>
-    <div class="grid chunk">${CONTENT.cameras.map(c => `<div class="item">${IMG(c.img, 'photo', 250, 100)}
+    <div class="bbsub chunk">All Categories &gt; Cameras &amp; Video &nbsp;&middot;&nbsp; ${CONTENT.cameras.length} items found &nbsp;&middot;&nbsp; <b>Aspect ratio: 4:3</b></div>
+    <div class="grid chunk">${CONTENT.cameras.map(c => `<div class="item">${IMG(c.img, 'photo', 340, 255)}
       <div class="ttl">${esc(c.name)}</div><div class="use">${T(c.use)}</div>
-      <div class="price">${esc(c.price)}</div><div class="bids">${c.bids} bid${c.bids === 1 ? '' : 's'}</div><div class="left">${esc(c.left)} left</div></div>`).join('')}</div></div>`;
+      <div class="price">${esc(c.price)}</div><div class="bids">${c.bids} bid${c.bids === 1 ? '' : 's'}</div><div class="left">${c.left === 'ended' ? 'Auction ended' : esc(c.left) + ' left'}</div></div>`).join('')}</div></div>`;
 }
 const PAGE = {
   cmf: k => ({ title: 'CutOffMyFeet', url: 'http://www.cutoffmyfeet.net/' + (k === 'home' ? 'main' : k) + '.html', html: cmfPage(k), icon: 'globe' }),
