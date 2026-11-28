@@ -743,7 +743,11 @@
   .nda .fld .in { height: 44px; border: 1px solid #cfd5dc; border-radius: 8px; padding: 0 12px; display: flex; align-items: center; font-size: 15px; }
   .nda .sigpad { flex: 1.3; height: 90px; border: 1px dashed #b7c0c9; border-radius: 8px; position: relative; }
   .nda .sigpad svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .nda .sigpad path { fill: none; stroke: #0b2a6b; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  @font-face { font-family: 'SigHand'; src: url('fonts/signature.woff2') format('woff2'); font-display: block; }
+  .nda .sigpad { overflow: hidden; }
+  .nda .sigink { position: absolute; left: 26px; top: 10px; font: 50px/1.3 'SigHand', cursive; color: #0b2a6b; white-space: nowrap; transform: rotate(-4deg); transform-origin: left center;
+    clip-path: inset(-20px 100% -20px -10px); }
+  .nda .sigink.go { transition: clip-path 1.3s cubic-bezier(.45,.1,.6,1); clip-path: inset(-20px -10px -20px -10px); }
   .nda .sigpad span { position: absolute; left: 12px; bottom: 8px; font-size: 11px; color: #9aa5b1; }
   .nda .agree { margin-top: 20px; display: flex; justify-content: flex-end; }
   .nda .agree b { background: #c4ccd4; color: #fff; padding: 14px 28px; border-radius: 8px; font-size: 15px; transition: .2s; }
@@ -1259,7 +1263,7 @@ async function tcType(g) {
 const SEAL = `<svg class="pcx-seal" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#123b2f"/><circle cx="24" cy="24" r="19" fill="none" stroke="#c98a2b" stroke-width="1.5"/>
   <path d="M13 27c4-1 7-4 9-8 1-2 3-3 5-3 2 0 3 1 4 2l3-1-2 3c0 5-4 9-10 10l-4 4-1-4c-2 0-3-1-4-3z" fill="#fff"/><circle cx="29" cy="19" r="1" fill="#123b2f"/></svg>`;
 const PC_URL = { home: 'palomacounty.gov/careers', nda: 'palomacounty.gov/careers/apply/2291/agreement', done: 'palomacounty.gov/careers/apply/2291/complete' };
-const PC_SIGNER = 'Bradley Geiger';
+const PC_SIGNER = 'Josh Wilson';
 function pcHead() {
   return `<div class="pcx-head">${SEAL}<div class="pcx-brand"><b>PALOMA COUNTY</b><span>Human Resources</span></div>
     <nav class="pcx-nav"><span>Residents</span><span>Services</span><span>Government</span><span class="on">Careers</span><span>Contact</span></nav></div>`;
@@ -1306,7 +1310,7 @@ function pcNda() {
       <p>IN WITNESS WHEREOF, the parties have executed this Agreement as of the date set forth below. By signing, Employee confirms that Employee has read and understood this Agreement in its entirety and agrees to be bound by it.</p></div>
     <div class="signbox" id="signbox"><div class="chk"><i id="ndachk"></i>I have read and agree to the Confidentiality &amp; Non-Disclosure Agreement.</div>
       <div class="sigrow"><div class="fld"><label>Full legal name</label><div class="in" id="ndaname"></div></div>
-        <div class="sigpad"><svg viewBox="0 0 300 90" preserveAspectRatio="none"><path id="sigpath" style="stroke-dasharray:2000;stroke-dashoffset:2000" d="M18 62 C 24 30, 34 22, 36 40 S 30 70, 42 58 S 58 30, 64 46 S 70 66, 80 52 C 88 40, 96 38, 98 50 S 104 62, 114 50 M120 52 C 126 36, 140 30, 146 44 S 142 66, 156 56 S 170 40, 178 48 S 186 62, 198 50 C 208 40, 222 36, 232 46 S 248 60, 270 40"/></svg><span>Signature</span></div>
+        <div class="sigpad"><div class="sigink" id="sigink">${PC_SIGNER}</div><span>Signature</span></div>
         <div class="fld" style="flex:.6"><label>Date</label><div class="in" id="ndadate"></div></div></div>
       <div class="agree"><b id="ndaagree">Agree &amp; Continue</b></div></div></div>`;
 }
@@ -1342,11 +1346,10 @@ async function ndaScroll(pg, to, g) {
   if (g === gen) pg.classList.remove('blurscroll');
 }
 async function ndaSign(g) {
-  const name = $('ndaname'), path = $('sigpath'), chk = $('ndachk'), agree = $('ndaagree');
+  const name = $('ndaname'), chk = $('ndachk'), agree = $('ndaagree');
   for (let i = 1; i <= PC_SIGNER.length; i++) { name.textContent = PC_SIGNER.slice(0, i); play('click', .2); if (!(await wait(45, g))) return; }
-  const len = path.getTotalLength(); path.style.transition = 'none'; path.style.strokeDasharray = len; path.style.strokeDashoffset = len;
-  path.getBoundingClientRect(); path.style.transition = 'stroke-dashoffset 1s ease-in-out'; path.style.strokeDashoffset = 0;
-  if (!(await wait(1050, g))) return;
+  const ink = $('sigink'); ink.getBoundingClientRect(); ink.classList.add('go');
+  if (!(await wait(1350, g))) return;
   $('ndadate').textContent = new Date().toLocaleDateString('en-US');
   chk.classList.add('on'); chk.innerHTML = '&#10003;'; play('click', .4);
   if (!(await wait(350, g))) return;
