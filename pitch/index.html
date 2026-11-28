@@ -558,7 +558,7 @@
   .photo90 { flex-shrink: 0; display: inline-block; background: #fff; padding: 6px 6px 4px; border: 2px outset #ccc; }
   .photo90 img { display: block; height: 270px; width: auto; }
   .cap90 { font: italic 13px "Times New Roman", serif; text-align: center; margin-top: 4px; color: #000; }
-  .credit { font: italic 11px Verdana, Arial, sans-serif; color: #555; align-self: flex-end; margin-right: calc(50% - 195px); }
+  .credit { font: italic 11px Verdana, Arial, sans-serif; color: #555; align-self: flex-end; margin-right: calc(50% - 262px); }
 
   /* cutoffmyfeet pages */
   .site .nb { cursor: default; }
@@ -831,7 +831,7 @@
    ===================================================================== */
 const CONTENT = {
   login: { user: 'BRADLEY_GEIGER', pass: 'LAS_VEGAS_22' },
-  premise: { title: 'The Story', part: 'Part One',  img: 'primetime.jpg', credit: 'Primetime', pushin: true, text: 'The year is 2001. Jimmy Miller, partially paralyzed from a car accident, launches cutoffmyfeet.net, fundraising for new prosthetic legs. The catch? If he reaches his goal, he will cut off his feet - LIVE!' },
+  premise: { title: 'The Story', part: 'Part One',  img: 'primetime.jpg', credit: 'Primetime (2026)', pushin: true, text: '', logline: 'The year is 2001. Jimmy Miller, partially paralyzed from a car accident, launches cutoffmyfeet.net, fundraising for new prosthetic legs. The catch? If he reaches his goal, he will cut off his feet - LIVE!' },
   story:   { title: 'The Story', part: 'Part Two',   img: 'story2.jpg', text: '[Placeholder: what happens next. The middle of the story.]' },
   world:   { title: 'The Story', part: 'Part Three', img: 'story3.jpg', text: '[Placeholder: how it ends.]' },
   meets:   { a: { img: 'poster1.jpg', name: '[MOVIE ONE]' }, b: { img: 'poster2.jpg', name: '[MOVIE TWO]' } },
@@ -957,8 +957,8 @@ function cmfPage(key) {
       <div class="photo90"><img src="img/guilpaul.jpg" alt=""><div class="cap90">Me with my homemade guillotine!</div></div></div>`;
   else if (['premise', 'story', 'world'].includes(key)) { const s = C[key]; body = `
     <div class="sec chunk">${esc(s.title)}${s.part ? ` <span style="font-size:.7em">&middot; ${esc(s.part)}</span>` : ''}</div>
-    <div class="imgrow chunk"${s.credit ? ' style="flex-direction:column;align-items:center;gap:3px"' : ''}>${IMG(s.img, s.part + ' image', s.pushin ? 390 : 480, s.pushin ? 260 : 240)}${s.credit ? `<div class="credit">${esc(s.credit)}</div>` : ''}</div>
-    <p class="body16 chunk">${T(s.text)}</p>`; }
+    <div class="imgrow chunk"${s.credit ? ' style="flex-direction:column;align-items:center;gap:3px"' : ''}>${IMG(s.img, s.part + ' image', s.pushin ? 525 : 480, s.pushin ? 350 : 240)}${s.credit ? `<div class="credit">${esc(s.credit)}</div>` : ''}</div>
+    ${s.text ? `<p class="body16 chunk">${T(s.text)}</p>` : ''}`; }
   else if (key === 'meets') body = `
     <div class="sec chunk">Think of it like...</div>
     <div class="meets chunk">${IMG(C.meets.a.img, C.meets.a.name, 230, 345)}<div class="x">meets</div>${IMG(C.meets.b.img, C.meets.b.name, 230, 345)}</div>`;
