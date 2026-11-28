@@ -549,6 +549,7 @@
   .ph { position: relative; display: inline-flex; align-items: center; justify-content: center; text-align: center; background: repeating-linear-gradient(45deg, #ddd 0 10px, #e8e8e8 10px 20px); border: 2px dashed #888; color: #555; font: bold 12px Verdana, Arial, sans-serif; overflow: hidden; vertical-align: top; }
   .ph small { display: block; font-weight: normal; font-size: 10px; margin-top: 4px; color: #777; }
   .ph:has(img) { border: 0; }
+  .poster { margin: 0; text-align: center; } .poster .ph { box-shadow: 4px 4px 0 rgba(0,0,0,.45); } .poster figcaption { font: italic 13px Verdana, Arial, sans-serif; color: #333; margin-top: 6px; }
   .collage { display: flex; gap: 10px; justify-content: center; margin: 8px 0; }
   .collage figure { margin: 0; display: flex; flex-direction: column; }
   .collage .col { display: flex; flex-direction: column; gap: 6px; justify-content: space-between; }
@@ -840,7 +841,7 @@ const CONTENT = {
     collage: [{ img: 'story2a.jpg', credit: 'Tom at the Farm (2014)' }, { img: 'story2b.jpg', credit: 'Primetime (2026)' }, { img: 'story2c.jpg', credit: 'Natural Born Killers (1994)' }] },
   world:   { title: 'The Story', part: 'Part Three', text: '',
     collage: [{ img: 'story3c.jpg', credit: 'Vanilla Sky (2001)', w: 400, h: 290 }, { img: 'story3a.jpg', credit: 'Amer (2009)', w: 300, h: 125 }, { img: 'story3b.jpg', credit: 'BlackBerry (2023)', w: 300, h: 150 }] },
-  meets:   { a: { img: 'poster1.jpg', name: '[MOVIE ONE]' }, b: { img: 'poster2.jpg', name: '[MOVIE TWO]' } },
+  meets:   { a: { img: 'poster1.jpg', name: 'Dog Day Afternoon (1975)' }, b: { img: 'poster2.jpg', name: 'Totally F***ed Up (1993)' } },
   characters: [
     { sn: 'JimmyM1967', img: 'jimmy.jpg', rows: [
       ['Member Name', 'James "Jimmy" Miller'], ['Location', '[placeholder]'], ['Birthdate', '[placeholder]'], ['Sex', 'Male'],
@@ -970,7 +971,7 @@ function cmfPage(key) {
     ${s.text ? `<p class="body16 chunk">${T(s.text)}</p>` : ''}`; }
   else if (key === 'meets') body = `
     <div class="sec chunk">Think of it like...</div>
-    <div class="meets chunk">${IMG(C.meets.a.img, C.meets.a.name, 230, 345)}<div class="x">meets</div>${IMG(C.meets.b.img, C.meets.b.name, 230, 345)}</div>`;
+    <div class="meets chunk"><figure class="poster">${IMG(C.meets.a.img, C.meets.a.name, 230, 345)}<figcaption>${esc(C.meets.a.name)}</figcaption></figure><div class="x">meets</div><figure class="poster">${IMG(C.meets.b.img, C.meets.b.name, 230, 345)}<figcaption>${esc(C.meets.b.name)}</figcaption></figure></div>`;
   else if (key === 'funding') body = `
     <div class="boxw chunk" style="margin-top:0"><h3>PRODUCTION BUDGET</h3>
       <table class="budget">${C.budget.rows.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${T(b)}</td></tr>`).join('')}
