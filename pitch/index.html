@@ -764,6 +764,12 @@
   .dtrefs img { flex: 1; min-height: 0; width: 100%; object-fit: cover; display: block; }
   .dtrefs figcaption { font: italic 12px Georgia, serif; color: #8a8a8a; text-align: right; margin-top: 5px; min-height: 14px; }
   .dtrefs.on .dtc { animation: dtfade 1.2s ease-out; } @keyframes dtfade { from { opacity: 0; } }
+  .dtm { position: absolute; inset: 7% 4%; display: flex; align-items: center; justify-content: center; gap: 48px; }
+  .dtm figure { margin: 0; height: 100%; flex: 0 1 40%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .dtm img { height: calc(100% - 26px); width: 100%; object-fit: contain; display: block; }
+  .dtm figcaption { font: italic 13px Georgia, serif; color: #8a8a8a; margin-top: 8px; }
+  .dtm .mx { font: 400 54px 'IM Fell English SC', Georgia, serif; letter-spacing: .12em; color: transparent; background: linear-gradient(180deg, #d9cbb0, #9c8e76 45%, #3d362c); -webkit-background-clip: text; background-clip: text; }
+  .dtrefs.on .dtm { animation: dtfade 1.2s ease-out; }
   /* rehearsal overlay (press D) */
   #hud { position: fixed; right: 8px; bottom: 8px; z-index: 99; background: rgba(0,0,0,.7); color: #0f0; font: 12px "Courier New", monospace; padding: 6px 8px; display: none; pointer-events: none; white-space: pre; }
   #hud.on { display: block; }
@@ -848,6 +854,11 @@
   </div></div>
   <div id="dtref4" class="scr dtrefs"><div class="dtc">
     <figure class="big"><img src="img/dt10.jpg" alt=""><figcaption>Bones and All (2022)</figcaption></figure>
+  </div></div>
+  <div id="dtmeets" class="scr dtrefs"><div class="dtm">
+    <figure><img src="img/dtposter1.jpg" alt=""><figcaption>Halloween (1978)</figcaption></figure>
+    <div class="mx">meets</div>
+    <figure><img src="img/dtposter2.jpg" alt=""><figcaption>Office Space (1999)</figcaption></figure>
   </div></div>
   <div id="pc" class="scr"><div class="mb">
     <div class="mbtop"><div class="dots"><i></i><i></i><i></i></div><div class="mtab"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#123b2f"/><path d="M13 27c4-1 7-4 9-8 1-2 3-3 5-3 2 0 3 1 4 2l3-1-2 3c0 5-4 9-10 10l-4 4-1-4c-2 0-3-1-4-3z" fill="#fff"/></svg>Careers | Paloma County</div></div>
@@ -1079,13 +1090,14 @@ const STEPS = [];
   add({ screen: 'dtref2' }, 'dtref', 'DINNERTIME: reference images 2');
   add({ screen: 'dtref3' }, 'dtref', 'DINNERTIME: reference images 3');
   add({ screen: 'dtref4' }, 'dtref', 'DINNERTIME: reference image 4');
+  add({ screen: 'dtmeets' }, 'dtref', 'DINNERTIME: X meets Y');
 })();
 
 /* ================= RENDERING ================= */
 let step = 0, gen = 0;
 const wait = (ms, g) => new Promise(r => setTimeout(() => r(g === gen), ms));
 const $ = id => document.getElementById(id);
-function showScreen(name) { ['login', 'title', 'desktop', 'crash', 'black', 'dt', 'pc', 'dtref', 'dtref2', 'dtref3', 'dtref4'].forEach(s => $(s).classList.toggle('on', s === name)); }
+function showScreen(name) { ['login', 'title', 'desktop', 'crash', 'black', 'dt', 'pc', 'dtref', 'dtref2', 'dtref3', 'dtref4', 'dtmeets'].forEach(s => $(s).classList.toggle('on', s === name)); }
 function setField(id, text, focus) { const f = $(id); f.querySelector('span').textContent = text; f.classList.toggle('focus', !!focus); }
 
 async function typeInto(id, text, g) {
