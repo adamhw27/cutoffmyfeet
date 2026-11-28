@@ -837,8 +837,9 @@ const CONTENT = {
   login: { user: 'BRADLEY_GEIGER', pass: 'LAS_VEGAS_22' },
   premise: { title: 'The Story', part: 'Part One',  img: 'primetime.jpg', credit: 'Primetime (2026)', pushin: true, text: '', logline: 'The year is 2001. Jimmy Miller, partially paralyzed from a car accident, launches cutoffmyfeet.net, fundraising for new prosthetic legs. The catch? If he reaches his goal, he will cut off his feet - LIVE!' },
   story:   { title: 'The Story', part: 'Part Two', text: '',
-    collage: [{ img: 'story2a.jpg', credit: 'Tom at the Farm (2014)' }, { img: 'story2b.jpg', credit: '' }, { img: 'story2c.jpg', credit: '' }] },
-  world:   { title: 'The Story', part: 'Part Three', img: 'story3.jpg', text: '[Placeholder: how it ends.]' },
+    collage: [{ img: 'story2a.jpg', credit: 'Tom at the Farm (2014)' }, { img: 'story2b.jpg', credit: 'Primetime (2026)' }, { img: 'story2c.jpg', credit: 'Natural Born Killers (1994)' }] },
+  world:   { title: 'The Story', part: 'Part Three', text: '',
+    collage: [{ img: 'story3c.jpg', credit: 'Vanilla Sky (2001)', w: 400, h: 290 }, { img: 'story3a.jpg', credit: 'Amer (2009)', w: 300, h: 125 }, { img: 'story3b.jpg', credit: 'BlackBerry (2023)', w: 300, h: 150 }] },
   meets:   { a: { img: 'poster1.jpg', name: '[MOVIE ONE]' }, b: { img: 'poster2.jpg', name: '[MOVIE TWO]' } },
   characters: [
     { sn: 'JimmyM1967', img: 'jimmy.jpg', rows: [
@@ -963,8 +964,8 @@ function cmfPage(key) {
   else if (['premise', 'story', 'world'].includes(key)) { const s = C[key]; body = `
     <div class="sec chunk">${esc(s.title)}${s.part ? ` <span style="font-size:.7em">&middot; ${esc(s.part)}</span>` : ''}</div>
     ${s.collage ? `<div class="collage chunk">
-      <figure class="big">${IMG(s.collage[0].img, 'image', 440, 300)}${s.collage[0].credit ? `<figcaption>${esc(s.collage[0].credit)}</figcaption>` : ''}</figure>
-      <div class="col">${s.collage.slice(1).map(c => `<figure>${IMG(c.img, 'image', 236, 138)}${c.credit ? `<figcaption>${esc(c.credit)}</figcaption>` : ''}</figure>`).join('')}</div></div>` :
+      <figure class="big">${IMG(s.collage[0].img, 'image', s.collage[0].w || 440, s.collage[0].h || 300)}${s.collage[0].credit ? `<figcaption>${esc(s.collage[0].credit)}</figcaption>` : ''}</figure>
+      <div class="col">${s.collage.slice(1).map(c => `<figure>${IMG(c.img, 'image', c.w || 236, c.h || 138)}${c.credit ? `<figcaption>${esc(c.credit)}</figcaption>` : ''}</figure>`).join('')}</div></div>` :
     `<div class="imgrow chunk"${s.credit ? ' style="flex-direction:column;align-items:center;gap:3px"' : ''}>${IMG(s.img, s.part + ' image', s.pushin ? 525 : 480, s.pushin ? 350 : 240)}${s.credit ? `<div class="credit">${esc(s.credit)}</div>` : ''}</div>`}
     ${s.text ? `<p class="body16 chunk">${T(s.text)}</p>` : ''}`; }
   else if (key === 'meets') body = `
