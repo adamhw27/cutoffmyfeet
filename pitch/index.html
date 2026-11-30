@@ -837,6 +837,14 @@
   .fstatus { display: flex; gap: 14px; justify-content: center; align-items: center; margin-bottom: 18px; }
   .pill.ok { color: #0f5132; background: #d9f2e6; } .fsub { color: #33414e; }
   .fcard .emptab { text-align: left; margin-bottom: 0; }
+  #welcome { background: radial-gradient(ellipse at 50% 40%, #1d4a3c, #0b1f19 75%); }
+  .wsign { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 760px; max-width: 86%; padding: 46px 40px 40px; text-align: center; color: #fff;
+    background: #123b2f; border: 6px solid #fff; border-radius: 22px; box-shadow: 0 0 0 10px #123b2f, 0 30px 60px rgba(0,0,0,.6); font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wseal svg { width: 96px; height: 96px; }
+  .w1 { font-size: 26px; letter-spacing: .3em; margin-top: 12px; } .w2 { font-size: 78px; font-weight: 800; letter-spacing: .02em; line-height: 1.05; }
+  .w3 { font-size: 30px; font-style: italic; color: #f0c674; margin-top: 16px; font-family: Georgia, serif; }
+  #welcome.on .wsign { animation: dtfade 1s ease-out; }
+  #realsite { background: #000; } #realsite iframe { width: 100%; height: 100%; border: 0; display: block; }
   /* rehearsal overlay (press D) */
   #hud { position: fixed; right: 8px; bottom: 8px; z-index: 99; background: rgba(0,0,0,.7); color: #0f0; font: 12px "Courier New", monospace; padding: 6px 8px; display: none; pointer-events: none; white-space: pre; }
   #hud.on { display: block; }
@@ -927,6 +935,11 @@
     <div class="mx">meets</div>
     <figure><img src="img/dtposter2.jpg" alt=""><figcaption>Office Space (1999)</figcaption></figure>
   </div></div>
+  <div id="welcome" class="scr"><div class="wsign">
+    <div class="wseal"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#fff"/><circle cx="24" cy="24" r="19" fill="none" stroke="#c98a2b" stroke-width="1.5"/><path d="M13 27c4-1 7-4 9-8 1-2 3-3 5-3 2 0 3 1 4 2l3-1-2 3c0 5-4 9-10 10l-4 4-1-4c-2 0-3-1-4-3z" fill="#123b2f"/></svg></div>
+    <div class="w1">WELCOME TO</div><div class="w2">PALOMA COUNTY</div><div class="w3">Slasher-free since 1986</div>
+  </div></div>
+  <div id="realsite" class="scr"><iframe id="realframe" title="cutoffmyfeet.net"></iframe></div>
   <div id="pc" class="scr"><div class="mb">
     <div class="mbtop"><div class="dots"><i></i><i></i><i></i></div><div class="mtab"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#123b2f"/><path d="M13 27c4-1 7-4 9-8 1-2 3-3 5-3 2 0 3 1 4 2l3-1-2 3c0 5-4 9-10 10l-4 4-1-4c-2 0-3-1-4-3z" fill="#fff"/></svg><span id="pctab">Careers | Paloma County</span></div></div>
     <div class="mbar"><span class="nav">&larr;&rarr;&#8635;</span><div class="omni">&#128274; <span id="pcurl"></span></div></div>
@@ -1163,13 +1176,15 @@ const STEPS = [];
   add({ pc: 'social' }, 'pc', 'DINNERTIME: Mary & Trevor (post)');
   add({ screen: 'dt', dt: 'room' }, 'return', 'DINNERTIME: back to title');
   add({ screen: 'pc', pc: 'funds' }, 'pc', 'DINNERTIME: reclaimed funds $3,000');
+  add({ screen: 'welcome' }, 'welcome', 'closing: Paloma County welcome sign');
+  add({ screen: 'realsite' }, 'realsite', 'closing: the real cutoffmyfeet.net');
 })();
 
 /* ================= RENDERING ================= */
 let step = 0, gen = 0;
 const wait = (ms, g) => new Promise(r => setTimeout(() => r(g === gen), ms));
 const $ = id => document.getElementById(id);
-function showScreen(name) { ['login', 'title', 'desktop', 'crash', 'black', 'dt', 'pc', 'dtref', 'dtref2', 'dtref3', 'dtref4', 'dtmeets'].forEach(s => $(s).classList.toggle('on', s === name)); }
+function showScreen(name) { ['login', 'title', 'desktop', 'crash', 'black', 'dt', 'pc', 'dtref', 'dtref2', 'dtref3', 'dtref4', 'dtmeets', 'welcome', 'realsite'].forEach(s => $(s).classList.toggle('on', s === name)); }
 function setField(id, text, focus) { const f = $(id); f.querySelector('span').textContent = text; f.classList.toggle('focus', !!focus); }
 
 async function typeInto(id, text, g) {
@@ -1590,6 +1605,8 @@ function render(i, animate) {
     if (a === 'return') { d.classList.remove('lit'); d.classList.remove('instant'); d.getBoundingClientRect(); d.classList.add('lit'); }
   }
   if (st.screen === 'pc') pcRender(st, a, g);
+  const rf = $('realframe');
+  if (st.screen === 'realsite') { if (!rf.getAttribute('src')) rf.src = '../index.html'; } else if (rf.getAttribute('src')) rf.removeAttribute('src');
   $('hud').textContent = `step ${i + 1}/${STEPS.length}: ${STEPS[i].label}${STEPS[i + 1] ? '\nnext: ' + STEPS[i + 1].label : '\n(end)'}`;
 }
 function go(n, animate) { n = Math.max(0, Math.min(STEPS.length - 1, n)); if (n === step && animate) return; step = n; render(step, animate); }
