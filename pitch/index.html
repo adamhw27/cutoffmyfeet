@@ -851,6 +851,32 @@
 </style>
 </head>
 <body>
+<div id="gate" style="position:fixed;inset:0;z-index:100001;background:#008080;display:grid;place-items:center;font-family:Tahoma,Arial,sans-serif;font-size:13px">
+  <form id="gateform" style="width:360px;background:#c0c0c0;padding:3px;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf">
+    <div style="height:20px;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:bold;padding:2px 6px">Enter Password</div>
+    <div style="padding:16px 14px 6px">This presentation is password protected.<br><br>
+      <input id="gatepw" type="password" autocomplete="off" autofocus style="width:100%;font:14px Tahoma,Arial,sans-serif;padding:4px;border:0;box-shadow:inset -1px -1px #fff,inset 1px 1px #808080,inset -2px -2px #dfdfdf,inset 2px 2px #0a0a0a">
+      <div id="gatemsg" style="color:#a00;height:18px;margin-top:6px"></div></div>
+    <div style="text-align:right;padding:0 14px 12px"><button type="submit" style="min-width:75px;min-height:23px;font:13px Tahoma,Arial,sans-serif">OK</button></div>
+  </form>
+</div>
+<script>
+(function () {
+  const H = '39bdb403';
+  const h = s => { let x = 0x811c9dc5; for (const c of s.toLowerCase()) { x ^= c.charCodeAt(0); x = Math.imul(x, 0x01000193) >>> 0; } return x.toString(16); };
+  const gate = document.getElementById('gate');
+  let open = false; try { open = sessionStorage.getItem('pitch_ok') === H; } catch (e) {}
+  const unlock = () => { open = true; gate.remove(); try { sessionStorage.setItem('pitch_ok', H); } catch (e) {} };
+  if (open) { gate.remove(); return; }
+  ['keydown', 'pointerdown', 'contextmenu'].forEach(ev => addEventListener(ev, e => { if (!open && !gate.contains(e.target)) { e.stopImmediatePropagation(); } else if (!open) { e.stopPropagation(); } }, true));
+  document.getElementById('gateform').addEventListener('submit', e => {
+    e.preventDefault(); const pw = document.getElementById('gatepw');
+    if (h(pw.value.trim()) === H) unlock();
+    else { document.getElementById('gatemsg').textContent = 'Incorrect password.'; pw.value = ''; pw.focus(); }
+  });
+  setTimeout(() => document.getElementById('gatepw')?.focus(), 50);
+})();
+</script>
 <div id="stage">
 
   <!-- 1. LOGIN -->
