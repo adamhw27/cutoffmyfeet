@@ -382,6 +382,24 @@
   .mgrid i.boom { background: #f00; }
   .mgrid i.n1 { color: #00f; } .mgrid i.n2 { color: #008000; } .mgrid i.n3 { color: #f00; } .mgrid i.n4 { color: #000080; }
   .mgrid i.n5 { color: #800000; } .mgrid i.n6 { color: #008080; } .mgrid i.n7 { color: #000; } .mgrid i.n8 { color: #808080; }
+  .kbody { flex: 1; min-height: 0; display: flex; gap: 8px; padding: 10px; background: #050a14; color: #cfe8ff; font: 13px Tahoma, Arial, sans-serif; box-shadow: var(--sunken); transition: background .8s; }
+  .kmain { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; overflow: auto; }
+  .kmeter { width: 16px; flex-shrink: 0; position: relative; background: #01040a; box-shadow: inset 0 0 0 1px #1b3350; }
+  .kmeter i { position: absolute; left: 2px; right: 2px; top: 2px; height: 0; background: linear-gradient(#7fdcff, #1a4f9c); transition: height .8s; }
+  .ktitle { font: bold 34px "Courier New", monospace; letter-spacing: 4px; color: #7fdcff; text-align: center; text-shadow: 0 0 10px #1e7fbf; margin-top: 24px; }
+  .ktag { text-align: center; font-style: italic; color: #6f9bb8; margin-bottom: 8px; }
+  .kmain p { margin: 0; line-height: 1.4; }
+  .kbtns { display: flex; flex-direction: column; gap: 6px; align-items: center; margin-top: 6px; }
+  .kbtns .b98 { min-width: 160px; }
+  .ksmall { font-size: 11px; color: #6f9bb8; text-align: center; }
+  .kq { font: bold 18px Tahoma, Arial, sans-serif; color: #fff; }
+  .kform input { width: 100%; font: 16px Tahoma, Arial, sans-serif; padding: 4px; border: 0; box-shadow: var(--sunken); }
+  .ktime { height: 6px; background: #0d2135; }
+  .ktime i { display: block; height: 100%; width: 100%; background: #7fdcff; }
+  .ktier { font: bold 17px Tahoma, Arial, sans-serif; }
+  .krows { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .krows td { padding: 3px 4px; border-bottom: 1px solid #13283f; vertical-align: top; }
+  .krows td:last-child { text-align: right; white-space: nowrap; }
   #w-im .title { background: linear-gradient(90deg, #6b2fa0, #c08ae0); }
   #w-im:not(.active) .title { background: linear-gradient(90deg, #808080, #b5b5b5); }
   .imlog { flex: 1; background: #fff; box-shadow: var(--sunken); margin: 2px; padding: 6px 8px; overflow: auto; font: 13px Arial, sans-serif; user-select: text; }
@@ -554,8 +572,9 @@
       <div class="icon"><svg data-i="folder"></svg><span>Control Panel</span></div>
       <div class="icon"><svg data-i="folder"></svg><span>Dial-Up Networking</span></div>
       <div class="icon" data-open="w-mines"><svg data-i="mine"></svg><span>Mines</span></div>
+      <div class="icon" data-open="w-krill"><svg data-i="krill"></svg><span>Krillion</span></div>
     </div>
-    <div class="statusbar"><div>6 object(s)</div><div></div></div>
+    <div class="statusbar"><div>7 object(s)</div><div></div></div>
   </div>
 
     <div class="win" id="w-readme" data-title="about.txt - Notepad" data-icon="note" style="left:200px; top:70px; width:440px; height:380px;">
@@ -610,6 +629,14 @@ Coming Summer 2027.</div>
     <div class="mbody">
       <div class="mhead"><div class="led" id="mleft">010</div><button class="mface" id="mface"></button><div class="led" id="mtime">000</div></div>
       <div class="mgrid" id="mgrid"></div>
+    </div>
+  </div>
+
+    <div class="win" id="w-krill" data-title="Krillion" data-icon="krill" style="left:calc(50% - 190px); top:50px; width:380px; height:470px;">
+    <div class="title"><svg data-i="krill"></svg><span class="t">Krillion</span><button class="tb" data-act="min">_</button><button class="tb x" data-act="close">✕</button></div>
+    <div class="kbody" id="kbody">
+      <div class="kmain" id="kmain"></div>
+      <div class="kmeter" title="Depth"><i id="kfill"></i></div>
     </div>
   </div>
 
@@ -723,6 +750,7 @@ const ICONS = {
   info: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#fff" stroke="#000"/><text x="16" y="23" font-size="18" font-weight="bold" font-family="Times New Roman" text-anchor="middle" fill="#00f">i</text></svg>',
   help: '<svg viewBox="0 0 32 32"><path d="M4 6h10q2 0 2 2v20q0-2-2-2H4zM28 6H18q-2 0-2 2v20q0-2 2-2h10z" fill="#ff8" stroke="#000"/><text x="16" y="21" font-size="14" font-weight="bold" text-anchor="middle" fill="#000080">?</text></svg>',
   power: '<svg viewBox="0 0 32 32" shape-rendering="crispEdges"><rect x="4" y="4" width="24" height="18" fill="#c0c0c0" stroke="#000"/><rect x="7" y="7" width="18" height="12" fill="#000"/><rect x="8" y="24" width="16" height="4" fill="#808080" stroke="#000"/></svg>',
+  krill: '<svg viewBox="0 0 32 32" shape-rendering="crispEdges"><rect x="2" y="2" width="28" height="28" fill="#0a2a4a" stroke="#000"/><path d="M7 19q2-8 11-8h4l3 3-2 2h-4l-2 3q-3 3-7 3z" fill="#f08a7a" stroke="#000"/><path d="M22 11l5-5M23 13l5-2M10 22l-1 4M13 22v4M16 21l1 4" stroke="#f08a7a"/><rect x="20" y="12" width="2" height="2" fill="#000"/></svg>',
   mine: '<svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path d="M15 3h2v26h-2zM3 15h26v2H3zM7 7l2-2 18 18-2 2zM23 5l2 2L7 25l-2-2z" fill="#000"/><circle cx="16" cy="16" r="8" fill="#000"/><rect x="12" y="12" width="3" height="3" fill="#fff"/></svg>',
   im: '<svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path d="M4 6h24v15H14l-6 6v-6H4z" fill="#ffe680" stroke="#000"/><path d="M8 11h16M8 15h11" stroke="#000"/></svg>',
   phone: '<svg viewBox="0 0 32 32" shape-rendering="crispEdges"><rect x="4" y="14" width="24" height="14" fill="#c0c0c0" stroke="#000"/><path d="M4 12q12-10 24 0v4h-6v-3H10v3H4z" fill="#333" stroke="#000"/><path d="M9 18h3v2H9zM14 18h3v2h-3zM19 18h3v2h-3zM9 22h3v2H9zM14 22h3v2h-3zM19 22h3v2h-3z" fill="#fff"/></svg>',
@@ -875,6 +903,7 @@ function closeWin(w) {
     stopPlayer();
     clearTimers();
   }
+  if (w.id === "w-krill") krStart();
 }
 
 document.querySelectorAll(".win").forEach((w => {
@@ -1706,6 +1735,235 @@ function mDraw() {
   }));
   mReset();
 })();
+
+const KR_TIERS = [ [ "Plankton", 10, "⬜", "#9ab4c8" ], [ "Too Clever", 15, "🟫", "#d59a5f" ], [ "Schooler", 30, "🟨", "#ffd84d" ], [ "Rare", 60, "🟩", "#5ee08a" ], [ "Deep Cut", 85, "🟦", "#5aaeff" ], [ "One in a Krillion", 100, "🟪", "#d98aff" ] ];
+
+const KR_DATA = [ [ "Name a country in Africa", "Egypt;South Africa|RSA;Nigeria;Kenya;Morocco;Ethiopia", "Madagascar;Ghana;Algeria;Libya", "Somalia;Sudan;Tanzania;Uganda;Zimbabwe;Senegal;Tunisia;Cameroon", "Mali;Angola;Namibia;Botswana;Rwanda;Zambia", "Burkina Faso;Malawi;Mauritania;Eritrea;Gabon;Lesotho", "Eswatini|Swaziland;Djibouti;Comoros;Sao Tome and Principe|Sao Tome;Cabo Verde|Cape Verde;Equatorial Guinea" ], [ "Name a fish", "Salmon;Tuna;Shark;Goldfish;Cod;Trout", "Clownfish;Swordfish;Catfish;Bass", "Piranha;Halibut;Mackerel;Sardine;Carp;Eel;Barracuda;Pufferfish|puffer|blowfish", "Marlin;Grouper;Anchovy;Herring;Stingray;Tilapia", "Sturgeon;Pike;Haddock;Snapper|red snapper;Seahorse;Flounder", "Coelacanth;Oarfish;Anglerfish;Hagfish;Lamprey;Sunfish|mola mola|mola" ], [ "Name a US state", "California;Texas;Florida;New York;Alaska;Hawaii", "Ohio;Washington;Nevada;Arizona", "Colorado;Oregon;Georgia;Michigan;Illinois;Utah;Tennessee", "Kentucky;Iowa;Kansas;Oklahoma;Louisiana;Montana", "Nebraska;Idaho;Wyoming;Arkansas;New Mexico;Indiana", "Delaware;Rhode Island;North Dakota;Vermont;New Hampshire;South Dakota" ], [ "Name a dog breed", "Labrador|Labrador Retriever|lab;Golden Retriever;Poodle;German Shepherd;Bulldog;Chihuahua", "Pug;Beagle;Husky|Siberian Husky;Dalmatian", "Rottweiler;Boxer;Dachshund|wiener dog;Corgi;Great Dane;Pit Bull|pitbull;Border Collie;Shih Tzu", "Doberman;Greyhound;Saint Bernard|St Bernard;Collie;Mastiff;Schnauzer", "Weimaraner;Bloodhound;Akita;Whippet;Newfoundland;Shar Pei", "Basenji;Xoloitzcuintli|xolo;Komondor;Puli;Borzoi;Otterhound" ], [ "Name a fruit", "Apple;Banana;Orange;Strawberry;Grape;Watermelon", "Tomato;Avocado;Pumpkin;Cucumber", "Mango;Pineapple;Peach;Pear;Cherry;Lemon;Blueberry;Kiwi", "Plum;Raspberry;Lime;Coconut;Papaya;Pomegranate", "Apricot;Fig;Grapefruit;Cranberry;Nectarine;Passion Fruit", "Durian;Rambutan;Lychee|litchi;Mangosteen;Persimmon;Quince;Jackfruit" ], [ "Name a part of the body", "Hand;Head;Foot|feet;Arm;Leg;Eye", "Skin;Hair;Tooth|teeth;Blood", "Nose;Ear;Mouth;Finger;Knee;Elbow;Toe;Heart", "Shoulder;Ankle;Wrist;Liver;Lung;Spine", "Pancreas;Spleen;Kidney;Thumb;Shin;Heel", "Philtrum;Uvula;Hallux;Lunula;Septum;Areola" ], [ "Name a musical instrument", "Guitar;Piano;Drums|drum;Violin;Trumpet;Flute", "Voice|vocals;Triangle;Kazoo;Cowbell", "Saxophone|sax;Bass|bass guitar;Cello;Clarinet;Harp;Ukulele;Harmonica;Trombone", "Tuba;Banjo;Accordion;Xylophone;Oboe;Organ", "Bassoon;French Horn;Mandolin;Bagpipes;Viola;Tambourine", "Theremin;Didgeridoo;Hurdy Gurdy;Sitar;Glockenspiel;Ocarina" ], [ "Name a sea creature that isn't a fish", "Whale;Dolphin;Octopus;Jellyfish;Crab;Shrimp", "Krill;Coral;Sponge|sea sponge;Plankton", "Lobster;Squid;Sea Turtle|turtle;Seal;Starfish|sea star;Sea Lion;Penguin;Oyster", "Clam;Walrus;Manatee;Sea Otter|otter;Orca|killer whale;Sea Urchin|urchin", "Narwhal;Cuttlefish;Mussel;Barnacle;Scallop;Dugong", "Nudibranch|sea slug;Sea Cucumber;Nautilus;Siphonophore;Vampire Squid;Giant Isopod|isopod" ], [ "Name a color", "Red;Blue;Green;Yellow;Black;Purple", "White;Gray|grey;Brown;Pink", "Orange;Teal;Maroon;Navy|navy blue;Gold;Silver;Turquoise;Beige", "Magenta;Cyan;Lavender;Indigo;Crimson;Violet", "Chartreuse;Mauve;Ochre|ocher;Fuchsia;Vermilion|vermillion;Taupe", "Puce;Gamboge;Periwinkle;Cerulean;Celadon;Wenge" ], [ "Name a vegetable", "Carrot;Broccoli;Potato;Lettuce;Corn;Onion", "Mushroom;Rhubarb;Garlic;Peas|pea", "Spinach;Celery;Cabbage;Cauliflower;Bell Pepper|pepper;Zucchini|courgette;Asparagus;Green Beans|beans", "Kale;Beet|beetroot;Radish;Sweet Potato|yam;Eggplant|aubergine;Brussels Sprouts|brussel sprouts", "Artichoke;Leek;Turnip;Parsnip;Okra;Bok Choy|pak choi", "Kohlrabi;Celeriac;Salsify;Fiddleheads|fiddlehead;Romanesco;Jicama" ], [ "Name a sport", "Soccer|football;Basketball;Baseball;Tennis;Golf;Hockey|ice hockey", "Chess;Darts;Bowling;Cheerleading", "Volleyball;Swimming;Boxing;Rugby;Cricket;Wrestling;Lacrosse;Skiing", "Badminton;Gymnastics;Surfing;Fencing;Rowing;Skateboarding", "Water Polo;Curling;Handball;Polo;Archery;Squash", "Sepak Takraw;Hurling;Kabaddi;Jai Alai;Bandy;Korfball" ], [ "Name a mammal", "Dog;Cat;Elephant;Lion;Horse;Cow", "Human|person|people;Whale;Bat;Dolphin", "Tiger;Bear;Monkey;Giraffe;Mouse;Rabbit|bunny;Wolf;Pig", "Kangaroo;Zebra;Gorilla;Deer;Squirrel;Hippo|hippopotamus", "Platypus;Sloth;Armadillo;Hedgehog;Otter;Raccoon", "Pangolin;Aye-aye;Okapi;Tapir;Echidna;Fossa;Solenodon" ], [ "Name a bone in the human body", "Skull;Femur;Rib|ribs;Spine;Jaw|jawbone;Pelvis", "Funny Bone;Tooth|teeth;Backbone;Hip", "Tibia;Collarbone|clavicle;Kneecap|patella;Sternum|breastbone;Humerus;Vertebra|vertebrae", "Fibula;Radius;Ulna;Shoulder Blade|scapula;Tailbone|coccyx;Sacrum", "Mandible;Metatarsal|metatarsals;Phalanges|phalanx;Talus|ankle bone;Calcaneus|heel bone;Carpals", "Hyoid;Stapes|stirrup;Incus|anvil;Malleus|hammer;Navicular;Cuboid" ], [ "Name a dinosaur", "T. rex|t rex|trex|tyrannosaurus|tyrannosaurus rex;Triceratops;Velociraptor|raptor;Stegosaurus;Brontosaurus;Brachiosaurus", "Chicken|bird;Pterodactyl|pteranodon;Plesiosaur;Mosasaurus|mosasaur", "Spinosaurus;Ankylosaurus;Diplodocus;Pachycephalosaurus;Parasaurolophus;Allosaurus;Iguanodon", "Dilophosaurus;Gallimimus;Apatosaurus;Carnotaurus;Giganotosaurus", "Argentinosaurus;Deinonychus;Compsognathus;Therizinosaurus;Oviraptor;Utahraptor", "Micropachycephalosaurus;Nigersaurus;Amargasaurus;Microraptor;Mamenchisaurus;Kosmoceratops" ] ];
+
+const krNorm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim().replace(/^the /, "");
+
+const KR_Q = KR_DATA.map((([q, ...tiers]) => ({
+  q: q,
+  a: tiers.flatMap(((list, tier) => list.split(";").map((e => {
+    const names = e.split("|");
+    return {
+      name: names[0],
+      keys: names.map(krNorm),
+      tier: tier
+    };
+  }))))
+})));
+
+const KR_N = 7, KR_SECS = 25, KR_MAX = 7e3;
+
+function krDist(a, b) {
+  const d = [];
+  for (let i = 0; i <= a.length; i++) {
+    d[i] = [ i ];
+    for (let j = 1; j <= b.length; j++) {
+      d[i][j] = i ? Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : j;
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  }
+  return d[a.length][b.length];
+}
+
+function krMatch(p, input) {
+  const s = krNorm(input);
+  if (!s) return null;
+  let best = null, bd = 99;
+  p.a.forEach((a => a.keys.forEach((k => {
+    if (Math.abs(k.length - s.length) > 2) return;
+    const d = krDist(k, s);
+    if (d <= (k.length > 8 ? 2 : 1) && d < bd) {
+      best = a;
+      bd = d;
+    }
+  }))));
+  return best;
+}
+
+function krToday() {
+  const d = new Date;
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+function krPicks(rand) {
+  const idx = KR_Q.map(((_, i) => i));
+  for (let i = idx.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [ idx[i], idx[j] ] = [ idx[j], idx[i] ];
+  }
+  return idx.slice(0, KR_N);
+}
+
+function krDaily(date) {
+  let s = 2166136261;
+  for (const c of date) s = Math.imul(s ^ c.charCodeAt(0), 16777619);
+  return krPicks((() => {
+    s = s + 1831565813 | 0;
+    let t = Math.imul(s ^ s >>> 15, 1 | s);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  }));
+}
+
+function krSaved() {
+  try {
+    const v = JSON.parse(localStorage.getItem("cmf_krill") || "null");
+    return v && v.date === krToday() ? v : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+let KR = null, krTimer = null;
+
+const krMain = () => document.getElementById("kmain");
+
+const krPts = rows => rows.reduce(((s, r) => s + r.pts), 0);
+
+function krDepth(m) {
+  const d = Math.min(1, m / KR_MAX);
+  document.getElementById("kfill").style.height = `calc(${d * 100}% - 4px * ${d})`;
+  document.getElementById("kbody").style.background = `linear-gradient(180deg, hsl(205 70% ${24 - 20 * d}%), #050a14 ${100 - 40 * d}%)`;
+}
+
+function krStart() {
+  clearTimeout(krTimer);
+  KR = null;
+  krDepth(0);
+  const done = krSaved();
+  krMain().innerHTML = `<div class="ktitle">KRILLION</div><div class="ktag">one in a krillion</div>
+    <p>${KR_N} prompts, ${KR_SECS} seconds each. Everyone says "salmon." The rarer your answer, the deeper you dive.</p>
+    <div class="kbtns">${done ? `<button class="b98" data-k="past">Today's Dive</button><div class="ksmall">Next Daily Dive in <span id="kcount"></span></div>` : `<button class="b98" data-k="daily">Daily Dive</button>`}
+    <button class="b98" data-k="free">Unlimited</button></div>`;
+  krCount();
+}
+
+function krCount() {
+  const el = document.getElementById("kcount");
+  if (!el) return;
+  const s = hoursLeft();
+  el.textContent = [ s / 3600, s / 60 % 60, s % 60 ].map((n => String(Math.floor(n)).padStart(2, "0"))).join(":");
+}
+
+setInterval(krCount, 1e3);
+
+function krBegin(mode) {
+  const date = krToday();
+  KR = {
+    mode: mode,
+    date: date,
+    picks: mode === "daily" ? krDaily(date) : krPicks(Math.random),
+    rows: []
+  };
+  krSave();
+  krAsk();
+}
+
+function krSave() {
+  if (KR.mode !== "daily") return;
+  try {
+    localStorage.setItem("cmf_krill", JSON.stringify({
+      date: KR.date,
+      rows: KR.rows
+    }));
+  } catch (e) {}
+}
+
+function krAsk() {
+  const p = KR_Q[KR.picks[KR.rows.length]];
+  krMain().innerHTML = `<div class="ksmall" style="text-align:left">${KR.mode === "daily" ? "Daily Dive" : "Unlimited"} &middot; prompt ${KR.rows.length + 1} of ${KR_N} &middot; ${(krPts(KR.rows) * 10).toLocaleString()} m</div>
+    <div class="kq">${p.q}</div>
+    <form class="kform" id="kform" autocomplete="off"><input id="kin" maxlength="40" placeholder="Type an answer, press Enter"></form>
+    <div class="ktime"><i id="kbar"></i></div>`;
+  const bar = document.getElementById("kbar");
+  requestAnimationFrame((() => requestAnimationFrame((() => {
+    bar.style.transition = `width ${KR_SECS}s linear`;
+    bar.style.width = "0";
+  }))));
+  document.getElementById("kform").addEventListener("submit", (e => {
+    e.preventDefault();
+    const v = document.getElementById("kin").value;
+    if (krNorm(v)) krAnswer(v);
+  }));
+  document.getElementById("kin").focus();
+  krTimer = setTimeout((() => krAnswer(null)), KR_SECS * 1e3);
+}
+
+function krAnswer(text) {
+  clearTimeout(krTimer);
+  const p = KR_Q[KR.picks[KR.rows.length]];
+  const a = text === null ? null : krMatch(p, text);
+  const tier = a ? a.tier : -1, pts = a ? KR_TIERS[tier][1] : 0;
+  KR.rows.push({
+    q: KR.picks[KR.rows.length],
+    ans: a ? a.name : "",
+    tier: tier,
+    pts: pts
+  });
+  krSave();
+  krDepth(krPts(KR.rows) * 10);
+  const rarer = p.a.filter((x => x.tier > tier)).sort((() => Math.random() - .5)).sort(((x, y) => y.tier - x.tier)).slice(0, 3);
+  const last = KR.rows.length === KR_N;
+  krMain().innerHTML = `<div class="ksmall" style="text-align:left">prompt ${KR.rows.length} of ${KR_N}</div>
+    <div class="kq">${p.q}</div>
+    <p>You said: <b>${text === null ? "(nothing)" : esc(text)}</b>${a && krNorm(text) !== krNorm(a.name) ? ` &rarr; ${esc(a.name)}` : ""}</p>
+    ${a ? `<div class="ktier" style="color:${KR_TIERS[tier][3]}">${KR_TIERS[tier][2]} ${KR_TIERS[tier][0]}</div><p>+${pts} points &middot; +${pts * 10} m deeper</p>` : `<div class="ktier" style="color:#ff6b6b">${text === null ? "Time's up!" : "Not on the list"}</div><p>+0 points</p>`}
+    ${rarer.length ? `<p class="ksmall" style="text-align:left">Rarer answers: ${rarer.map((x => `<span style="color:${KR_TIERS[x.tier][3]}">${esc(x.name)}</span>`)).join(", ")}</p>` : `<p class="ksmall" style="text-align:left">Nothing rarer. Truly one in a krillion.</p>`}
+    <div class="kbtns"><button class="b98" data-k="${last ? "results" : "next"}">${last ? "See Results" : "Next"}</button></div>`;
+  krMain().querySelector("button").focus();
+}
+
+function krResults(rows, mode, date) {
+  clearTimeout(krTimer);
+  const pts = krPts(rows), depth = Math.min(KR_MAX, pts * 10);
+  krDepth(depth);
+  KR = {
+    mode: mode,
+    date: date,
+    rows: rows,
+    picks: rows.map((r => r.q))
+  };
+  krMain().innerHTML = `<div class="ktitle" style="margin-top:0;font-size:24px">${depth.toLocaleString()} m</div>
+    <div class="ktag">${pts} points &middot; ${mode === "daily" ? "Daily Dive " + date : "Unlimited"}</div>
+    <table class="krows">${rows.map((r => `<tr><td>${r.tier < 0 ? "⬛" : KR_TIERS[r.tier][2]}</td><td>${KR_Q[r.q].q}<br><b>${r.ans ? esc(r.ans) : "&mdash;"}</b></td><td>${r.pts}</td></tr>`)).join("")}</table>
+    <div class="kbtns"><button class="b98" data-k="share">Copy Share Text</button><button class="b98" data-k="menu">Main Menu</button>
+    ${mode === "daily" ? `<div class="ksmall">Next Daily Dive in <span id="kcount"></span></div>` : ""}</div>`;
+  krCount();
+}
+
+function krShare(btn) {
+  const pts = krPts(KR.rows);
+  const text = `Krillion ${KR.mode === "daily" ? KR.date : "Unlimited"}\n${KR.rows.map((r => r.tier < 0 ? "⬛" : KR_TIERS[r.tier][2])).join("")}\n${Math.min(KR_MAX, pts * 10).toLocaleString()} m deep. One in a krillion.`;
+  const done = () => btn.textContent = "Copied!";
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(done).catch((() => msgbox(text.replace(/\n/g, "<br>"), {
+    title: "Krillion",
+    kind: "info"
+  }))); else msgbox(text.replace(/\n/g, "<br>"), {
+    title: "Krillion",
+    kind: "info"
+  });
+}
+
+krMain().addEventListener("click", (e => {
+  const b = e.target.closest("[data-k]");
+  if (!b) return;
+  const k = b.dataset.k;
+  if (k === "daily") krBegin("daily");
+  if (k === "free") krBegin("free");
+  if (k === "next") krAsk();
+  if (k === "results") krResults(KR.rows, KR.mode, KR.date);
+  if (k === "menu") krStart();
+  if (k === "share") krShare(b);
+  if (k === "past") {
+    const s = krSaved();
+    krResults(s.rows, "daily", s.date);
+  }
+}));
+
+krStart();
 
 const IM_LINES = [ "hey are u there", "omg", "ok u have to look at this website", '<a data-im="go">http://www.cutoffmyfeet.net</a>', "this guy is gonna cut off his feet. LIVE. on the internet", "its starting RIGHT NOW", "are u ready for this??" ];
 
