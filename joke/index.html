@@ -24,7 +24,6 @@
   .blink { animation: blink .5s steps(1) infinite; } @keyframes blink { 50% { visibility: hidden; } }
   .num { position: absolute; right: 2vw; bottom: 1.5vh; font: 2vh "Times New Roman", serif; color: #888; }
   .foot { position: absolute; left: 2vw; bottom: 1.5vh; font: 1.8vh Arial; color: #666; }
-  /* the transitions, each worse than the last */
   .in-spin { animation: inspin .9s ease-out; } @keyframes inspin { from { transform: rotate(-720deg) scale(0); } }
   .in-checker { animation: inchk .8s steps(6); } @keyframes inchk { from { clip-path: inset(0 100% 0 0); } }
   .in-fly { animation: infly .7s cubic-bezier(.3,1.6,.6,1); } @keyframes infly { from { transform: translate(-120vw, 60vh) rotate(-40deg); } }
@@ -37,7 +36,6 @@
 <body>
 <div class="hint">click or press space</div>
 
-<!-- 1 -->
 <div class="slide" style="background: linear-gradient(135deg, #ff00ea, #00ffd5 50%, #ffe600); text-align:center">
   <div class="word" style="font-size:15vh; margin-top:6vh">CUT OF MY FEAT</div>
   <div style="font-size:5vh; color:#00f; margin-top:4vh; text-shadow:2px 2px #ff0">a movie pitch by Brad (me)</div>
@@ -47,7 +45,6 @@
   <div class="num">1</div>
 </div>
 
-<!-- 2 -->
 <div class="slide" style="background: #00f; color: #ff0">
   <div style="font: bold 8vh Impact, sans-serif; text-decoration: underline wavy #f00">Table of Contense</div>
   <ol class="bul" style="columns:2; font-size:3.6vh">
@@ -58,7 +55,6 @@
   <div class="num">2</div>
 </div>
 
-<!-- 3 -->
 <div class="slide" style="background: #fff url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22%3E%3Ctext y=%2230%22 font-size=%2228%22%3E%F0%9F%A6%B6%3C/text%3E%3C/svg%3E'); color: #0a0">
   <div style="background:#fff; padding:2vh 2vw; border:6px dashed #f0f">
     <div style="font: bold 9vh 'Comic Sans MS'; color:#f00">LOGLINE:</div>
@@ -68,7 +64,6 @@
   <div class="num">3</div>
 </div>
 
-<!-- 4 -->
 <div class="slide" style="background: #ffeb3b; color: #9c27b0">
   <div class="word" style="font-size:8vh">WHY I WANT TO MAKE THIS MOVIE</div>
   <div style="font-size:1.25vh; line-height:1.25; margin-top:3vh; color:#000; text-align:justify">
@@ -78,7 +73,6 @@
   <div class="num">4</div>
 </div>
 
-<!-- 5 -->
 <div class="slide" style="background: radial-gradient(circle, #0f0, #060); color:#fff">
   <div style="font: bold 9vh Papyrus, fantasy; text-shadow: 3px 3px #000">My Inspirations</div>
   <ul class="bul">
@@ -88,7 +82,6 @@
   <div class="num">5</div>
 </div>
 
-<!-- 6 -->
 <div class="slide" style="background: #000; color: #0f0; font-family: 'Courier New', monospace">
   <div style="font-size:7vh">BUDGET</div>
   <div style="display:flex; align-items:center; gap:5vw; margin-top:3vh">
@@ -101,7 +94,6 @@
   <div class="num">6</div>
 </div>
 
-<!-- 7 -->
 <div class="slide" style="background: linear-gradient(#f80, #f00); color:#fff">
   <div style="font: bold 9vh Impact, sans-serif; letter-spacing:.1em">CAST</div>
   <div class="bul" style="font-size:4.6vh; line-height:1.7">
@@ -111,7 +103,6 @@
   <div class="num">7</div>
 </div>
 
-<!-- 8 -->
 <div class="slide" style="background: #c0c0c0; color: #000; text-align:center">
   <div style="font: bold 8vh 'Times New Roman'; margin-top:2vh">What I will film it on:</div>
   <div style="font-size:30vh; margin-top:2vh; transform: rotate(-8deg)">📱</div>
@@ -119,7 +110,6 @@
   <div class="num">8</div>
 </div>
 
-<!-- 9 -->
 <div class="slide" style="background: #f0f; color: #ff0; text-align:center">
   <div class="word blink" style="font-size:12vh; margin-top:14vh">FUN FACT!!!</div>
   <div style="font-size:6vh; color:#fff; margin-top:5vh; text-shadow:3px 3px #00f">feet have bones in them</div>
@@ -127,14 +117,12 @@
   <div class="num">9</div>
 </div>
 
-<!-- 10 -->
 <div class="slide" style="background: #fff; color:#000; text-align:center">
   <div style="font-size:9vh; margin-top:18vh">Any Questions?</div>
   <div style="font-size:3vh; color:#aaa; margin-top:2vh">(please no)</div>
   <div class="num">10</div>
 </div>
 
-<!-- 11 -->
 <div class="slide" style="background: #000; text-align:center">
   <div class="word" style="font-size:20vh; margin-top:12vh">THE END</div>
   <div style="font-size:4vh; color:#fff; margin-top:6vh">THANK YOU FOR WATCHING MY PITCH</div>
@@ -144,22 +132,53 @@
 </div>
 
 <script>
-const slides = [...document.querySelectorAll('.slide')];
-const trans = ['in-spin', 'in-checker', 'in-fly', 'in-zoom', 'in-flip', 'in-shake'];
-const snd = ['ding', 'error', 'im', 'click', 'trash'].map(n => { const a = new Audio('../sounds/' + n + '.mp3'); a.preload = 'auto'; return a; });
+const slides = [ ...document.querySelectorAll(".slide") ];
+
+const trans = [ "in-spin", "in-checker", "in-fly", "in-zoom", "in-flip", "in-shake" ];
+
+const snd = [ "ding", "error", "im", "click", "trash" ].map((n => {
+  const a = new Audio("../sounds/" + n + ".mp3");
+  a.preload = "auto";
+  return a;
+}));
+
 let i = 0;
+
 function show(n, fx) {
   i = (n + slides.length) % slides.length;
-  slides.forEach(s => { s.classList.remove('on', ...trans); });
-  const s = slides[i]; s.classList.add('on');
-  if (fx) { s.classList.add(trans[i % trans.length]); try { const a = snd[i % snd.length].cloneNode(); a.volume = .5; a.play().catch(() => {}); } catch (e) {} }
+  slides.forEach((s => {
+    s.classList.remove("on", ...trans);
+  }));
+  const s = slides[i];
+  s.classList.add("on");
+  if (fx) {
+    s.classList.add(trans[i % trans.length]);
+    try {
+      const a = snd[i % snd.length].cloneNode();
+      a.volume = .5;
+      a.play().catch((() => {}));
+    } catch (e) {}
+  }
 }
-addEventListener('keydown', e => {
-  if ([' ', 'ArrowRight', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1, true); }
-  if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1, false); }
-  if (e.key === 'f' || e.key === 'F') { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
-});
-addEventListener('pointerdown', e => { if (e.button === 0) show(i + 1, true); });
+
+addEventListener("keydown", (e => {
+  if ([ " ", "ArrowRight", "PageDown", "Enter" ].includes(e.key)) {
+    e.preventDefault();
+    show(i + 1, true);
+  }
+  if ([ "ArrowLeft", "PageUp", "Backspace" ].includes(e.key)) {
+    e.preventDefault();
+    show(i - 1, false);
+  }
+  if (e.key === "f" || e.key === "F") {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.();
+  }
+}));
+
+addEventListener("pointerdown", (e => {
+  if (e.button === 0) show(i + 1, true);
+}));
+
 show(0, false);
 </script>
 </body>

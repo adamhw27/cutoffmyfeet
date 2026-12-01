@@ -36,9 +36,7 @@
   .screen { position: fixed; inset: 0; display: none; }
   .screen.on { display: block; }
   u { text-decoration: underline; }
-
-
-  /* ---------- BIOS ---------- */
+  
   #bios { background: #000; color: #aaa; font-family: "Courier New", Courier, monospace; font-size: 15px; line-height: 1.35; padding: 24px 28px; white-space: pre-wrap; }
   #bios .hi { color: #fff; } #bios .ok { color: #5f5; } #bios .warn { color: #ff5; }
   #bios .logo { position: absolute; right: 28px; top: 24px; text-align: right; }
@@ -47,8 +45,7 @@
   #bios .foot { position: absolute; left: 28px; bottom: 20px; right: 28px; }
   .cursor { display: inline-block; width: 9px; height: 15px; background: #aaa; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
-
-  /* ---------- SPLASH ---------- */
+  
   #splash { background: linear-gradient(#5a8fd6 0%, #8fb8ea 45%, #c9ddf5 100%); overflow: hidden; }
   #splash .cloud { position: absolute; background: #fff; border-radius: 50%; filter: blur(14px); opacity: .85; }
   #splash .brand { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); text-align: center; color: #fff; text-shadow: 2px 2px 0 rgba(0,0,0,.35); white-space: nowrap; }
@@ -61,8 +58,7 @@
   #splash .sub { font-family: Arial, sans-serif; font-size: 15px; letter-spacing: 4px; margin-top: 4px; }
   #splash .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: repeating-linear-gradient(90deg, #00f 0 40px, #0af 40px 80px, #fff 80px 90px, #0af 90px 130px, #00f 130px 170px); background-size: 340px 14px; animation: slide 1.1s linear infinite; }
   @keyframes slide { to { background-position: 340px 0; } }
-
-  /* ---------- DESKTOP ---------- */
+  
   #desktop { background: var(--desk); }
   #wallpaper { position: absolute; inset: 0 0 30px 0; display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end; padding: 0 36px 40px 0; gap: 10px; pointer-events: none; opacity: .5; }
   .wmark { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 110px; height: 110px; }
@@ -75,7 +71,6 @@
   .icon span { padding: 1px 2px; line-height: 1.2; font-size: 11px; word-break: break-word; }
   .icon.sel span { background: var(--navy); outline: 1px dotted #ff0; }
   .icon.sel svg { filter: brightness(.6) sepia(1) hue-rotate(190deg) saturate(4); }
-
   .win { position: absolute; background: var(--face); box-shadow: var(--raised); padding: 3px; display: none; flex-direction: column; min-width: 220px; }
   .win.open { display: flex; } .win.min { display: none; }
   .title { height: 20px; background: linear-gradient(90deg, #808080, #b5b5b5); color: #c0c0c0; display: flex; align-items: center; padding: 0 2px 0 3px; gap: 4px; font-weight: bold; font-size: 12px; flex-shrink: 0; }
@@ -94,8 +89,7 @@
   button.b98 { font-family: var(--ui-font); font-size: 12px; background: var(--face); border: 0; box-shadow: var(--raised); min-width: 75px; min-height: 23px; padding: 0 12px; color: #000; }
   button.b98:active { box-shadow: var(--pressed); }
   button.b98:focus { outline: 1px dotted #000; outline-offset: -4px; }
-
-  /* Browser */
+  
   .toolbar { display: flex; gap: 1px; padding: 2px; border-top: 1px solid var(--shadow); border-bottom: 1px solid var(--white); box-shadow: 0 1px 0 var(--shadow); flex-shrink: 0; }
   .toolbar .tool { display: flex; flex-direction: column; align-items: center; min-width: 50px; padding: 2px 4px; font-size: 11px; }
   .toolbar .tool:hover { box-shadow: inset -1px -1px var(--shadow), inset 1px 1px var(--white); }
@@ -116,8 +110,7 @@
   .progress { width: 120px; height: 12px; display: none; gap: 1px; padding: 1px; }
   .loading .progress { display: flex; }
   .progress i { width: 7px; background: var(--navy); }
-
-  /* ---------- THE IN-WORLD WEBSITE ---------- */
+  
   .site { min-height: 100%; color: #000; font-family: "Times New Roman", Times, serif; font-size: 16px; padding: 10px 8px 24px;
     background-color: #ece6cf;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='118' height='104'%3E%3Cg transform='rotate(-22 50 52)' opacity='.14'%3E%3Cpath d='M38 18h22v44q0 7 7 9l22 7q9 3 7 12q-2 7-10 7H42q-8 0-8-8z' fill='%23f6d6ae' stroke='%23888' stroke-width='3' stroke-linejoin='round'/%3E%3Cellipse cx='49' cy='18' rx='11' ry='5' fill='%23e36b6b' stroke='%23888' stroke-width='3'/%3E%3Cellipse cx='49' cy='18' rx='4' ry='2' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E");
@@ -160,7 +153,6 @@
   .form98 input, .form98 select, .form98 textarea { font: 14px Arial, sans-serif; width: 260px; max-width: 100%; }
   .form98 button { margin-top: 8px; font: bold 13px Arial, sans-serif; }
   .price td { border: 1px solid #000; padding: 4px 10px; font: 14px Arial, sans-serif; background: #fff; }
-  /* ads (fictional advertisers from the script) */
   .ads { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 24px 0 10px; }
   .ad { display: block; width: 468px; max-width: 100%; height: 60px; overflow: hidden; position: relative; cursor: pointer; text-decoration: none !important; border: 1px solid #000; }
   .site a.ad-ammo { background: repeating-linear-gradient(-45deg, #2b3a14 0 12px, #36481b 12px 24px); color: #fc0; display: flex; align-items: center; gap: 12px; padding: 0 10px; font: 26px Impact, "Arial Black", sans-serif; }
@@ -194,7 +186,6 @@
   .hits { display: inline-flex; gap: 1px; background: #000; padding: 2px; vertical-align: middle; }
   .hits b { font: 15px "Courier New", monospace; color: #0f0; background: #030; width: 12px; text-align: center; }
   .disclaimer { margin: 18px auto 0; max-width: 620px; font: 11px Verdana, Arial, sans-serif; text-align: center; color: #333; border-top: 1px solid #000; padding-top: 8px; }
-  /* player */
   .player { margin: 10px auto; width: 100%; max-width: 360px; background: #c0c0c0; border: 2px outset #fff; padding: 3px; font-family: var(--ui-font); font-size: 11px; text-align: left; }
   .player .ph { background: linear-gradient(90deg, #333, #666); color: #fff; padding: 2px 4px; font-weight: bold; display: flex; justify-content: space-between; }
   .screenbox { position: relative; aspect-ratio: 4 / 3; background: #000; overflow: hidden; border: 2px inset #fff; }
@@ -279,7 +270,6 @@
   .bubble.flinch { transform: translate(2px, -1px) skewX(-6deg); filter: invert(1); }
   .upd { text-align: center; }
   .upd b.h { color: #000; }
-  /* ---------- In-world site, Win98 framework look ---------- */
   .site.w9 { padding: 14px 10px 24px; }
   .w9 .frame { max-width: 760px; margin: 0 auto 14px; background: #c0c0c0; padding: 3px; box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf, 3px 3px 0 rgba(0,0,0,.25); }
   .w9 .bar { height: 22px; background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font: bold 12px var(--ui-font); display: flex; align-items: center; justify-content: space-between; padding: 0 3px 0 6px; }
@@ -317,7 +307,6 @@
     .w9 .tab { padding: 5px 8px 4px; }
     .w9 .paper { padding: 12px; font-size: 16px; }
   }
-  /* ---------- late-90s homepage look ---------- */
   .top90 { text-align: center; margin: 4px 0 8px; }
   .mast90 { display: inline-block; font: bold 56px/1 "Times New Roman", Times, serif; color: #b00000; letter-spacing: 3px;
     text-shadow: 1px 1px 0 #5a0000, 2px 2px 0 #5a0000, 3px 3px 0 #5a0000, 4px 4px 0 #3a0000, 7px 7px 6px rgba(0,0,0,.45); }
@@ -337,7 +326,6 @@
   .rvd { font: bold 14px "Courier New", monospace; letter-spacing: 3px; color: #8b0000; } .rvs { font-size: 13px; color: #555; }
   .rv a { color: #00e; text-decoration: underline; cursor: pointer; }
   @media (max-width: 700px) { .mast90 { font-size: 34px; letter-spacing: 1px; } .sidecount { display: none; } }
-  /* calendar (Date/Time Properties) */
   #w-cal .body { padding: 10px; display: flex; gap: 12px; flex-wrap: wrap; }
   #w-cal .tabsx { display: flex; padding: 6px 6px 0; }
   #w-cal .tabsx span { padding: 3px 10px; box-shadow: inset -1px 0 #0a0a0a, inset 1px 1px #fff, inset -2px 0 #808080, inset 2px 2px #dfdfdf; border-radius: 3px 3px 0 0; position: relative; top: 2px; }
@@ -357,7 +345,6 @@
   .clockface i { position: absolute; left: 50%; bottom: 50%; transform-origin: 50% 100%; background: #000; }
   .tz { text-align: center; background: #fff; box-shadow: var(--sunken); padding: 2px; }
   #clock { cursor: default; }
-  /* title card */
   #titlecard { position: fixed; inset: 0; background: #000; z-index: 99999; display: none; overflow: hidden; color: #eee; cursor: pointer; }
   #titlecard.on { display: block; }
   #titlecard .grainx { position: absolute; inset: -20%; opacity: .12; background: repeating-radial-gradient(circle at 30% 40%, #fff 0 1px, transparent 1px 3px); animation: grainx .2s steps(3) infinite; pointer-events: none; }
@@ -384,7 +371,6 @@
   #crash { position: fixed; inset: 0; z-index: 100000; background: #0000aa; display: none; place-items: center; cursor: none; }
   #crash.on { display: grid; }
   #bsod { width: min(100vw, 133.333vh); height: min(75vw, 100vh); image-rendering: pixelated; image-rendering: crisp-edges; }
-  /* mines */
   #w-mines .mbody { padding: 6px; }
   .mhead { display: flex; justify-content: space-between; align-items: center; padding: 4px 5px; box-shadow: var(--sunken); margin-bottom: 6px; }
   .mhead .led { background: #000; color: #f00; font: bold 20px/1 "Courier New", monospace; padding: 2px 3px; letter-spacing: 1px; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; }
@@ -396,7 +382,6 @@
   .mgrid i.boom { background: #f00; }
   .mgrid i.n1 { color: #00f; } .mgrid i.n2 { color: #008000; } .mgrid i.n3 { color: #f00; } .mgrid i.n4 { color: #000080; }
   .mgrid i.n5 { color: #800000; } .mgrid i.n6 { color: #008080; } .mgrid i.n7 { color: #000; } .mgrid i.n8 { color: #808080; }
-  /* instant message */
   #w-im .title { background: linear-gradient(90deg, #6b2fa0, #c08ae0); }
   #w-im:not(.active) .title { background: linear-gradient(90deg, #808080, #b5b5b5); }
   .imlog { flex: 1; background: #fff; box-shadow: var(--sunken); margin: 2px; padding: 6px 8px; overflow: auto; font: 13px Arial, sans-serif; user-select: text; }
@@ -446,13 +431,11 @@
   .scare .sgrain { position: absolute; inset: 0; opacity: 0; background: repeating-radial-gradient(circle at 40% 30%, #fff 0 1px, transparent 1px 3px); }
   .scare.go .sgrain { opacity: .25; animation: grainx .1s steps(3) infinite; }
   @keyframes grainx { 33% { transform: translate(2%, -1%); } 66% { transform: translate(-1%, 2%); } }
-  /* server error page */
   .errpage { padding: 20px 26px; font: 13px Verdana, Arial, sans-serif; color: #000; background: #fff; min-height: 100%; }
   .errpage h2 { font: bold 18px Verdana, Arial, sans-serif; margin: 0 0 4px; }
   .errpage hr { border: 0; border-top: 1px solid #999; }
   .errpage li { margin: 6px 0; }
-
-  /* Notepad / explorer / media */
+  
   .notepad { background: #fff; box-shadow: var(--sunken); padding: 4px 6px; font-family: "Fixedsys", "Lucida Console", "Courier New", monospace; font-size: 13px; white-space: pre-wrap; user-select: text; -webkit-user-select: text; }
   .explorer { background: #fff; box-shadow: var(--sunken); display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; padding: 8px; }
   .explorer .icon { color: #000; }
@@ -463,15 +446,13 @@
   .seek { flex: 1; height: 6px; box-shadow: var(--sunken); background: #fff; margin: 0 6px; }
   .dialog .body { display: flex; gap: 14px; padding: 14px 12px 8px; align-items: flex-start; }
   .dialog .btns { display: flex; justify-content: center; gap: 6px; padding: 6px 0 8px; }
-  /* Dial-up dialog */
   #w-dial .body { display: flex; gap: 14px; padding: 14px 12px 6px; align-items: center; }
   #w-dial .anim { width: 92px; height: 44px; position: relative; flex-shrink: 0; }
   #w-dial .anim svg { position: absolute; width: 32px; height: 32px; top: 6px; }
   #w-dial .anim .dots { position: absolute; left: 34px; top: 20px; width: 24px; height: 4px; background: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 5px); animation: dots .5s steps(3) infinite; }
   @keyframes dots { 0% { clip-path: inset(0 100% 0 0); } 100% { clip-path: inset(0 0 0 0); } }
   #w-dial .fields { font-size: 12px; line-height: 1.7; }
-
-  /* Taskbar */
+  
   #taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; background: var(--face); box-shadow: inset 0 1px var(--light), inset 0 2px var(--white); display: flex; align-items: center; gap: 3px; padding: 3px 2px 2px; z-index: 9000; }
   #startbtn { display: flex; align-items: center; gap: 3px; height: 22px; padding: 0 5px 0 3px; font-weight: bold; font-family: var(--ui-font); font-size: 12px; background: var(--face); border: 0; box-shadow: var(--raised); color: #000; }
   #startbtn.down { box-shadow: var(--pressed); }
@@ -502,7 +483,6 @@
   #shutdown small { font-size: 13px; color: #555; cursor: pointer; }
   #dim { position: absolute; inset: 0; background: repeating-conic-gradient(#000 0 25%, transparent 0 50%) 0 0 / 2px 2px; display: none; z-index: 9700; }
   #dim.on { display: block; }
-
   @media (max-width: 640px) {
     .win.open:not(.dialog):not(#w-dial) { left: 0 !important; top: 0 !important; width: 100% !important; height: calc(100% - 30px) !important; }
     .win.dialog.open, #w-dial.open { left: 8px !important; right: 8px; width: auto !important; top: 30% !important; }
@@ -516,14 +496,12 @@
 </head>
 <body>
 
-<!-- 1. BIOS -->
 <div id="bios" class="screen">
   <div class="logo"><div class="gf">K</div><small>Energy Saver</small></div>
   <div id="biostext"></div>
   <div class="foot">Press <span class="hi">DEL</span> to enter SETUP, <span class="hi">ESC</span> to skip memory test<br>12/21/01-i440BX-GF-2A69KC09C-00</div>
 </div>
 
-<!-- 2. SPLASH -->
 <div id="splash" class="screen on">
   <div class="brand">
     <div class="mark"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><i></i></div>
@@ -533,13 +511,11 @@
   <div class="bar"></div>
 </div>
 
-<!-- 3. DESKTOP -->
 <div id="desktop" class="screen">
   <div id="wallpaper"><div class="wmark"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><i></i></div><div class="wname">Kestrel<sup>98</sup></div></div>
   <div id="icons"></div>
 
-  <!-- Browser -->
-  <div class="win" id="w-browser" data-title="CutOffMyFeet - WebSurfer" data-icon="globe" style="left:100px; top:12px; width:min(860px, calc(100% - 116px)); height:calc(100% - 52px);">
+    <div class="win" id="w-browser" data-title="CutOffMyFeet - WebSurfer" data-icon="globe" style="left:100px; top:12px; width:min(860px, calc(100% - 116px)); height:calc(100% - 52px);">
     <div class="title"><svg data-i="globe"></svg><span class="t" id="btitle">CutOffMyFeet - WebSurfer</span><button class="tb" data-act="min">_</button><button class="tb" data-act="max">□</button><button class="tb x" data-act="close">✕</button></div>
     <div class="menubar"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>G</u>o</span><span>F<u>a</u>vorites</span><span><u>H</u>elp</span></div>
     <div class="toolbar">
@@ -559,8 +535,7 @@
     <div class="statusbar"><div id="bstatus">Done</div><div class="progress" id="prog"></div><div>Internet zone</div></div>
   </div>
 
-  <!-- Dial-up -->
-  <div class="win dialog" id="w-dial" data-title="Connecting to KestrelNet" data-icon="phone" style="left:calc(50% - 175px); top:calc(50% - 90px); width:350px;">
+    <div class="win dialog" id="w-dial" data-title="Connecting to KestrelNet" data-icon="phone" style="left:calc(50% - 175px); top:calc(50% - 90px); width:350px;">
     <div class="title"><svg data-i="phone"></svg><span class="t">Connecting to KestrelNet</span><button class="tb x" data-act="close">✕</button></div>
     <div class="body">
       <div class="anim"><svg data-i="computer" style="left:0"></svg><div class="dots"></div><svg data-i="globe" style="left:60px"></svg></div>
@@ -569,8 +544,7 @@
     <div class="btns"><button class="b98" data-act="close">Cancel</button></div>
   </div>
 
-  <!-- My Computer -->
-  <div class="win" id="w-computer" data-title="My Computer" data-icon="computer" style="left:160px; top:60px; width:380px; height:270px;">
+    <div class="win" id="w-computer" data-title="My Computer" data-icon="computer" style="left:160px; top:60px; width:380px; height:270px;">
     <div class="title"><svg data-i="computer"></svg><span class="t">My Computer</span><button class="tb" data-act="min">_</button><button class="tb" data-act="max">□</button><button class="tb x" data-act="close">✕</button></div>
     <div class="menubar"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
     <div class="body explorer">
@@ -584,8 +558,7 @@
     <div class="statusbar"><div>6 object(s)</div><div></div></div>
   </div>
 
-  <!-- README -->
-  <div class="win" id="w-readme" data-title="about.txt - Notepad" data-icon="note" style="left:200px; top:70px; width:440px; height:380px;">
+    <div class="win" id="w-readme" data-title="about.txt - Notepad" data-icon="note" style="left:200px; top:70px; width:440px; height:380px;">
     <div class="title"><svg data-i="note"></svg><span class="t">about.txt - Notepad</span><button class="tb" data-act="min">_</button><button class="tb" data-act="max">□</button><button class="tb x" data-act="close">✕</button></div>
     <div class="menubar"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>S</u>earch</span><span><u>H</u>elp</span></div>
     <div class="body notepad">CUT OFF MY FEET
@@ -614,16 +587,14 @@ Cast and crew to be announced.
 Coming Summer 2027.</div>
   </div>
 
-  <!-- Trailer -->
-  <div class="win" id="w-film" data-title="TRAILER.MPG - Media Player" data-icon="film" style="left:240px; top:110px; width:440px; height:330px;">
+    <div class="win" id="w-film" data-title="TRAILER.MPG - Media Player" data-icon="film" style="left:240px; top:110px; width:440px; height:330px;">
     <div class="title"><svg data-i="film"></svg><span class="t">TRAILER.MPG - Media Player</span><button class="tb" data-act="min">_</button><button class="tb" data-act="max">□</button><button class="tb x" data-act="close">✕</button></div>
     <div class="menubar"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>D</u>evice</span><span>S<u>c</u>ale</span><span><u>H</u>elp</span></div>
     <div class="mplayer"><div class="noise"></div><div>TRAILER.MPG<br><br><span style="color:#777">Opening...</span></div></div>
     <div class="controls"><button class="b98" data-err="TRAILER.MPG<br><br>Cannot play the file. The file is not available yet.">▶</button><button class="b98">■</button><div class="seek"></div><span>00:00</span></div>
   </div>
 
-  <!-- Recycle Bin -->
-  <div class="win" id="w-bin" data-title="Recycle Bin" data-icon="bin" style="left:300px; top:150px; width:380px; height:240px;">
+    <div class="win" id="w-bin" data-title="Recycle Bin" data-icon="bin" style="left:300px; top:150px; width:380px; height:240px;">
     <div class="title"><svg data-i="bin"></svg><span class="t">Recycle Bin</span><button class="tb" data-act="min">_</button><button class="tb" data-act="max">□</button><button class="tb x" data-act="close">✕</button></div>
     <div class="menubar"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span id="emptybin"><u>E</u>mpty Recycle Bin</span></div>
     <div class="body explorer" id="binfiles">
@@ -633,8 +604,7 @@ Coming Summer 2027.</div>
     <div class="statusbar"><div id="binstat">2 object(s)</div><div>48.2KB</div></div>
   </div>
 
-  <!-- Mines -->
-  <div class="win" id="w-mines" data-title="Mines" data-icon="mine" style="left:calc(50% - 90px); top:90px;">
+    <div class="win" id="w-mines" data-title="Mines" data-icon="mine" style="left:calc(50% - 90px); top:90px;">
     <div class="title"><svg data-i="mine"></svg><span class="t">Mines</span><button class="tb" data-act="min">_</button><button class="tb x" data-act="close">✕</button></div>
     <div class="menubar"><span><u>G</u>ame</span><span><u>H</u>elp</span></div>
     <div class="mbody">
@@ -643,16 +613,14 @@ Coming Summer 2027.</div>
     </div>
   </div>
 
-  <!-- Instant message -->
-  <div class="win" id="w-im" data-title="bradley - Instant Message" data-icon="im" style="right:24px; bottom:46px; width:330px; height:330px;">
+    <div class="win" id="w-im" data-title="bradley - Instant Message" data-icon="im" style="right:24px; bottom:46px; width:330px; height:330px;">
     <div class="title"><svg data-i="im"></svg><span class="t">bradley - Instant Message</span><button class="tb" data-act="min">_</button><button class="tb x" data-act="close">✕</button></div>
     <div class="menubar"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>I</u>nsert</span><span><u>P</u>eople</span></div>
     <div class="imlog" id="imlog"></div>
     <div class="imtype"><input id="imin" maxlength="80"><button class="b98" id="imsend">Send</button></div>
   </div>
 
-  <!-- Message dialog -->
-  <div class="win dialog" id="w-error" data-title="Error" data-icon="warn" style="left:calc(50% - 170px); top:calc(50% - 80px); width:340px;">
+    <div class="win dialog" id="w-error" data-title="Error" data-icon="warn" style="left:calc(50% - 170px); top:calc(50% - 80px); width:340px;">
     <div class="title"><span class="t" id="errtitle">Error</span><button class="tb x" data-act="close">✕</button></div>
     <div class="body"><svg data-i="warn" style="width:32px;height:32px;flex-shrink:0" id="erricon"></svg><div id="errmsg"></div></div>
     <div class="btns"><button class="b98" data-act="close">OK</button></div>
@@ -678,8 +646,7 @@ Coming Summer 2027.</div>
     <div id="tasks"></div>
     <div id="tray"><svg data-i="net" id="net"></svg><svg data-i="speaker" id="vol"></svg><span id="clock" title="Monday, January 07, 2002">12:00 AM</span></div>
   </div>
-  <!-- Date/Time Properties -->
-  <div class="win dialog" id="w-cal" data-title="Date/Time Properties" data-icon="note" style="left:calc(50% - 205px); top:calc(50% - 170px); width:410px;">
+    <div class="win dialog" id="w-cal" data-title="Date/Time Properties" data-icon="note" style="left:calc(50% - 205px); top:calc(50% - 170px); width:410px;">
     <div class="title"><span class="t">Date/Time Properties</span><button class="tb x" data-act="close">✕</button></div>
     <div class="tabsx"><span class="cur">Date &amp; Time</span><span>Time Zone</span></div>
     <div class="tabbody">
@@ -699,7 +666,6 @@ Coming Summer 2027.</div>
   <div id="dim"></div>
 </div>
 
-<!-- Title card (Jan 8 easter egg) -->
 <div id="titlecard">
   <div class="leader" id="leader"><div class="ring" id="ring"><span class="num" id="lnum">3</span></div></div>
   <div class="card" id="tcard">
@@ -710,20 +676,38 @@ Coming Summer 2027.</div>
   </div>
 </div>
 
-<!-- Crash screen (after the title card) -->
 <div id="crash"><canvas id="bsod" width="720" height="400"></canvas></div>
 
-<!-- 4. SHUT DOWN -->
 <div id="shutdown"><div>It's now safe to turn off<br>your computer.</div><small id="restart">[ click to restart ]</small></div>
 
 <script>
-/* ================= SOUND ================= */
-const SND = {}; let muted = false;
-['post', 'hdd', 'startup', 'shutdown', 'ding', 'error', 'click', 'trash', 'dialup', 'im', 'slice', 'static'].forEach(n => { const a = new Audio('sounds/' + n + '.mp3'); a.preload = 'auto'; SND[n] = a; });
-function play(n, vol = 1) { if (muted || !SND[n]) return; try { const a = SND[n]; a.pause(); a.currentTime = 0; a.volume = vol; a.play().catch(() => {}); } catch (e) {} }
-function stopSnd(n) { try { SND[n].pause(); } catch (e) {} }
+const SND = {};
 
-/* ================= ICONS (original pixel-style SVGs) ================= */
+let muted = false;
+
+[ "post", "hdd", "startup", "shutdown", "ding", "error", "click", "trash", "dialup", "im", "slice", "static" ].forEach((n => {
+  const a = new Audio("sounds/" + n + ".mp3");
+  a.preload = "auto";
+  SND[n] = a;
+}));
+
+function play(n, vol = 1) {
+  if (muted || !SND[n]) return;
+  try {
+    const a = SND[n];
+    a.pause();
+    a.currentTime = 0;
+    a.volume = vol;
+    a.play().catch((() => {}));
+  } catch (e) {}
+}
+
+function stopSnd(n) {
+  try {
+    SND[n].pause();
+  } catch (e) {}
+}
+
 const ICONS = {
   computer: '<svg viewBox="0 0 32 32" shape-rendering="crispEdges"><rect x="4" y="3" width="24" height="18" fill="#c0c0c0" stroke="#000"/><rect x="7" y="6" width="18" height="12" fill="#008080"/><rect x="12" y="21" width="8" height="3" fill="#808080"/><rect x="6" y="24" width="20" height="5" fill="#c0c0c0" stroke="#000"/><rect x="20" y="26" width="4" height="1" fill="#0a0"/></svg>',
   bin: '<svg viewBox="0 0 32 32" shape-rendering="crispEdges"><rect x="7" y="6" width="18" height="3" fill="#c0c0c0" stroke="#000"/><path d="M9 9h14l-2 20H11z" fill="#dfdfdf" stroke="#000"/><path d="M13 12v14M16 12v14M19 12v14" stroke="#808080"/></svg>',
@@ -756,545 +740,774 @@ const ICONS = {
   print: '<svg viewBox="0 0 24 24" shape-rendering="crispEdges"><rect x="6" y="2" width="12" height="7" fill="#fff" stroke="#000"/><rect x="2" y="9" width="20" height="9" fill="#c0c0c0" stroke="#000"/><rect x="6" y="15" width="12" height="7" fill="#fff" stroke="#000"/></svg>',
   page: '<svg viewBox="0 0 16 16"><path d="M3 1h7l3 3v11H3z" fill="#fff" stroke="#000"/><circle cx="8" cy="9" r="3.4" fill="#1e5fd6"/></svg>'
 };
+
 function paintIcons(root = document) {
-  root.querySelectorAll('svg[data-i]').forEach(s => {
-    const tmp = document.createElement('div'); tmp.innerHTML = ICONS[s.dataset.i] || '';
-    const n = tmp.firstChild; if (!n) return;
-    ['style', 'id'].forEach(a => { if (s.getAttribute(a)) n.setAttribute(a, s.getAttribute(a)); });
+  root.querySelectorAll("svg[data-i]").forEach((s => {
+    const tmp = document.createElement("div");
+    tmp.innerHTML = ICONS[s.dataset.i] || "";
+    const n = tmp.firstChild;
+    if (!n) return;
+    [ "style", "id" ].forEach((a => {
+      if (s.getAttribute(a)) n.setAttribute(a, s.getAttribute(a));
+    }));
     s.replaceWith(n);
-  });
+  }));
 }
 
-/* ================= MESSAGE BOX ================= */
-function msgbox(html, { title = 'Error', kind = 'warn' } = {}) {
-  document.getElementById('errmsg').innerHTML = html;
-  document.getElementById('errtitle').textContent = title;
-  const old = document.getElementById('erricon'); const tmp = document.createElement('div'); tmp.innerHTML = ICONS[kind];
-  const n = tmp.firstChild; n.id = 'erricon'; n.setAttribute('style', 'width:32px;height:32px;flex-shrink:0'); old.replaceWith(n);
-  play(kind === 'warn' ? 'error' : 'ding');
-  openWin('w-error');
+function msgbox(html, {title: title = "Error", kind: kind = "warn"} = {}) {
+  document.getElementById("errmsg").innerHTML = html;
+  document.getElementById("errtitle").textContent = title;
+  const old = document.getElementById("erricon");
+  const tmp = document.createElement("div");
+  tmp.innerHTML = ICONS[kind];
+  const n = tmp.firstChild;
+  n.id = "erricon";
+  n.setAttribute("style", "width:32px;height:32px;flex-shrink:0");
+  old.replaceWith(n);
+  play(kind === "warn" ? "error" : "ding");
+  openWin("w-error");
 }
 
-/* ================= DESKTOP ICONS ================= */
-const DESK = [
-  { label: 'My Computer', icon: 'computer', open: 'w-computer' },
-  { label: 'Recycle Bin', icon: 'bin', open: 'w-bin' },
-  { label: 'WebSurfer', icon: 'globe', open: 'w-browser' },
-  { label: 'about.txt', icon: 'note', open: 'w-readme' }
-];
-const iconsEl = document.getElementById('icons');
-DESK.forEach(d => {
-  const el = document.createElement('div'); el.className = 'icon'; el.tabIndex = 0;
+const DESK = [ {
+  label: "My Computer",
+  icon: "computer",
+  open: "w-computer"
+}, {
+  label: "Recycle Bin",
+  icon: "bin",
+  open: "w-bin"
+}, {
+  label: "WebSurfer",
+  icon: "globe",
+  open: "w-browser"
+}, {
+  label: "about.txt",
+  icon: "note",
+  open: "w-readme"
+} ];
+
+const iconsEl = document.getElementById("icons");
+
+DESK.forEach((d => {
+  const el = document.createElement("div");
+  el.className = "icon";
+  el.tabIndex = 0;
   el.innerHTML = `<svg data-i="${d.icon}"></svg><span>${d.label}</span>`;
   const go = () => d.err ? msgbox(d.err) : openWin(d.open);
-  el.addEventListener('click', e => {
-    document.querySelectorAll('#icons .icon').forEach(i => i.classList.remove('sel')); el.classList.add('sel');
-    if (matchMedia('(pointer: coarse)').matches) go(); e.stopPropagation();
-  });
-  el.addEventListener('dblclick', go);
-  el.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  el.addEventListener("click", (e => {
+    document.querySelectorAll("#icons .icon").forEach((i => i.classList.remove("sel")));
+    el.classList.add("sel");
+    if (matchMedia("(pointer: coarse)").matches) go();
+    e.stopPropagation();
+  }));
+  el.addEventListener("dblclick", go);
+  el.addEventListener("keydown", (e => {
+    if (e.key === "Enter") go();
+  }));
   iconsEl.appendChild(el);
-});
-document.querySelectorAll('.explorer .icon').forEach(el => {
-  const go = () => el.dataset.open ? openWin(el.dataset.open) : msgbox(el.dataset.err || 'The device is not ready.');
-  el.addEventListener('dblclick', go);
-  el.addEventListener('click', () => { if (matchMedia('(pointer: coarse)').matches) go(); });
-});
-document.querySelectorAll('[data-err]:not(.icon)').forEach(el => el.addEventListener('click', () => msgbox(el.dataset.err)));
-document.getElementById('emptybin').addEventListener('click', () => {
-  play('trash'); document.getElementById('binfiles').innerHTML = ''; document.getElementById('binstat').textContent = '0 object(s)';
-});
+}));
 
-/* ================= WINDOW MANAGER ================= */
-let z = 10; const tasksEl = document.getElementById('tasks');
+document.querySelectorAll(".explorer .icon").forEach((el => {
+  const go = () => el.dataset.open ? openWin(el.dataset.open) : msgbox(el.dataset.err || "The device is not ready.");
+  el.addEventListener("dblclick", go);
+  el.addEventListener("click", (() => {
+    if (matchMedia("(pointer: coarse)").matches) go();
+  }));
+}));
+
+document.querySelectorAll("[data-err]:not(.icon)").forEach((el => el.addEventListener("click", (() => msgbox(el.dataset.err)))));
+
+document.getElementById("emptybin").addEventListener("click", (() => {
+  play("trash");
+  document.getElementById("binfiles").innerHTML = "";
+  document.getElementById("binstat").textContent = "0 object(s)";
+}));
+
+let z = 10;
+
+const tasksEl = document.getElementById("tasks");
+
 function focusWin(w) {
-  document.querySelectorAll('.win').forEach(x => x.classList.remove('active'));
-  w.classList.add('active'); w.style.zIndex = ++z;
-  document.querySelectorAll('.task').forEach(t => t.classList.toggle('active', t.dataset.for === w.id && !w.classList.contains('min')));
+  document.querySelectorAll(".win").forEach((x => x.classList.remove("active")));
+  w.classList.add("active");
+  w.style.zIndex = ++z;
+  document.querySelectorAll(".task").forEach((t => t.classList.toggle("active", t.dataset.for === w.id && !w.classList.contains("min"))));
 }
+
 function openWin(id) {
-  const w = document.getElementById(id); const wasOpen = w.classList.contains('open');
-  w.classList.add('open'); w.classList.remove('min');
-  if (!tasksEl.querySelector(`[data-for="${id}"]`) && !w.classList.contains('dialog')) {
-    const t = document.createElement('div'); t.className = 'task'; t.dataset.for = id;
-    t.innerHTML = `<svg data-i="${w.dataset.icon}"></svg><span>${w.dataset.title}</span>`; paintIcons(t);
-    t.addEventListener('click', () => {
-      if (w.classList.contains('active') && !w.classList.contains('min')) { w.classList.add('min'); t.classList.remove('active'); w.classList.remove('active'); }
-      else { w.classList.remove('min'); focusWin(w); }
-    });
+  const w = document.getElementById(id);
+  const wasOpen = w.classList.contains("open");
+  w.classList.add("open");
+  w.classList.remove("min");
+  if (!tasksEl.querySelector(`[data-for="${id}"]`) && !w.classList.contains("dialog")) {
+    const t = document.createElement("div");
+    t.className = "task";
+    t.dataset.for = id;
+    t.innerHTML = `<svg data-i="${w.dataset.icon}"></svg><span>${w.dataset.title}</span>`;
+    paintIcons(t);
+    t.addEventListener("click", (() => {
+      if (w.classList.contains("active") && !w.classList.contains("min")) {
+        w.classList.add("min");
+        t.classList.remove("active");
+        w.classList.remove("active");
+      } else {
+        w.classList.remove("min");
+        focusWin(w);
+      }
+    }));
     tasksEl.appendChild(t);
   }
-  focusWin(w); closeStart();
-  if (id === 'w-browser' && !wasOpen) loadSite('home');
+  focusWin(w);
+  closeStart();
+  if (id === "w-browser" && !wasOpen) loadSite("home");
 }
+
 function closeWin(w) {
-  w.classList.remove('open', 'active');
-  const t = tasksEl.querySelector(`[data-for="${w.id}"]`); if (t) t.remove();
-  if (w.id === 'w-dial') { stopSnd('dialup'); dialAbort = true; dialing = false; }
-  if (w.id === 'w-browser') { stopPlayer(); clearTimers(); }
+  w.classList.remove("open", "active");
+  const t = tasksEl.querySelector(`[data-for="${w.id}"]`);
+  if (t) t.remove();
+  if (w.id === "w-dial") {
+    stopSnd("dialup");
+    dialAbort = true;
+    dialing = false;
+  }
+  if (w.id === "w-browser") {
+    stopPlayer();
+    clearTimers();
+  }
 }
-document.querySelectorAll('.win').forEach(w => {
-  w.addEventListener('mousedown', () => focusWin(w));
-  w.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', e => {
-    e.stopPropagation(); const a = b.dataset.act;
-    if (a === 'close') closeWin(w);
-    if (a === 'min') { w.classList.add('min'); w.classList.remove('active'); const t = tasksEl.querySelector(`[data-for="${w.id}"]`); if (t) t.classList.remove('active'); }
-    if (a === 'max') {
-      if (w.dataset.prev) { w.style.cssText = w.dataset.prev; delete w.dataset.prev; }
-      else { w.dataset.prev = w.style.cssText; Object.assign(w.style, { left: '0', top: '0', width: '100%', height: 'calc(100% - 30px)' }); }
+
+document.querySelectorAll(".win").forEach((w => {
+  w.addEventListener("mousedown", (() => focusWin(w)));
+  w.querySelectorAll("[data-act]").forEach((b => b.addEventListener("click", (e => {
+    e.stopPropagation();
+    const a = b.dataset.act;
+    if (a === "close") closeWin(w);
+    if (a === "min") {
+      w.classList.add("min");
+      w.classList.remove("active");
+      const t = tasksEl.querySelector(`[data-for="${w.id}"]`);
+      if (t) t.classList.remove("active");
+    }
+    if (a === "max") {
+      if (w.dataset.prev) {
+        w.style.cssText = w.dataset.prev;
+        delete w.dataset.prev;
+      } else {
+        w.dataset.prev = w.style.cssText;
+        Object.assign(w.style, {
+          left: "0",
+          top: "0",
+          width: "100%",
+          height: "calc(100% - 30px)"
+        });
+      }
       w.style.zIndex = ++z;
     }
-    if (a === 'reload') loadSite(); if (a === 'home') loadSite('home', true);
-    if (a === 'stop') { document.getElementById('w-browser').classList.remove('loading'); document.getElementById('bstatus').textContent = 'Done'; }
+    if (a === "reload") loadSite();
+    if (a === "home") loadSite("home", true);
+    if (a === "stop") {
+      document.getElementById("w-browser").classList.remove("loading");
+      document.getElementById("bstatus").textContent = "Done";
+    }
+  }))));
+  const bar = w.querySelector(".title");
+  bar.addEventListener("pointerdown", (e => {
+    if (e.target.closest(".tb") || innerWidth <= 640 || w.dataset.prev) return;
+    focusWin(w);
+    const sx = e.clientX - w.offsetLeft, sy = e.clientY - w.offsetTop;
+    const move = ev => {
+      w.style.left = Math.max(-w.offsetWidth + 60, Math.min(innerWidth - 60, ev.clientX - sx)) + "px";
+      w.style.top = Math.max(0, Math.min(innerHeight - 60, ev.clientY - sy)) + "px";
+    };
+    const up = () => {
+      removeEventListener("pointermove", move);
+      removeEventListener("pointerup", up);
+    };
+    addEventListener("pointermove", move);
+    addEventListener("pointerup", up);
   }));
-  const bar = w.querySelector('.title');
-  bar.addEventListener('pointerdown', e => {
-    if (e.target.closest('.tb') || innerWidth <= 640 || w.dataset.prev) return;
-    focusWin(w); const sx = e.clientX - w.offsetLeft, sy = e.clientY - w.offsetTop;
-    const move = ev => { w.style.left = Math.max(-w.offsetWidth + 60, Math.min(innerWidth - 60, ev.clientX - sx)) + 'px'; w.style.top = Math.max(0, Math.min(innerHeight - 60, ev.clientY - sy)) + 'px'; };
-    const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); };
-    addEventListener('pointermove', move); addEventListener('pointerup', up);
-  });
-  bar.addEventListener('dblclick', e => { if (!e.target.closest('.tb')) w.querySelector('[data-act="max"]')?.click(); });
-});
-document.getElementById('desktop').addEventListener('click', e => {
-  if (!e.target.closest('.icon')) document.querySelectorAll('#icons .icon').forEach(i => i.classList.remove('sel'));
-  if (!e.target.closest('#startmenu') && !e.target.closest('#startbtn')) closeStart();
-});
+  bar.addEventListener("dblclick", (e => {
+    if (!e.target.closest(".tb")) w.querySelector('[data-act="max"]')?.click();
+  }));
+}));
 
-/* ================= START MENU / TRAY ================= */
-const startBtn = document.getElementById('startbtn'), startMenu = document.getElementById('startmenu');
-function closeStart() { startMenu.classList.remove('on'); startBtn.classList.remove('down'); }
-startBtn.addEventListener('click', () => { play('click'); const on = startMenu.classList.toggle('on'); startBtn.classList.toggle('down', on); });
-startMenu.querySelectorAll('li[data-open]').forEach(li => li.addEventListener('click', () => openWin(li.dataset.open)));
-document.getElementById('shutbtn').addEventListener('click', () => {
-  closeStart(); Object.keys(SND).forEach(stopSnd); stopPlayer(); clearTimers();
-  document.getElementById('dim').classList.add('on'); play('shutdown');
-  setTimeout(() => { show('shutdown'); document.getElementById('dim').classList.remove('on'); }, 2600);
-});
-document.getElementById('restart').addEventListener('click', () => location.reload());
+document.getElementById("desktop").addEventListener("click", (e => {
+  if (!e.target.closest(".icon")) document.querySelectorAll("#icons .icon").forEach((i => i.classList.remove("sel")));
+  if (!e.target.closest("#startmenu") && !e.target.closest("#startbtn")) closeStart();
+}));
+
+const startBtn = document.getElementById("startbtn"), startMenu = document.getElementById("startmenu");
+
+function closeStart() {
+  startMenu.classList.remove("on");
+  startBtn.classList.remove("down");
+}
+
+startBtn.addEventListener("click", (() => {
+  play("click");
+  const on = startMenu.classList.toggle("on");
+  startBtn.classList.toggle("down", on);
+}));
+
+startMenu.querySelectorAll("li[data-open]").forEach((li => li.addEventListener("click", (() => openWin(li.dataset.open)))));
+
+document.getElementById("shutbtn").addEventListener("click", (() => {
+  closeStart();
+  Object.keys(SND).forEach(stopSnd);
+  stopPlayer();
+  clearTimers();
+  document.getElementById("dim").classList.add("on");
+  play("shutdown");
+  setTimeout((() => {
+    show("shutdown");
+    document.getElementById("dim").classList.remove("on");
+  }), 2600);
+}));
+
+document.getElementById("restart").addEventListener("click", (() => location.reload()));
+
 function wireVol() {
-  document.getElementById('vol').addEventListener('click', () => {
-    muted = !muted; if (muted) Object.keys(SND).forEach(stopSnd);
-    const tmp = document.createElement('div'); tmp.innerHTML = ICONS[muted ? 'speakeroff' : 'speaker'];
-    const n = tmp.firstChild; n.id = 'vol'; document.getElementById('vol').replaceWith(n); wireVol();
+  document.getElementById("vol").addEventListener("click", (() => {
+    muted = !muted;
+    if (muted) Object.keys(SND).forEach(stopSnd);
+    const tmp = document.createElement("div");
+    tmp.innerHTML = ICONS[muted ? "speakeroff" : "speaker"];
+    const n = tmp.firstChild;
+    n.id = "vol";
+    document.getElementById("vol").replaceWith(n);
+    wireVol();
+  }));
+}
+
+function tick() {
+  document.getElementById("clock").textContent = (new Date).toLocaleTimeString("en-US", {
+    hour: "numeric",
+    minute: "2-digit"
   });
 }
-function tick() { document.getElementById('clock').textContent = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
 
-/* ================= DIAL-UP ================= */
 let dialAbort = false, dialing = false;
-const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const sleep = ms => new Promise((r => setTimeout(r, ms)));
+
 async function connectThenLoad() {
   if (connected) return loadSite();
   dialAbort = false;
-  const st = document.getElementById('dialstat'), sp = document.getElementById('dialspeed');
-  st.textContent = 'Dialing...'; sp.textContent = '--';
-  openWin('w-dial'); dialing = true; play2('dialup', .6);
-  document.getElementById('page').innerHTML = '<div style="padding:20px;font:13px Verdana,Arial">Waiting for connection...</div>';
-  const steps = [[900, 'Dialing...'], [1300, 'Waiting for answer...'], [1500, 'Verifying user name and password...'], [800, 'Logging on to network...']];
-  for (const [ms, s] of steps) { st.textContent = s; await sleep(ms); if (dialAbort) return; }
-  sp.textContent = '53,333 bps'; st.textContent = 'Connected'; await sleep(400); if (dialAbort) return; dialing = false; stopSnd('dialup');
-  connected = true; closeWin(document.getElementById('w-dial')); document.getElementById('net').classList.add('on');
-  focusWin(document.getElementById('w-browser'));
+  const st = document.getElementById("dialstat"), sp = document.getElementById("dialspeed");
+  st.textContent = "Dialing...";
+  sp.textContent = "--";
+  openWin("w-dial");
+  dialing = true;
+  play2("dialup", .6);
+  document.getElementById("page").innerHTML = '<div style="padding:20px;font:13px Verdana,Arial">Waiting for connection...</div>';
+  const steps = [ [ 900, "Dialing..." ], [ 1300, "Waiting for answer..." ], [ 1500, "Verifying user name and password..." ], [ 800, "Logging on to network..." ] ];
+  for (const [ms, s] of steps) {
+    st.textContent = s;
+    await sleep(ms);
+    if (dialAbort) return;
+  }
+  sp.textContent = "53,333 bps";
+  st.textContent = "Connected";
+  await sleep(400);
+  if (dialAbort) return;
+  dialing = false;
+  stopSnd("dialup");
+  connected = true;
+  closeWin(document.getElementById("w-dial"));
+  document.getElementById("net").classList.add("on");
+  focusWin(document.getElementById("w-browser"));
   loadSite();
 }
+
 let connected = false;
 
-/* ================= THE IN-WORLD SITE ================= */
 let timers = [];
-function every(fn, ms) { timers.push(setInterval(fn, ms)); }
-function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
-function clearTimers() { timers.forEach(t => { clearInterval(t); clearTimeout(t); }); timers = []; }
 
-const wave = s => s.split('').map((c, i) => c === ' ' ? '<span class="sp"></span>' : `<span style="transform:rotate(${i % 2 ? 4 : -4}deg) translateY(${i % 3 === 0 ? -2 : i % 3 === 1 ? 2 : 0}px)">${c}</span>`).join('');
+function every(fn, ms) {
+  timers.push(setInterval(fn, ms));
+}
 
-/* In-world "now" is January 7th, 2002 at the visitor's current time of day.
-   The broadcast is midnight, January 8th, 2002, so the countdown is always under 24 hours. */
+function later(fn, ms) {
+  timers.push(setTimeout(fn, ms));
+}
+
+function clearTimers() {
+  timers.forEach((t => {
+    clearInterval(t);
+    clearTimeout(t);
+  }));
+  timers = [];
+}
+
+const wave = s => s.split("").map(((c, i) => c === " " ? '<span class="sp"></span>' : `<span style="transform:rotate(${i % 2 ? 4 : -4}deg) translateY(${i % 3 === 0 ? -2 : i % 3 === 1 ? 2 : 0}px)">${c}</span>`)).join("");
+
 function hoursLeft() {
-  const n = new Date(); const sinceMidnight = n.getHours() * 3600 + n.getMinutes() * 60 + n.getSeconds();
+  const n = new Date;
+  const sinceMidnight = n.getHours() * 3600 + n.getMinutes() * 60 + n.getSeconds();
   return 86400 - sinceMidnight;
 }
 
-const FUND = { raised: 3215, goal: 25000 };
-const NAV = [
-  ['h', 'MENU'], ['home', 'Home'],
-  ['h', "JIMMY'S STORY"], ['about', 'About Jimmy'], ['accident', 'The Accident'], ['why', 'Why Feet?'],
-  ['h', 'HELP JIMMY'], ['donate', 'Donate'], ['guestbook', 'Guestbook'], ['faq', 'Questions']
-];
+const FUND = {
+  raised: 3215,
+  goal: 25e3
+};
 
-const PLAYER = `<div class="player chunk">
-    <div class="ph"><span>StreamCast Player 6.0</span><span id="pfile">jimmy_message.rm</span></div>
-    <div class="screenbox" id="scr"><div class="static"></div><div class="grain"></div>
-      <div class="msg" id="scrmsg">Click PLAY to watch</div></div>
-    <div class="pctl"><button id="pplay">&#9654;</button><button id="pstop">&#9632;</button><div class="seekbar"><i id="pseek"></i></div><div class="stat" id="pstat">Ready</div></div>
-  </div>`;
+const NAV = [ [ "h", "MENU" ], [ "home", "Home" ], [ "h", "JIMMY'S STORY" ], [ "about", "About Jimmy" ], [ "accident", "The Accident" ], [ "why", "Why Feet?" ], [ "h", "HELP JIMMY" ], [ "donate", "Donate" ], [ "guestbook", "Guestbook" ], [ "faq", "Questions" ] ];
+
+const PLAYER = `<div class="player chunk">\n    <div class="ph"><span>StreamCast Player 6.0</span><span id="pfile">jimmy_message.rm</span></div>\n    <div class="screenbox" id="scr"><div class="static"></div><div class="grain"></div>\n      <div class="msg" id="scrmsg">Click PLAY to watch</div></div>\n    <div class="pctl"><button id="pplay">&#9654;</button><button id="pstop">&#9632;</button><div class="seekbar"><i id="pseek"></i></div><div class="stat" id="pstat">Ready</div></div>\n  </div>`;
+
 const pct = () => (FUND.raised / FUND.goal * 100).toFixed(1);
-const money = n => '$' + n.toLocaleString('en-US');
-const THERMO = `<div class="boxw chunk"><h3>JIMMY'S LEGS FUND</h3>
-  <div class="thermo"><i style="width:${pct()}%"></i><span>${money(FUND.raised)} of ${money(FUND.goal)}</span></div>
-  <div class="tiny" style="margin:4px 0 6px">We still need <b style="color:#c00">${money(FUND.goal - FUND.raised)}</b> before the broadcast can happen.</div>
-  <a class="bigbtn" data-nav="donate">DONATE NOW</a></div>`;
+
+const money = n => "$" + n.toLocaleString("en-US");
+
+const THERMO = `<div class="boxw chunk"><h3>JIMMY'S LEGS FUND</h3>\n  <div class="thermo"><i style="width:${pct()}%"></i><span>${money(FUND.raised)} of ${money(FUND.goal)}</span></div>\n  <div class="tiny" style="margin:4px 0 6px">We still need <b style="color:#c00">${money(FUND.goal - FUND.raised)}</b> before the broadcast can happen.</div>\n  <a class="bigbtn" data-nav="donate">DONATE NOW</a></div>`;
 
 const PAGES = {
-  home: () => `
-    <p class="lead chunk">WATCH ME CUT OFF MY FEET...<br><span class="liveword">LIVE!</span></p>
-    <p class="body16 chunk">Hello. My name is James Miller. Fifteen years ago I was paralyzed when I severed my T12 vertebra in a boating accident. Due to a lapse in insurance, I am unable to afford proper treatment.</p>
-    <p class="body16 chunk">With that being said, I've started this website with some friends as an online fundraiser for new prosthetic legs. If my goals are met by January 8th, 2002, I will host a live broadcast cutting off my feet.</p>
-    <p class="body16 chunk">Thanks.<br>- Jimmy</p>
-    <div class="boxw chunk"><h3 id="cdh">${broadcastLive ? 'THE BROADCAST IS LIVE' : 'THE BROADCAST BEGINS IN'}</h3>
-      <div class="count" id="cd">--:--:--</div>
-      <div class="cdl">JANUARY 8TH, 2002</div>
-      <div class="tiny" style="margin-top:6px">People waiting: <b id="viewers">4,213</b></div>
-      <a class="bigbtn blk" data-act2="live">${broadcastLive ? '&#9679; WATCH THE BROADCAST' : 'ENTER THE BROADCAST'}</a></div>
-    <p class="body16 chunk"><b>A message from Jimmy</b></p>
-    ${PLAYER}
-    ${THERMO}`,
-
-  about: () => `
-    <p class="body16 l chunk">My name is James Miller, but everybody calls me Jimmy. I'm 34 years old. When I was 19, I severed my T12 vertebra in a boating accident.</p>
-    <p class="body16 l chunk">Before the accident, I fished every weekend I could get. My tackle box is still out in the garage, right where I left it.</p>
-    <p class="body16 l chunk">I've been in this chair for fifteen years. Please help me get new legs. I want to fish again!</p>`,
-
-  accident: () => `
-    <p class="body16 l chunk">It was the summer of 1986. I was 19. My buddy had just bought a used bass boat, and we took it out on the lake the first weekend he had it.</p>
-    <p class="body16 l chunk">We were going full throttle when we hit a log just under the surface. I was thrown over the windshield and landed across the bow rail.</p>
-    <p class="body16 l chunk">I severed my T12 vertebra. The doctors told me I would never walk again.</p>
-    <p class="body16 l chunk">I haven't been back on the water since.</p>`,
-
-  why: () => `
-    <p class="body16 l chunk">People ask me why I don't just keep them. They aren't hurting anybody.</p>
-    <p class="body16 l chunk">Here's the thing. Good prosthetic legs need a proper fit below the knee. My feet don't work, they don't feel anything, and they're in the way. The doctors call it an elective amputation.</p>
-    <p class="body16 l chunk">My insurance lapsed. They won't cover the surgery and they won't cover the legs. A good pair costs more than everything I own.</p>
-    <p class="body16 l chunk">So here's my deal. You help pay for the legs. I take care of the feet. Live, so you know it's real.</p>
-    ${THERMO}`,
-
-  guestbook: () => `
-    <p class="body16 chunk">Please sign my guestbook! Tell me where you're from. I read every one.<br>- Jimmy</p>
-    <div class="boxw chunk"><h3>SIGN THE GUESTBOOK</h3>
-      <form class="form98 gbform" id="gbform" autocomplete="off">
-        <label>Your name</label><input name="name" maxlength="40" required>
-        <label>Where are you from?</label><input name="location" maxlength="40">
-        <label>Message</label><textarea name="message" rows="4" maxlength="500" required></textarea>
-        <input name="website" class="hp" tabindex="-1" aria-hidden="true">
-        <br><button type="submit">SIGN!</button>
-        <div class="gbnote" id="gbnote">All entries are read by Jimmy before they appear.</div>
-      </form></div>
-    <div class="gb chunk" id="gblist"><p class="tiny" style="text-align:center">Loading entries...</p></div>`,
-
-  chat: () => `
-    <p class="body16 chunk">Talk with other people who are waiting for the broadcast. Please be respectful. Jimmy reads this.</p>
-    <div class="boxw chunk"><h3>#cutoffmyfeet <span style="float:right;font-weight:normal" id="chatn">38 users</span></h3>
-      <div class="chat" id="chat"></div>
-      <input class="chatin" id="chatin" placeholder="Type a message and press Enter..." maxlength="80"></div>`,
-
-  faq: () => `
-    <dl class="faq chunk">
-      <dt>Is this real?</dt><dd>Yes.</dd>
-      <dt>Won't it hurt?</dt><dd>I haven't felt my feet since 1986.</dd>
-      <dt>Why a guillotine?</dt><dd>One motion. No going back.</dd>
-      <dt>Is this legal?</dt><dd>I'm an adult and these are my feet.</dd>
-      <dt>Will there be a doctor?</dt><dd>There will be paramedics.</dd>
-    </dl>`
+  home: () => `\n    <p class="lead chunk">WATCH ME CUT OFF MY FEET...<br><span class="liveword">LIVE!</span></p>\n    <p class="body16 chunk">Hello. My name is James Miller. Fifteen years ago I was paralyzed when I severed my T12 vertebra in a boating accident. Due to a lapse in insurance, I am unable to afford proper treatment.</p>\n    <p class="body16 chunk">With that being said, I've started this website with some friends as an online fundraiser for new prosthetic legs. If my goals are met by January 8th, 2002, I will host a live broadcast cutting off my feet.</p>\n    <p class="body16 chunk">Thanks.<br>- Jimmy</p>\n    <div class="boxw chunk"><h3 id="cdh">${broadcastLive ? "THE BROADCAST IS LIVE" : "THE BROADCAST BEGINS IN"}</h3>\n      <div class="count" id="cd">--:--:--</div>\n      <div class="cdl">JANUARY 8TH, 2002</div>\n      <div class="tiny" style="margin-top:6px">People waiting: <b id="viewers">4,213</b></div>\n      <a class="bigbtn blk" data-act2="live">${broadcastLive ? "&#9679; WATCH THE BROADCAST" : "ENTER THE BROADCAST"}</a></div>\n    <p class="body16 chunk"><b>A message from Jimmy</b></p>\n    ${PLAYER}\n    ${THERMO}`,
+  about: () => `\n    <p class="body16 l chunk">My name is James Miller, but everybody calls me Jimmy. I'm 34 years old. When I was 19, I severed my T12 vertebra in a boating accident.</p>\n    <p class="body16 l chunk">Before the accident, I fished every weekend I could get. My tackle box is still out in the garage, right where I left it.</p>\n    <p class="body16 l chunk">I've been in this chair for fifteen years. Please help me get new legs. I want to fish again!</p>`,
+  accident: () => `\n    <p class="body16 l chunk">It was the summer of 1986. I was 19. My buddy had just bought a used bass boat, and we took it out on the lake the first weekend he had it.</p>\n    <p class="body16 l chunk">We were going full throttle when we hit a log just under the surface. I was thrown over the windshield and landed across the bow rail.</p>\n    <p class="body16 l chunk">I severed my T12 vertebra. The doctors told me I would never walk again.</p>\n    <p class="body16 l chunk">I haven't been back on the water since.</p>`,
+  why: () => `\n    <p class="body16 l chunk">People ask me why I don't just keep them. They aren't hurting anybody.</p>\n    <p class="body16 l chunk">Here's the thing. Good prosthetic legs need a proper fit below the knee. My feet don't work, they don't feel anything, and they're in the way. The doctors call it an elective amputation.</p>\n    <p class="body16 l chunk">My insurance lapsed. They won't cover the surgery and they won't cover the legs. A good pair costs more than everything I own.</p>\n    <p class="body16 l chunk">So here's my deal. You help pay for the legs. I take care of the feet. Live, so you know it's real.</p>\n    ${THERMO}`,
+  guestbook: () => `\n    <p class="body16 chunk">Please sign my guestbook! Tell me where you're from. I read every one.<br>- Jimmy</p>\n    <div class="boxw chunk"><h3>SIGN THE GUESTBOOK</h3>\n      <form class="form98 gbform" id="gbform" autocomplete="off">\n        <label>Your name</label><input name="name" maxlength="40" required>\n        <label>Where are you from?</label><input name="location" maxlength="40">\n        <label>Message</label><textarea name="message" rows="4" maxlength="500" required></textarea>\n        <input name="website" class="hp" tabindex="-1" aria-hidden="true">\n        <br><button type="submit">SIGN!</button>\n        <div class="gbnote" id="gbnote">All entries are read by Jimmy before they appear.</div>\n      </form></div>\n    <div class="gb chunk" id="gblist"><p class="tiny" style="text-align:center">Loading entries...</p></div>`,
+  chat: () => `\n    <p class="body16 chunk">Talk with other people who are waiting for the broadcast. Please be respectful. Jimmy reads this.</p>\n    <div class="boxw chunk"><h3>#cutoffmyfeet <span style="float:right;font-weight:normal" id="chatn">38 users</span></h3>\n      <div class="chat" id="chat"></div>\n      <input class="chatin" id="chatin" placeholder="Type a message and press Enter..." maxlength="80"></div>`,
+  faq: () => `\n    <dl class="faq chunk">\n      <dt>Is this real?</dt><dd>Yes.</dd>\n      <dt>Won't it hurt?</dt><dd>I haven't felt my feet since 1986.</dd>\n      <dt>Why a guillotine?</dt><dd>One motion. No going back.</dd>\n      <dt>Is this legal?</dt><dd>I'm an adult and these are my feet.</dd>\n      <dt>Will there be a doctor?</dt><dd>There will be paramedics.</dd>\n    </dl>`
 };
 
-/* ===== GUESTBOOK (Supabase) =====
-   Visitors can add entries; nothing shows until it's approved in the Supabase table editor. */
 let broadcastLive = false;
+
 const GB = {
-  url: 'https://lctgxiixykzkovmfwpwy.supabase.co',
-  key: 'sb_publishable_RT1iykHZYPf1Zo1crL-0eg_QxjaVlgV'   // publishable key (safe to be public)
+  url: "https://lctgxiixykzkovmfwpwy.supabase.co",
+  key: "sb_publishable_RT1iykHZYPf1Zo1crL-0eg_QxjaVlgV"
 };
+
 const GB_SEED = [];
-const esc = t => String(t || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const gbHeaders = () => Object.assign({ apikey: GB.key, 'Content-Type': 'application/json' }, GB.key.startsWith('eyJ') ? { Authorization: 'Bearer ' + GB.key } : {});
-const gbEntry = (n, l, m) => `<div class="gbe"><b>${esc(n)}</b>${l ? ` <span>from ${esc(l)}</span>` : ''}<p>${esc(m)}</p></div>`;
+
+const esc = t => String(t || "").replace(/[&<>"']/g, (c => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;"
+}[c])));
+
+const gbHeaders = () => Object.assign({
+  apikey: GB.key,
+  "Content-Type": "application/json"
+}, GB.key.startsWith("eyJ") ? {
+  Authorization: "Bearer " + GB.key
+} : {});
+
+const gbEntry = (n, l, m) => `<div class="gbe"><b>${esc(n)}</b>${l ? ` <span>from ${esc(l)}</span>` : ""}<p>${esc(m)}</p></div>`;
+
 async function gbLoad() {
-  const list = document.getElementById('gblist'); if (!list) return;
+  const list = document.getElementById("gblist");
+  if (!list) return;
   let real = [];
   if (GB.url && GB.key) {
     try {
-      const r = await fetch(`${GB.url}/rest/v1/guestbook?select=name,location,message&approved=eq.true&order=created_at.desc&limit=100`, { headers: gbHeaders() });
+      const r = await fetch(`${GB.url}/rest/v1/guestbook?select=name,location,message&approved=eq.true&order=created_at.desc&limit=100`, {
+        headers: gbHeaders()
+      });
       if (r.ok) real = await r.json();
     } catch (e) {}
   }
-  if (!document.getElementById('gblist')) return;
-  list.innerHTML = real.length ? real.map(e => gbEntry(e.name, e.location, e.message)).join('') : '<p class="tiny" style="text-align:center">No entries yet. Be the first to sign!</p>';
+  if (!document.getElementById("gblist")) return;
+  list.innerHTML = real.length ? real.map((e => gbEntry(e.name, e.location, e.message))).join("") : '<p class="tiny" style="text-align:center">No entries yet. Be the first to sign!</p>';
 }
+
 async function gbSubmit(e) {
   e.preventDefault();
-  const f = e.target, note = document.getElementById('gbnote'), btn = f.querySelector('button');
-  if (f.website.value) return;                                    // spam bot filled the hidden field
-  const body = { name: f.name.value.trim().slice(0, 40), location: f.location.value.trim().slice(0, 40), message: f.message.value.trim().slice(0, 500) };
+  const f = e.target, note = document.getElementById("gbnote"), btn = f.querySelector("button");
+  if (f.website.value) return;
+  const body = {
+    name: f.name.value.trim().slice(0, 40),
+    location: f.location.value.trim().slice(0, 40),
+    message: f.message.value.trim().slice(0, 500)
+  };
   if (!body.name || !body.message) return;
-  if (!GB.url || !GB.key) { msgbox('The guestbook server is not responding. Please try again later.', { title: 'WebSurfer' }); return; }
-  btn.disabled = true; note.textContent = 'Sending...';
+  if (!GB.url || !GB.key) {
+    msgbox("The guestbook server is not responding. Please try again later.", {
+      title: "WebSurfer"
+    });
+    return;
+  }
+  btn.disabled = true;
+  note.textContent = "Sending...";
   try {
-    const r = await fetch(`${GB.url}/rest/v1/guestbook`, { method: 'POST', headers: Object.assign(gbHeaders(), { Prefer: 'return=minimal' }), body: JSON.stringify(body) });
-    if (!r.ok) { let d = ''; try { const j = await r.json(); d = j.code || j.message || ''; } catch (x) {} throw new Error(r.status + (d ? ' / ' + d : '')); }
-    f.reset(); note.textContent = 'Thank you for signing! Your entry will appear after Jimmy reads it.';
-    msgbox('Thank you for signing!<br><br>Your entry will appear after Jimmy reads it.', { title: 'Guestbook', kind: 'info' });
+    const r = await fetch(`${GB.url}/rest/v1/guestbook`, {
+      method: "POST",
+      headers: Object.assign(gbHeaders(), {
+        Prefer: "return=minimal"
+      }),
+      body: JSON.stringify(body)
+    });
+    if (!r.ok) {
+      let d = "";
+      try {
+        const j = await r.json();
+        d = j.code || j.message || "";
+      } catch (x) {}
+      throw new Error(r.status + (d ? " / " + d : ""));
+    }
+    f.reset();
+    note.textContent = "Thank you for signing! Your entry will appear after Jimmy reads it.";
+    msgbox("Thank you for signing!<br><br>Your entry will appear after Jimmy reads it.", {
+      title: "Guestbook",
+      kind: "info"
+    });
   } catch (err) {
-    note.textContent = 'All entries are read by Jimmy before they appear.';
-    console.warn('guestbook error', err); msgbox('Could not sign the guestbook. The server is busy.<br><br>Please try again later.<br><br><span style="color:#808080;font-size:11px">Error code: ' + esc(err.message) + '</span>', { title: 'WebSurfer' });
+    note.textContent = "All entries are read by Jimmy before they appear.";
+    console.warn("guestbook error", err);
+    msgbox('Could not sign the guestbook. The server is busy.<br><br>Please try again later.<br><br><span style="color:#808080;font-size:11px">Error code: ' + esc(err.message) + "</span>", {
+      title: "WebSurfer"
+    });
   }
   btn.disabled = false;
 }
 
-const SEIZED_PAGE = `<div class="seized"><div class="szbox">
-  <div class="szhead"><svg class="seal" viewBox="0 0 120 120"><defs><path id="sc" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
-  <circle cx="60" cy="60" r="58" fill="#0b1f4d" stroke="#c9a227" stroke-width="3"/><circle cx="60" cy="60" r="38" fill="#12306f" stroke="#c9a227" stroke-width="2"/>
-  <text font-family="Times New Roman" font-size="10" font-weight="bold" fill="#c9a227" letter-spacing="1.5"><textPath href="#sc">NATIONAL CYBER ENFORCEMENT DIVISION &#8226; N.C.E.D. &#8226;</textPath></text>
-  <path d="M60 32l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19z" fill="#c9a227"/><text x="60" y="94" text-anchor="middle" font-family="Times New Roman" font-size="8" fill="#c9a227" letter-spacing="2">MCMXCVIII</text></svg><div class="szt">THIS WEBSITE HAS BEEN SEIZED</div><svg class="seal" viewBox="0 0 120 120"><defs><path id="sc" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
-  <circle cx="60" cy="60" r="58" fill="#0b1f4d" stroke="#c9a227" stroke-width="3"/><circle cx="60" cy="60" r="38" fill="#12306f" stroke="#c9a227" stroke-width="2"/>
-  <text font-family="Times New Roman" font-size="10" font-weight="bold" fill="#c9a227" letter-spacing="1.5"><textPath href="#sc">NATIONAL CYBER ENFORCEMENT DIVISION &#8226; N.C.E.D. &#8226;</textPath></text>
-  <path d="M60 32l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19z" fill="#c9a227"/><text x="60" y="94" text-anchor="middle" font-family="Times New Roman" font-size="8" fill="#c9a227" letter-spacing="2">MCMXCVIII</text></svg></div>
-  <div class="szbody">
-    <p>The domain name <b>cutoffmyfeet.net</b> has been seized by the <b>National Cyber Enforcement Division</b> pursuant to a seizure warrant issued by a United States District Court.</p>
-    <p>This website and its associated live broadcast are the subject of an <b>ongoing federal investigation</b>. All content, membership records, and payment records associated with this domain have been preserved as evidence.</p>
-    <p>Any person with information regarding the events of <b>January 8, 2002</b> is asked to contact the investigating office. Visitors to this site may be identified.</p>
-    <table class="sztab"><tr><td>CASE NUMBER</td><td>NCED-02-0108-CMF</td></tr><tr><td>DATE OF SEIZURE</td><td>01/08/2002</td></tr><tr><td>STATUS</td><td>UNDER INVESTIGATION</td></tr></table>
-  </div>
-  <div class="szfoot">This notice is part of a fictional website for <i>CUT OFF MY FEET</i>, a short film by Bradley Geiger. The agency named above does not exist.</div>
-</div></div>`;
+const SEIZED_PAGE = `<div class="seized"><div class="szbox">\n  <div class="szhead"><svg class="seal" viewBox="0 0 120 120"><defs><path id="sc" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>\n  <circle cx="60" cy="60" r="58" fill="#0b1f4d" stroke="#c9a227" stroke-width="3"/><circle cx="60" cy="60" r="38" fill="#12306f" stroke="#c9a227" stroke-width="2"/>\n  <text font-family="Times New Roman" font-size="10" font-weight="bold" fill="#c9a227" letter-spacing="1.5"><textPath href="#sc">NATIONAL CYBER ENFORCEMENT DIVISION &#8226; N.C.E.D. &#8226;</textPath></text>\n  <path d="M60 32l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19z" fill="#c9a227"/><text x="60" y="94" text-anchor="middle" font-family="Times New Roman" font-size="8" fill="#c9a227" letter-spacing="2">MCMXCVIII</text></svg><div class="szt">THIS WEBSITE HAS BEEN SEIZED</div><svg class="seal" viewBox="0 0 120 120"><defs><path id="sc" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>\n  <circle cx="60" cy="60" r="58" fill="#0b1f4d" stroke="#c9a227" stroke-width="3"/><circle cx="60" cy="60" r="38" fill="#12306f" stroke="#c9a227" stroke-width="2"/>\n  <text font-family="Times New Roman" font-size="10" font-weight="bold" fill="#c9a227" letter-spacing="1.5"><textPath href="#sc">NATIONAL CYBER ENFORCEMENT DIVISION &#8226; N.C.E.D. &#8226;</textPath></text>\n  <path d="M60 32l6 18h19l-15 11 6 18-16-11-16 11 6-18-15-11h19z" fill="#c9a227"/><text x="60" y="94" text-anchor="middle" font-family="Times New Roman" font-size="8" fill="#c9a227" letter-spacing="2">MCMXCVIII</text></svg></div>\n  <div class="szbody">\n    <p>The domain name <b>cutoffmyfeet.net</b> has been seized by the <b>National Cyber Enforcement Division</b> pursuant to a seizure warrant issued by a United States District Court.</p>\n    <p>This website and its associated live broadcast are the subject of an <b>ongoing federal investigation</b>. All content, membership records, and payment records associated with this domain have been preserved as evidence.</p>\n    <p>Any person with information regarding the events of <b>January 8, 2002</b> is asked to contact the investigating office. Visitors to this site may be identified.</p>\n    <table class="sztab"><tr><td>CASE NUMBER</td><td>NCED-02-0108-CMF</td></tr><tr><td>DATE OF SEIZURE</td><td>01/08/2002</td></tr><tr><td>STATUS</td><td>UNDER INVESTIGATION</td></tr></table>\n  </div>\n  <div class="szfoot">This notice is part of a fictional website for <i>CUT OFF MY FEET</i>, a short film by Bradley Geiger. The agency named above does not exist.</div>\n</div></div>`;
 
-/* Donate leaves Jimmy's site and shows a plain page about the film */
-const DONATE = `<div class="reveal">
-  <div class="rv chunk">
-    <p class="rv1">Thank you for wanting to help Jimmy.</p>
-    <p>Jimmy isn't real. But this story is.</p>
-    <hr>
-    <p><b>cutoffmyfeet.net</b> is part of</p>
-    <p class="rvt">CUT OFF MY FEET</p>
-    <p>a capstone short film by <b>Bradley Geiger</b><br>Based on a true story</p>
-    <p class="rvd">Coming Summer 2027</p>
-    <hr>
-    <p class="rvs">No money is collected on this website.</p>
-    <p><a data-nav="home">&lt;&lt; Back to Jimmy's page</a></p>
-  </div></div>`;
+const DONATE = `<div class="reveal">\n  <div class="rv chunk">\n    <p class="rv1">Thank you for wanting to help Jimmy.</p>\n    <p>Jimmy isn't real. But this story is.</p>\n    <hr>\n    <p><b>cutoffmyfeet.net</b> is part of</p>\n    <p class="rvt">CUT OFF MY FEET</p>\n    <p>a capstone short film by <b>Bradley Geiger</b><br>Based on a true story</p>\n    <p class="rvd">Coming Summer 2027</p>\n    <hr>\n    <p class="rvs">No money is collected on this website.</p>\n    <p><a data-nav="home">&lt;&lt; Back to Jimmy's page</a></p>\n  </div></div>`;
 
 function SITE(key) {
-  if (key === 'donate') return DONATE;
+  if (key === "donate") return DONATE;
   const body = (PAGES[key] || PAGES.home)();
-  const nav = NAV.map(([k, l]) => k === 'h' ? `<a class="nh">${l}</a>` : `<a class="nb${k === key ? ' cur' : ''}" data-nav="${k}">${l}</a>`).join('');
-  return `<div class="site">
-  <div class="top90 chunk"><div class="mast90">CUT OFF MY FEET</div><div class="sub90">~ The Official Homepage of Jimmy Miller ~</div></div>
-  <div class="marq90 chunk"><span>*** THE BROADCAST IS JANUARY 8TH, 2002 *** HELP JIMMY GET HIS LEGS *** PLEASE TELL YOUR FRIENDS ABOUT THIS SITE *** THANK YOU FOR YOUR SUPPORT ***</span></div>
-  <table class="lay"><tr><td class="navcol chunk">${nav}
-      <div class="sidecount"><b>THE BROADCAST</b><br>JAN 8, 2002<br><span class="newblink">COMING SOON</span></div></td>
-    <td class="maincol">${body}
-    <hr class="hr90 chunk">
-    <div class="ads chunk">
-      <a class="ad ad-ammo" data-ad="1"><span class="bul"><i></i><i></i><i></i><i></i></span>AMMOWORLD<span class="flash">BULK DEALS<br>SHIPS TODAY!</span><span class="lbl">ad</span></a>
-      <a class="ad ad-adult" data-ad="1"><span class="pic">adultwarehouse</span><span class="txt"><span class="t1">DVDs &bull; VIDEOS &bull; MORE</span><span class="t2">FREE GIFT WITH EVERY ORDER &bull; 18+</span></span><span class="lbl">ad</span></a>
-    </div>
-    <div class="chunk">
-      <p style="font:12px Verdana,Arial;margin-top:16px">You are visitor # <span class="hits" id="hits">${visitorCount().split('').map(d => '<b>' + d + '</b>').join('')}</span></p>
-      <p style="font:11px Verdana,Arial;color:#555">Last updated: 01/07/2002 &middot; Best viewed at 800x600</p>
-      <div class="disclaimer">CutOffMyFeet is a fictional website created for <b>CUT OFF MY FEET</b>, a capstone short film by Bradley Geiger &middot; Coming Summer 2027.<br>No donations or memberships are collected. All people and advertisers are fictional.</div>
-    </div>
-  </td></tr></table></div>`;
+  const nav = NAV.map((([k, l]) => k === "h" ? `<a class="nh">${l}</a>` : `<a class="nb${k === key ? " cur" : ""}" data-nav="${k}">${l}</a>`)).join("");
+  return `<div class="site">\n  <div class="top90 chunk"><div class="mast90">CUT OFF MY FEET</div><div class="sub90">~ The Official Homepage of Jimmy Miller ~</div></div>\n  <div class="marq90 chunk"><span>*** THE BROADCAST IS JANUARY 8TH, 2002 *** HELP JIMMY GET HIS LEGS *** PLEASE TELL YOUR FRIENDS ABOUT THIS SITE *** THANK YOU FOR YOUR SUPPORT ***</span></div>\n  <table class="lay"><tr><td class="navcol chunk">${nav}\n      <div class="sidecount"><b>THE BROADCAST</b><br>JAN 8, 2002<br><span class="newblink">COMING SOON</span></div></td>\n    <td class="maincol">${body}\n    <hr class="hr90 chunk">\n    <div class="ads chunk">\n      <a class="ad ad-ammo" data-ad="1"><span class="bul"><i></i><i></i><i></i><i></i></span>AMMOWORLD<span class="flash">BULK DEALS<br>SHIPS TODAY!</span><span class="lbl">ad</span></a>\n      <a class="ad ad-adult" data-ad="1"><span class="pic">adultwarehouse</span><span class="txt"><span class="t1">DVDs &bull; VIDEOS &bull; MORE</span><span class="t2">FREE GIFT WITH EVERY ORDER &bull; 18+</span></span><span class="lbl">ad</span></a>\n    </div>\n    <div class="chunk">\n      <p style="font:12px Verdana,Arial;margin-top:16px">You are visitor # <span class="hits" id="hits">${visitorCount().split("").map((d => "<b>" + d + "</b>")).join("")}</span></p>\n      <p style="font:11px Verdana,Arial;color:#555">Last updated: 01/07/2002 &middot; Best viewed at 800x600</p>\n      <div class="disclaimer">CutOffMyFeet is a fictional website created for <b>CUT OFF MY FEET</b>, a capstone short film by Bradley Geiger &middot; Coming Summer 2027.<br>No donations or memberships are collected. All people and advertisers are fictional.</div>\n    </div>\n  </td></tr></table></div>`;
 }
 
-const ERRPAGE = `<div class="errpage">
-  <h2>The page cannot be displayed</h2>
-  <p>The page you are looking for is currently unavailable. The Web site might be experiencing technical difficulties, or you may need to adjust your browser settings.</p><hr>
-  <p>Please try the following:</p><ul>
-  <li>Click the <b>Refresh</b> button, or try again later.</li>
-  <li>The server may be too busy. <b>Too many users are connected.</b></li>
-  <li>If you typed the page address in the Address bar, make sure that it is spelled correctly.</li></ul>
-  <p style="color:#666">HTTP 503 - Service unavailable<br>WebSurfer</p></div>`;
+const ERRPAGE = `<div class="errpage">\n  <h2>The page cannot be displayed</h2>\n  <p>The page you are looking for is currently unavailable. The Web site might be experiencing technical difficulties, or you may need to adjust your browser settings.</p><hr>\n  <p>Please try the following:</p><ul>\n  <li>Click the <b>Refresh</b> button, or try again later.</li>\n  <li>The server may be too busy. <b>Too many users are connected.</b></li>\n  <li>If you typed the page address in the Address bar, make sure that it is spelled correctly.</li></ul>\n  <p style="color:#666">HTTP 503 - Service unavailable<br>WebSurfer</p></div>`;
 
 function visitorCount() {
-  let n = 48211; try { n = parseInt(localStorage.getItem('cmf_visits') || '48211', 10) + 1; localStorage.setItem('cmf_visits', n); } catch (e) {}
-  return String(n).padStart(7, '0');
+  let n = 48211;
+  try {
+    n = parseInt(localStorage.getItem("cmf_visits") || "48211", 10) + 1;
+    localStorage.setItem("cmf_visits", n);
+  } catch (e) {}
+  return String(n).padStart(7, "0");
 }
-function setProgress(p) { document.getElementById('prog').innerHTML = '<i></i>'.repeat(Math.round(p * 14)); }
 
-let curPage = 'home';
-const SEIZED = (() => { try { const v = sessionStorage.getItem('cmf_seized'); sessionStorage.removeItem('cmf_seized'); return !!v; } catch (e) { return false; } })();
-function loadSeized() {
-  clearTimers(); stopPlayer();
-  const w = document.getElementById('w-browser'), page = document.getElementById('page'), st = document.getElementById('bstatus');
-  document.getElementById('url').textContent = 'http://www.cutoffmyfeet.net/';
-  w.classList.add('loading'); page.innerHTML = '<div style="padding:20px;font:13px Verdana,Arial">Opening page http://www.cutoffmyfeet.net/...</div>'; st.textContent = 'Opening page http://www.cutoffmyfeet.net/...';
-  setTimeout(() => {
-    page.innerHTML = SEIZED_PAGE; page.scrollTop = 0; w.classList.remove('loading'); st.textContent = 'Done'; setProgress(0);
-  }, 1400);
+function setProgress(p) {
+  document.getElementById("prog").innerHTML = "<i></i>".repeat(Math.round(p * 14));
 }
+
+let curPage = "home";
+
+const SEIZED = (() => {
+  try {
+    const v = sessionStorage.getItem("cmf_seized");
+    sessionStorage.removeItem("cmf_seized");
+    return !!v;
+  } catch (e) {
+    return false;
+  }
+})();
+
+function loadSeized() {
+  clearTimers();
+  stopPlayer();
+  const w = document.getElementById("w-browser"), page = document.getElementById("page"), st = document.getElementById("bstatus");
+  document.getElementById("url").textContent = "http://www.cutoffmyfeet.net/";
+  w.classList.add("loading");
+  page.innerHTML = '<div style="padding:20px;font:13px Verdana,Arial">Opening page http://www.cutoffmyfeet.net/...</div>';
+  st.textContent = "Opening page http://www.cutoffmyfeet.net/...";
+  setTimeout((() => {
+    page.innerHTML = SEIZED_PAGE;
+    page.scrollTop = 0;
+    w.classList.remove("loading");
+    st.textContent = "Done";
+    setProgress(0);
+  }), 1400);
+}
+
 function loadSite(key = curPage, fast = false) {
   if (SEIZED) return loadSeized();
-  curPage = key; clearTimers(); stopPlayer();
-  const w = document.getElementById('w-browser'), page = document.getElementById('page'), st = document.getElementById('bstatus');
-  document.getElementById('url').textContent = 'http://www.cutoffmyfeet.net/' + (key === 'home' ? 'main' : key) + '.html';
-  w.classList.add('loading'); page.innerHTML = SITE(key); page.scrollTop = 0; wireSite();
-  const chunks = [...page.querySelectorAll('.chunk')];
+  curPage = key;
+  clearTimers();
+  stopPlayer();
+  const w = document.getElementById("w-browser"), page = document.getElementById("page"), st = document.getElementById("bstatus");
+  document.getElementById("url").textContent = "http://www.cutoffmyfeet.net/" + (key === "home" ? "main" : key) + ".html";
+  w.classList.add("loading");
+  page.innerHTML = SITE(key);
+  page.scrollTop = 0;
+  wireSite();
+  const chunks = [ ...page.querySelectorAll(".chunk") ];
   const pre = fast ? 200 : 600, step = fast ? 60 : 110;
-  st.textContent = 'Opening page http://www.cutoffmyfeet.net/...'; setProgress(.1);
-  chunks.forEach((c, i) => later(() => {
-    c.classList.add('in'); st.textContent = `(${chunks.length - i - 1} items remaining) Downloading picture http://www.cutoffmyfeet.net/images/${['home_bub', 'nav_btn', 'welcome', 'text', 'player', 'guillotine', 'quote', 'update', 'fund', 'banners', 'footer'][i] || 'img' + i}.gif...`;
+  st.textContent = "Opening page http://www.cutoffmyfeet.net/...";
+  setProgress(.1);
+  chunks.forEach(((c, i) => later((() => {
+    c.classList.add("in");
+    st.textContent = `(${chunks.length - i - 1} items remaining) Downloading picture http://www.cutoffmyfeet.net/images/${[ "home_bub", "nav_btn", "welcome", "text", "player", "guillotine", "quote", "update", "fund", "banners", "footer" ][i] || "img" + i}.gif...`;
     setProgress(.15 + .85 * (i + 1) / chunks.length);
-  }, pre + i * (step + Math.random() * step)));
-  later(() => { st.textContent = 'Done'; setProgress(0); w.classList.remove('loading'); startLive(); }, pre + chunks.length * step * 2 + 100);
+  }), pre + i * (step + Math.random() * step))));
+  later((() => {
+    st.textContent = "Done";
+    setProgress(0);
+    w.classList.remove("loading");
+    startLive();
+  }), pre + chunks.length * step * 2 + 100);
 }
 
 function wireSite() {
-  const page = document.getElementById('page');
-  page.querySelectorAll('[data-nav]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); play('click', .5); loadSite(a.dataset.nav, true); }));
+  const page = document.getElementById("page");
+  page.querySelectorAll("[data-nav]").forEach((a => a.addEventListener("click", (e => {
+    e.preventDefault();
+    play("click", .5);
+    loadSite(a.dataset.nav, true);
+  }))));
   const MSG = {
-    donate: ['Secure transaction server is not responding.<br><br>(This is a film promo. No real donations are collected.)', 'warn'],
-    member: ['Membership signup is temporarily unavailable.<br><br>(This is a film promo. Nothing is collected.)', 'warn'],
-    login: ['Access denied.<br><br>Invalid username or password.', 'warn'],
-    mail: ['Could not send mail: the recipient\'s mailbox is full.', 'warn'],
-    tell: ['Mail server unavailable. Please try again later.', 'warn'],
-    dl: ['Download failed. The connection to the server was reset.', 'warn'],
-    vote: ['Your vote could not be counted. The voting server is busy.<br><br>Please try again later.', 'warn'],
-    sign: ['Thank you for signing! Your entry will appear after Jimmy reads it.', 'info'],
-    dead: ['The page cannot be displayed.<br><br>Server not found.', 'warn']
+    donate: [ "Secure transaction server is not responding.<br><br>(This is a film promo. No real donations are collected.)", "warn" ],
+    member: [ "Membership signup is temporarily unavailable.<br><br>(This is a film promo. Nothing is collected.)", "warn" ],
+    login: [ "Access denied.<br><br>Invalid username or password.", "warn" ],
+    mail: [ "Could not send mail: the recipient's mailbox is full.", "warn" ],
+    tell: [ "Mail server unavailable. Please try again later.", "warn" ],
+    dl: [ "Download failed. The connection to the server was reset.", "warn" ],
+    vote: [ "Your vote could not be counted. The voting server is busy.<br><br>Please try again later.", "warn" ],
+    sign: [ "Thank you for signing! Your entry will appear after Jimmy reads it.", "info" ],
+    dead: [ "The page cannot be displayed.<br><br>Server not found.", "warn" ]
   };
-  page.querySelectorAll('[data-act2]').forEach(a => a.addEventListener('click', () => {
-    const n = a.dataset.act2; if (n === 'live') return broadcastLive ? bigCrash() : crash();
-    msgbox(MSG[n][0], { title: 'WebSurfer', kind: MSG[n][1] });
+  page.querySelectorAll("[data-act2]").forEach((a => a.addEventListener("click", (() => {
+    const n = a.dataset.act2;
+    if (n === "live") return broadcastLive ? bigCrash() : crash();
+    msgbox(MSG[n][0], {
+      title: "WebSurfer",
+      kind: MSG[n][1]
+    });
+  }))));
+  page.querySelectorAll("[data-ad]").forEach((a => a.addEventListener("click", adClick)));
+  const gf = document.getElementById("gbform");
+  if (gf) {
+    gf.addEventListener("submit", gbSubmit);
+    gbLoad();
+  }
+  const pp = document.getElementById("pplay");
+  if (pp) {
+    pp.addEventListener("click", (() => playVideo()));
+    document.getElementById("pstop").addEventListener("click", stopPlayer);
+  }
+  page.querySelectorAll("[data-vid]").forEach((a => a.addEventListener("click", (() => playVideo(a.dataset.vid)))));
+  const inp = document.getElementById("chatin");
+  if (inp) inp.addEventListener("keydown", (e => {
+    if (e.key === "Enter" && inp.value.trim()) {
+      chatLine('<span class="u">&lt;guest' + (Math.random() * 900 + 100 | 0) + "&gt;</span> " + inp.value.replace(/[<>&]/g, ""));
+      inp.value = "";
+      later((() => chatLine('<span class="sys">*** Message not sent: server busy</span>')), 900);
+    }
   }));
-  page.querySelectorAll('[data-ad]').forEach(a => a.addEventListener('click', adClick));
-  const gf = document.getElementById('gbform'); if (gf) { gf.addEventListener('submit', gbSubmit); gbLoad(); }
-  const pp = document.getElementById('pplay'); if (pp) { pp.addEventListener('click', () => playVideo()); document.getElementById('pstop').addEventListener('click', stopPlayer); }
-  page.querySelectorAll('[data-vid]').forEach(a => a.addEventListener('click', () => playVideo(a.dataset.vid)));
-  const inp = document.getElementById('chatin');
-  if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter' && inp.value.trim()) { chatLine('<span class="u">&lt;guest' + (Math.random() * 900 + 100 | 0) + '&gt;</span> ' + inp.value.replace(/[<>&]/g, '')); inp.value = ''; later(() => chatLine('<span class="sys">*** Message not sent: server busy</span>'), 900); } });
 }
 
 function crash() {
-  stopPlayer(); clearTimers();
-  const w = document.getElementById('w-browser'), st = document.getElementById('bstatus');
-  w.classList.add('loading'); st.textContent = 'Connecting to live.cutoffmyfeet.net...'; setProgress(.1);
-  document.getElementById('url').textContent = 'http://live.cutoffmyfeet.net/broadcast.html';
-  later(() => { st.textContent = 'Waiting for reply...'; setProgress(.3); }, 1000);
-  later(() => { document.getElementById('page').innerHTML = ERRPAGE; w.classList.remove('loading'); st.textContent = 'Cannot find server or DNS Error'; setProgress(0); play('error'); }, 2600);
+  stopPlayer();
+  clearTimers();
+  const w = document.getElementById("w-browser"), st = document.getElementById("bstatus");
+  w.classList.add("loading");
+  st.textContent = "Connecting to live.cutoffmyfeet.net...";
+  setProgress(.1);
+  document.getElementById("url").textContent = "http://live.cutoffmyfeet.net/broadcast.html";
+  later((() => {
+    st.textContent = "Waiting for reply...";
+    setProgress(.3);
+  }), 1e3);
+  later((() => {
+    document.getElementById("page").innerHTML = ERRPAGE;
+    w.classList.remove("loading");
+    st.textContent = "Cannot find server or DNS Error";
+    setProgress(0);
+    play("error");
+  }), 2600);
 }
 
-/* live elements */
-const CHAT = [
-  ['sys', '*** Topic: THE BROADCAST IS JANUARY 8TH. BE RESPECTFUL.'], ['linda_k', 'is he still going to do it'],
-  ['gary_lansing', 'thats what the site says'], ['danny_boy77', 'a/s/l?'], ['ruth_fi', 'hello from finland'],
-  ['xXNiGhTxHaWkXx', 'how much has he raised'], ['gary_lansing', 'not enough'], ['moonchild', 'i keep refreshing the page'],
-  ['linda_k', 'jimmy if you read this you dont have to do this'], ['dr_steve', 'evening all'], ['skate_or_die', 'is the video working for anyone'],
-  ['ruth_fi', 'no'], ['danny_boy77', 'my brother says its fake'], ['moonchild', 'it isnt'], ['sys', '*** skate_or_die has quit (Ping timeout)'],
-  ['xXNiGhTxHaWkXx', 'what time does it start'], ['gary_lansing', 'midnight i think'], ['linda_k', 'god bless you jimmy'],
-  ['sys', '*** jimmy_m has joined #cutoffmyfeet'], ['dr_steve', 'jimmy?'], ['ruth_fi', 'hello jimmy'], ['moonchild', 'hi jimmy'],
-  ['sys', '*** jimmy_m has quit (Connection reset by peer)'], ['danny_boy77', 'brb mom needs the phone'], ['gary_lansing', 'ill be here']
-];
+const CHAT = [ [ "sys", "*** Topic: THE BROADCAST IS JANUARY 8TH. BE RESPECTFUL." ], [ "linda_k", "is he still going to do it" ], [ "gary_lansing", "thats what the site says" ], [ "danny_boy77", "a/s/l?" ], [ "ruth_fi", "hello from finland" ], [ "xXNiGhTxHaWkXx", "how much has he raised" ], [ "gary_lansing", "not enough" ], [ "moonchild", "i keep refreshing the page" ], [ "linda_k", "jimmy if you read this you dont have to do this" ], [ "dr_steve", "evening all" ], [ "skate_or_die", "is the video working for anyone" ], [ "ruth_fi", "no" ], [ "danny_boy77", "my brother says its fake" ], [ "moonchild", "it isnt" ], [ "sys", "*** skate_or_die has quit (Ping timeout)" ], [ "xXNiGhTxHaWkXx", "what time does it start" ], [ "gary_lansing", "midnight i think" ], [ "linda_k", "god bless you jimmy" ], [ "sys", "*** jimmy_m has joined #cutoffmyfeet" ], [ "dr_steve", "jimmy?" ], [ "ruth_fi", "hello jimmy" ], [ "moonchild", "hi jimmy" ], [ "sys", "*** jimmy_m has quit (Connection reset by peer)" ], [ "danny_boy77", "brb mom needs the phone" ], [ "gary_lansing", "ill be here" ] ];
+
 let ci = 0;
+
 function chatLine(html) {
-  const c = document.getElementById('chat'); if (!c) return;
-  const p = document.createElement('p'); p.innerHTML = html; c.appendChild(p);
+  const c = document.getElementById("chat");
+  if (!c) return;
+  const p = document.createElement("p");
+  p.innerHTML = html;
+  c.appendChild(p);
   while (c.children.length > 14) c.removeChild(c.firstChild);
 }
+
 function startLive() {
   const cd = () => {
-    const el = document.getElementById('cd'); if (!el) return;
-    if (broadcastLive) { el.textContent = '00:00:00'; el.classList.add('zero'); return; }
-    let s = hoursLeft(); const h = s / 3600 | 0, m = (s % 3600) / 60 | 0; s %= 60;
-    el.textContent = [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
+    const el = document.getElementById("cd");
+    if (!el) return;
+    if (broadcastLive) {
+      el.textContent = "00:00:00";
+      el.classList.add("zero");
+      return;
+    }
+    let s = hoursLeft();
+    const h = s / 3600 | 0, m = s % 3600 / 60 | 0;
+    s %= 60;
+    el.textContent = [ h, m, s ].map((v => String(v).padStart(2, "0"))).join(":");
   };
-  cd(); every(cd, 1000);
-  let v = 4213; every(() => { const el = document.getElementById('viewers'); if (!el) return; v += Math.random() * 30 - 4 | 0; el.textContent = v.toLocaleString('en-US'); }, 2100);
-  // the visitor counter keeps climbing while you sit there
-  let hits = parseInt(document.getElementById('hits')?.textContent || '0', 10);
-  const bump = () => { const el = document.getElementById('hits'); if (!el) return; hits += 1; el.innerHTML = String(hits).padStart(7, '0').split('').map(d => '<b>' + d + '</b>').join(''); later(bump, 3000 + Math.random() * 7000); };
-  later(bump, 4000);
-  if (document.getElementById('chat')) {
-    let u = 38; every(() => { const n = document.getElementById('chatn'); if (!n) return; u = Math.max(20, u + (Math.random() * 5 - 2 | 0)); n.textContent = u + ' users'; }, 2600);
-    const nextChat = () => { const [n, m] = CHAT[ci++ % CHAT.length]; chatLine(n === 'sys' ? `<span class="sys">${m}</span>` : `<span class="u">&lt;${n}&gt;</span> ${m}`); later(nextChat, 1800 + Math.random() * 3200); };
-    chatLine('<span class="sys">*** You have joined #cutoffmyfeet</span>'); later(nextChat, 900);
+  cd();
+  every(cd, 1e3);
+  let v = 4213;
+  every((() => {
+    const el = document.getElementById("viewers");
+    if (!el) return;
+    v += Math.random() * 30 - 4 | 0;
+    el.textContent = v.toLocaleString("en-US");
+  }), 2100);
+  let hits = parseInt(document.getElementById("hits")?.textContent || "0", 10);
+  const bump = () => {
+    const el = document.getElementById("hits");
+    if (!el) return;
+    hits += 1;
+    el.innerHTML = String(hits).padStart(7, "0").split("").map((d => "<b>" + d + "</b>")).join("");
+    later(bump, 3e3 + Math.random() * 7e3);
+  };
+  later(bump, 4e3);
+  if (document.getElementById("chat")) {
+    let u = 38;
+    every((() => {
+      const n = document.getElementById("chatn");
+      if (!n) return;
+      u = Math.max(20, u + (Math.random() * 5 - 2 | 0));
+      n.textContent = u + " users";
+    }), 2600);
+    const nextChat = () => {
+      const [n, m] = CHAT[ci++ % CHAT.length];
+      chatLine(n === "sys" ? `<span class="sys">${m}</span>` : `<span class="u">&lt;${n}&gt;</span> ${m}`);
+      later(nextChat, 1800 + Math.random() * 3200);
+    };
+    chatLine('<span class="sys">*** You have joined #cutoffmyfeet</span>');
+    later(nextChat, 900);
   }
-  // the page never quite finishes loading
-  const st = document.getElementById('bstatus');
-  st.textContent = '(1 item remaining) Waiting for http://live.cutoffmyfeet.net/cam.jpg...';
+  const st = document.getElementById("bstatus");
+  st.textContent = "(1 item remaining) Waiting for http://live.cutoffmyfeet.net/cam.jpg...";
   setProgress(.93);
-  // every so often, the heading flinches
-  const flinch = () => { const b = document.querySelector('#page .mast90'); if (b) { b.classList.add('flinch'); later(() => b.classList.remove('flinch'), 140); } later(flinch, 9000 + Math.random() * 14000); };
-  later(flinch, 6000);
+  const flinch = () => {
+    const b = document.querySelector("#page .mast90");
+    if (b) {
+      b.classList.add("flinch");
+      later((() => b.classList.remove("flinch")), 140);
+    }
+    later(flinch, 9e3 + Math.random() * 14e3);
+  };
+  later(flinch, 6e3);
 }
 
-/* there are no videos yet, so the message never loads (in character) */
 let pTimers = [];
+
 function stopPlayer() {
-  pTimers.forEach(clearTimeout); pTimers = [];
-  const s = document.getElementById('scr'); if (!s) return;
-  s.classList.remove('err');
-  document.getElementById('scrmsg').textContent = 'Click PLAY to watch';
-  document.getElementById('pseek').style.width = '0'; document.getElementById('pstat').textContent = 'Stopped';
+  pTimers.forEach(clearTimeout);
+  pTimers = [];
+  const s = document.getElementById("scr");
+  if (!s) return;
+  s.classList.remove("err");
+  document.getElementById("scrmsg").textContent = "Click PLAY to watch";
+  document.getElementById("pseek").style.width = "0";
+  document.getElementById("pstat").textContent = "Stopped";
 }
+
 function playVideo() {
   stopPlayer();
-  const file = document.getElementById('pfile').textContent;
-  const s = document.getElementById('scr'), msg = document.getElementById('scrmsg'), stat = document.getElementById('pstat'), seek = document.getElementById('pseek');
+  const file = document.getElementById("pfile").textContent;
+  const s = document.getElementById("scr"), msg = document.getElementById("scrmsg"), stat = document.getElementById("pstat"), seek = document.getElementById("pseek");
   const T = (fn, ms) => pTimers.push(setTimeout(fn, ms));
-  stat.textContent = 'Contacting...'; msg.textContent = 'Contacting host...';
-  [4, 11, 19, 23, 23, 23].forEach((p, i) => T(() => { stat.textContent = 'Buffering ' + p + '%'; msg.textContent = 'Buffering... ' + p + '%'; seek.style.width = p / 4 + '%'; }, 1000 + i * 600));
-  T(() => {
-    s.classList.add('err'); stat.textContent = 'Error'; seek.style.width = '0';
+  stat.textContent = "Contacting...";
+  msg.textContent = "Contacting host...";
+  [ 4, 11, 19, 23, 23, 23 ].forEach(((p, i) => T((() => {
+    stat.textContent = "Buffering " + p + "%";
+    msg.textContent = "Buffering... " + p + "%";
+    seek.style.width = p / 4 + "%";
+  }), 1e3 + i * 600)));
+  T((() => {
+    s.classList.add("err");
+    stat.textContent = "Error";
+    seek.style.width = "0";
     msg.innerHTML = `${file}<br>could not be loaded.<br><br>The file is not available yet.`;
-    play('error');
-  }, 1000 + 6 * 600 + 400);
+    play("error");
+  }), 1e3 + 6 * 600 + 400);
 }
 
-
-/* ================= CALENDAR + TITLE CARD EASTER EGG ================= */
 function buildCal() {
-  const g = document.getElementById('calgrid');
-  let h = ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(d => `<b>${d}</b>`).join('');
-  h += '<i></i>'.repeat(2);                     // January 1st, 2002 was a Tuesday
-  for (let d = 1; d <= 31; d++) h += `<i data-d="${d}" class="${d === 7 ? 'sel' : ''}${d === 8 ? ' ring' : ''}">${d}</i>`;
+  const g = document.getElementById("calgrid");
+  let h = [ "S", "M", "T", "W", "T", "F", "S" ].map((d => `<b>${d}</b>`)).join("");
+  h += "<i></i>".repeat(2);
+  for (let d = 1; d <= 31; d++) h += `<i data-d="${d}" class="${d === 7 ? "sel" : ""}${d === 8 ? " ring" : ""}">${d}</i>`;
   g.innerHTML = h;
-  g.querySelectorAll('i[data-d]').forEach(c => c.addEventListener('click', () => {
-    g.querySelectorAll('i.sel').forEach(x => x.classList.remove('sel')); c.classList.add('sel'); play('click', .5);
-    if (c.dataset.d === '8' && !c.classList.contains('cut')) { play('slice', .8); c.classList.add('cut'); }
-  }));
+  g.querySelectorAll("i[data-d]").forEach((c => c.addEventListener("click", (() => {
+    g.querySelectorAll("i.sel").forEach((x => x.classList.remove("sel")));
+    c.classList.add("sel");
+    play("click", .5);
+    if (c.dataset.d === "8" && !c.classList.contains("cut")) {
+      play("slice", .8);
+      c.classList.add("cut");
+    }
+  }))));
 }
+
 function calClock() {
-  const n = new Date(), h = n.getHours() % 12, m = n.getMinutes();
-  const t = document.getElementById('caltime'); if (!t) return;
-  t.textContent = n.toLocaleTimeString('en-US');
-  document.getElementById('hh').style.transform = `rotate(${h * 30 + m / 2}deg)`;
-  document.getElementById('mh').style.transform = `rotate(${m * 6}deg)`;
+  const n = new Date, h = n.getHours() % 12, m = n.getMinutes();
+  const t = document.getElementById("caltime");
+  if (!t) return;
+  t.textContent = n.toLocaleTimeString("en-US");
+  document.getElementById("hh").style.transform = `rotate(${h * 30 + m / 2}deg)`;
+  document.getElementById("mh").style.transform = `rotate(${m * 6}deg)`;
 }
-buildCal(); calClock(); setInterval(calClock, 1000);
-['click'].forEach(ev => document.getElementById('clock').addEventListener(ev, e => {
-  openWin('w-cal');
-}));
+
+buildCal();
+
+calClock();
+
+setInterval(calClock, 1e3);
+
+[ "click" ].forEach((ev => document.getElementById("clock").addEventListener(ev, (e => {
+  openWin("w-cal");
+}))));
 
 let actx = null;
-function beep(f = 1000, ms = 90, vol = .15) {
+
+function beep(f = 1e3, ms = 90, vol = .15) {
   if (muted) return;
   try {
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    actx = actx || new (window.AudioContext || window.webkitAudioContext);
     const o = actx.createOscillator(), g = actx.createGain();
-    o.frequency.value = f; g.gain.value = vol; o.connect(g); g.connect(actx.destination);
-    o.start(); o.stop(actx.currentTime + ms / 1000);
+    o.frequency.value = f;
+    g.gain.value = vol;
+    o.connect(g);
+    g.connect(actx.destination);
+    o.start();
+    o.stop(actx.currentTime + ms / 1e3);
   } catch (e) {}
 }
+
 let tcTimers = [];
+
 function titleCard() {
-  const tc = document.getElementById('titlecard'), lead = document.getElementById('leader'), card = document.getElementById('tcard'), ring = document.getElementById('ring'), num = document.getElementById('lnum');
+  const tc = document.getElementById("titlecard"), lead = document.getElementById("leader"), card = document.getElementById("tcard"), ring = document.getElementById("ring"), num = document.getElementById("lnum");
   Object.keys(SND).forEach(stopSnd);
-  tc.classList.add('on'); lead.style.display = 'grid'; card.classList.remove('on');
+  tc.classList.add("on");
+  lead.style.display = "grid";
+  card.classList.remove("on");
   const T = (fn, ms) => tcTimers.push(setTimeout(fn, ms));
-  [3, 2, 1].forEach((n, i) => {
-    T(() => { num.textContent = n; beep(1000, 80); }, i * 1000);
-    for (let k = 0; k < 20; k++) T(() => ring.style.setProperty('--a', (k + 1) * 18 + 'deg'), i * 1000 + k * 50);
-  });
-  T(() => { lead.style.display = 'none'; beep(1000, 40, .25); }, 3000);
-  T(() => { card.classList.add('on'); }, 3900);
-  T(crashNow, 3900 + 7000);
+  [ 3, 2, 1 ].forEach(((n, i) => {
+    T((() => {
+      num.textContent = n;
+      beep(1e3, 80);
+    }), i * 1e3);
+    for (let k = 0; k < 20; k++) T((() => ring.style.setProperty("--a", (k + 1) * 18 + "deg")), i * 1e3 + k * 50);
+  }));
+  T((() => {
+    lead.style.display = "none";
+    beep(1e3, 40, .25);
+  }), 3e3);
+  T((() => {
+    card.classList.add("on");
+  }), 3900);
+  T(crashNow, 3900 + 7e3);
 }
-document.getElementById('titlecard').addEventListener('click', () => {
-  if (document.getElementById('tcard').classList.contains('on')) crashNow();
-});
 
+document.getElementById("titlecard").addEventListener("click", (() => {
+  if (document.getElementById("tcard").classList.contains("on")) crashNow();
+}));
 
-/* ================= MINES EASTER EGG ================= */
 const FACE = (() => {
   const head = '<rect x="5" y="1" width="6" height="1"/><rect x="3" y="2" width="2" height="1"/><rect x="11" y="2" width="2" height="1"/><rect x="2" y="3" width="1" height="2"/><rect x="13" y="3" width="1" height="2"/><rect x="1" y="5" width="1" height="6"/><rect x="14" y="5" width="1" height="6"/><rect x="2" y="11" width="1" height="2"/><rect x="13" y="11" width="1" height="2"/><rect x="3" y="13" width="2" height="1"/><rect x="11" y="13" width="2" height="1"/><rect x="5" y="14" width="6" height="1"/>';
   const fill = '<path fill="#ff0" d="M5 2h6v1h2v2h1v6h-1v2h-2v1H5v-1H3v-2H2V5h1V3h2z"/>';
@@ -1306,368 +1519,820 @@ const FACE = (() => {
     oh: wrap('<rect x="5" y="5" width="2" height="2"/><rect x="9" y="5" width="2" height="2"/><rect x="7" y="9" width="2" height="1"/><rect x="6" y="10" width="1" height="2"/><rect x="9" y="10" width="1" height="2"/><rect x="7" y="12" width="2" height="1"/>')
   };
 })();
-let faceNow = '';
-function setFace(n) { if (faceNow === n) return; faceNow = n; const f = document.getElementById('mface'); if (f) f.innerHTML = FACE[n]; }
+
+let faceNow = "";
+
+function setFace(n) {
+  if (faceNow === n) return;
+  faceNow = n;
+  const f = document.getElementById("mface");
+  if (f) f.innerHTML = FACE[n];
+}
+
 const PFLAG = '<svg viewBox="0 0 16 16" width="14" height="14" shape-rendering="crispEdges"><path fill="#f00" d="M5 2h2v6H5zM3 4h2v3H3zM4 3h1v5H4z"/><path fill="#000" d="M7 2h1v9H7zM5 11h4v1H5zM3 12h8v2H3z"/></svg>';
+
 const PBOMB = '<svg viewBox="0 0 16 16" width="14" height="14" shape-rendering="crispEdges"><path fill="#000" d="M7 1h1v14H7zM1 7h14v1H1zM5 3h5v1H5zM4 4h7v7H4zM5 11h5v1H5zM3 5h1v5H3zM11 5h1v5h-1zM3 3h1v1H3zM11 3h1v1h-1zM3 11h1v1H3zM11 11h1v1h-1z"/><path fill="#fff" d="M5 5h2v2H5z"/></svg>';
 
-const MS = { w: 9, h: 9, mines: 10 };
+const MS = {
+  w: 9,
+  h: 9,
+  mines: 10
+};
+
 let mb, mtimer, mt, mstarted, mover;
+
 function mReset() {
-  clearInterval(mtimer); mt = 0; mstarted = false; mover = false;
-  mb = Array.from({ length: MS.w * MS.h }, () => ({ m: false, o: false, f: false, n: 0 }));
-  setFace('smile');
-  document.getElementById('mtime').textContent = '000';
+  clearInterval(mtimer);
+  mt = 0;
+  mstarted = false;
+  mover = false;
+  mb = Array.from({
+    length: MS.w * MS.h
+  }, (() => ({
+    m: false,
+    o: false,
+    f: false,
+    n: 0
+  })));
+  setFace("smile");
+  document.getElementById("mtime").textContent = "000";
   mDraw();
 }
+
 function mNeighbors(i) {
   const x = i % MS.w, y = i / MS.w | 0, out = [];
   for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-    if (!dx && !dy) continue; const nx = x + dx, ny = y + dy;
+    if (!dx && !dy) continue;
+    const nx = x + dx, ny = y + dy;
     if (nx >= 0 && ny >= 0 && nx < MS.w && ny < MS.h) out.push(ny * MS.w + nx);
   }
   return out;
 }
+
 function mPlant(safe) {
-  const avoid = new Set([safe, ...mNeighbors(safe)]); let k = 0;
-  while (k < MS.mines) { const r = Math.random() * mb.length | 0; if (!mb[r].m && !avoid.has(r)) { mb[r].m = true; k++; } }
-  mb.forEach((c, i) => c.n = mNeighbors(i).filter(j => mb[j].m).length);
+  const avoid = new Set([ safe, ...mNeighbors(safe) ]);
+  let k = 0;
+  while (k < MS.mines) {
+    const r = Math.random() * mb.length | 0;
+    if (!mb[r].m && !avoid.has(r)) {
+      mb[r].m = true;
+      k++;
+    }
+  }
+  mb.forEach(((c, i) => c.n = mNeighbors(i).filter((j => mb[j].m)).length));
 }
+
 function mOpen(i) {
-  const c = mb[i]; if (c.o || c.f) return;
+  const c = mb[i];
+  if (c.o || c.f) return;
   c.o = true;
   if (c.m) return;
   if (c.n === 0) mNeighbors(i).forEach(mOpen);
 }
+
 function mClick(i) {
   if (mover) return;
-  if (!mstarted) { mstarted = true; mPlant(i); mtimer = setInterval(() => { mt = Math.min(999, mt + 1); document.getElementById('mtime').textContent = String(mt).padStart(3, '0'); }, 1000); }
-  const c = mb[i]; if (c.f || c.o) return;
-  if (c.m) { c.boom = true; mb.forEach(x => { if (x.m) x.o = true; }); mover = true; clearInterval(mtimer); setFace('dead'); play('error', .6); mDraw(); return; }
-  mOpen(i); play('click', .3);
-  if (mb.filter(x => !x.o && !x.m).length === 0) { mover = true; clearInterval(mtimer); mb.forEach(x => { if (x.m) x.f = true; }); setFace('cool'); mDraw(); setTimeout(startIM, 1800); return; }
+  if (!mstarted) {
+    mstarted = true;
+    mPlant(i);
+    mtimer = setInterval((() => {
+      mt = Math.min(999, mt + 1);
+      document.getElementById("mtime").textContent = String(mt).padStart(3, "0");
+    }), 1e3);
+  }
+  const c = mb[i];
+  if (c.f || c.o) return;
+  if (c.m) {
+    c.boom = true;
+    mb.forEach((x => {
+      if (x.m) x.o = true;
+    }));
+    mover = true;
+    clearInterval(mtimer);
+    setFace("dead");
+    play("error", .6);
+    mDraw();
+    return;
+  }
+  mOpen(i);
+  play("click", .3);
+  if (mb.filter((x => !x.o && !x.m)).length === 0) {
+    mover = true;
+    clearInterval(mtimer);
+    mb.forEach((x => {
+      if (x.m) x.f = true;
+    }));
+    setFace("cool");
+    mDraw();
+    setTimeout(startIM, 1800);
+    return;
+  }
   mDraw();
 }
-function mSolve() {                    // cheat: triple-click the face
-  mReset(); mClick(40);
-  mb.forEach((c, i) => { if (!c.m && !c.o && !mover) mOpen(i); });
-  if (!mover) { mover = true; clearInterval(mtimer); mb.forEach(x => { if (x.m) x.f = true; }); setFace('cool'); mDraw(); play('ding', .6); setTimeout(startIM, 1800); }
+
+function mSolve() {
+  mReset();
+  mClick(40);
+  mb.forEach(((c, i) => {
+    if (!c.m && !c.o && !mover) mOpen(i);
+  }));
+  if (!mover) {
+    mover = true;
+    clearInterval(mtimer);
+    mb.forEach((x => {
+      if (x.m) x.f = true;
+    }));
+    setFace("cool");
+    mDraw();
+    play("ding", .6);
+    setTimeout(startIM, 1800);
+  }
 }
+
 function mFlag(i) {
-  if (mover || mb[i].o) return; mb[i].f = !mb[i].f; mDraw();
+  if (mover || mb[i].o) return;
+  mb[i].f = !mb[i].f;
+  mDraw();
 }
+
 function mDraw() {
-  const g = document.getElementById('mgrid');
-  g.innerHTML = mb.map((c, i) => {
-    if (!c.o) return `<i data-i="${i}">${c.f ? PFLAG : ''}</i>`;
-    if (c.m) return `<i class="o${c.boom ? ' boom' : ''}">${PBOMB}</i>`;
-    return `<i class="o n${c.n}">${c.n || ''}</i>`;
-  }).join('');
-  document.getElementById('mleft').textContent = String(Math.max(0, MS.mines - mb.filter(c => c.f).length)).padStart(3, '0');
+  const g = document.getElementById("mgrid");
+  g.innerHTML = mb.map(((c, i) => {
+    if (!c.o) return `<i data-i="${i}">${c.f ? PFLAG : ""}</i>`;
+    if (c.m) return `<i class="o${c.boom ? " boom" : ""}">${PBOMB}</i>`;
+    return `<i class="o n${c.n}">${c.n || ""}</i>`;
+  })).join("");
+  document.getElementById("mleft").textContent = String(Math.max(0, MS.mines - mb.filter((c => c.f)).length)).padStart(3, "0");
 }
+
 (function wireMines() {
-  const g = document.getElementById('mgrid'); let press = null;
-  g.addEventListener('click', e => { const t = e.target.closest('i[data-i]'); if (t && !g.dataset.long) mClick(+t.dataset.i); delete g.dataset.long; });
-  g.addEventListener('contextmenu', e => { e.preventDefault(); const t = e.target.closest('i[data-i]'); if (t) mFlag(+t.dataset.i); });
-  g.addEventListener('pointerdown', e => {           // long-press to flag on phones
-    if (e.pointerType !== 'touch') return; const t = e.target.closest('i[data-i]'); if (!t) return;
-    press = setTimeout(() => { g.dataset.long = 1; mFlag(+t.dataset.i); }, 450);
-  });
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => g.addEventListener(ev, () => clearTimeout(press)));
+  const g = document.getElementById("mgrid");
+  let press = null;
+  g.addEventListener("click", (e => {
+    const t = e.target.closest("i[data-i]");
+    if (t && !g.dataset.long) mClick(+t.dataset.i);
+    delete g.dataset.long;
+  }));
+  g.addEventListener("contextmenu", (e => {
+    e.preventDefault();
+    const t = e.target.closest("i[data-i]");
+    if (t) mFlag(+t.dataset.i);
+  }));
+  g.addEventListener("pointerdown", (e => {
+    if (e.pointerType !== "touch") return;
+    const t = e.target.closest("i[data-i]");
+    if (!t) return;
+    press = setTimeout((() => {
+      g.dataset.long = 1;
+      mFlag(+t.dataset.i);
+    }), 450);
+  }));
+  [ "pointerup", "pointerleave", "pointercancel" ].forEach((ev => g.addEventListener(ev, (() => clearTimeout(press)))));
   let fc = 0, ft = 0;
-  document.getElementById('mface').addEventListener('click', () => {
-    const now = Date.now(); fc = now - ft < 500 ? fc + 1 : 1; ft = now;
-    if (fc >= 3) { fc = 0; mSolve(); } else mReset();
-  });
-  // the little "oh!" face while holding the mouse down on the board
-  g.addEventListener('mousedown', e => { if (!mover && e.button === 0) setFace('oh'); });
-  addEventListener('mouseup', () => { if (!mover && faceNow === 'oh') setFace('smile'); });
+  document.getElementById("mface").addEventListener("click", (() => {
+    const now = Date.now();
+    fc = now - ft < 500 ? fc + 1 : 1;
+    ft = now;
+    if (fc >= 3) {
+      fc = 0;
+      mSolve();
+    } else mReset();
+  }));
+  g.addEventListener("mousedown", (e => {
+    if (!mover && e.button === 0) setFace("oh");
+  }));
+  addEventListener("mouseup", (() => {
+    if (!mover && faceNow === "oh") setFace("smile");
+  }));
   mReset();
 })();
 
-/* ================= INSTANT MESSAGE -> BROADCAST GOES LIVE ================= */
-const IM_LINES = [
-  'hey are u there',
-  'omg',
-  'ok u have to look at this website',
-  '<a data-im="go">http://www.cutoffmyfeet.net</a>',
-  'this guy is gonna cut off his feet. LIVE. on the internet',
-  'its starting RIGHT NOW',
-  'are u ready for this??'
-];
+const IM_LINES = [ "hey are u there", "omg", "ok u have to look at this website", '<a data-im="go">http://www.cutoffmyfeet.net</a>', "this guy is gonna cut off his feet. LIVE. on the internet", "its starting RIGHT NOW", "are u ready for this??" ];
+
 let imRunning = false;
-function imLine(html, who = 'them') {
-  const log = document.getElementById('imlog'), p = document.createElement('p');
-  p.innerHTML = `<b class="${who}">${who === 'them' ? 'bradley' : 'You'}:</b> ${html}`;
-  log.appendChild(p); log.scrollTop = log.scrollHeight;
-  p.querySelectorAll('[data-im="go"]').forEach(a => a.addEventListener('click', goLive));
+
+function imLine(html, who = "them") {
+  const log = document.getElementById("imlog"), p = document.createElement("p");
+  p.innerHTML = `<b class="${who}">${who === "them" ? "bradley" : "You"}:</b> ${html}`;
+  log.appendChild(p);
+  log.scrollTop = log.scrollHeight;
+  p.querySelectorAll('[data-im="go"]').forEach((a => a.addEventListener("click", goLive)));
 }
+
 function startIM() {
-  if (imRunning) return; imRunning = true;
-  const log = document.getElementById('imlog'); log.innerHTML = '';
-  openWin('w-im'); play('im', .7);
+  if (imRunning) return;
+  imRunning = true;
+  const log = document.getElementById("imlog");
+  log.innerHTML = "";
+  openWin("w-im");
+  play("im", .7);
   let t = 400;
-  if (SEIZED) {                                   // second time around, after the site was seized
-    [['that was crazy!', 0], ['can u believe he did it?', 0], ['you found an easter egg!', 3500], ['cut off my feet coming soon...', 0]].forEach(([l, pause]) => {
+  if (SEIZED) {
+    [ [ "that was crazy!", 0 ], [ "can u believe he did it?", 0 ], [ "you found an easter egg!", 3500 ], [ "cut off my feet coming soon...", 0 ] ].forEach((([l, pause]) => {
       t += pause + 700 + l.length * 35;
-      setTimeout(() => { imLine(l); play('im', .5); }, t);
-    });
+      setTimeout((() => {
+        imLine(l);
+        play("im", .5);
+      }), t);
+    }));
     return;
   }
-  IM_LINES.forEach((l, k) => {
+  IM_LINES.forEach(((l, k) => {
     t += 700 + l.length * 35;
-    setTimeout(() => { imLine(l); play('im', .5); if (k === IM_LINES.length - 1) setTimeout(goLive, 1600); }, t);
-  });
+    setTimeout((() => {
+      imLine(l);
+      play("im", .5);
+      if (k === IM_LINES.length - 1) setTimeout(goLive, 1600);
+    }), t);
+  }));
 }
+
 function goLive() {
-  if (broadcastLive) { openWin('w-browser'); focusWin(document.getElementById('w-browser')); return; }
+  if (broadcastLive) {
+    openWin("w-browser");
+    focusWin(document.getElementById("w-browser"));
+    return;
+  }
   broadcastLive = true;
-  const w = document.getElementById('w-browser');
-  if (!w.classList.contains('open') || w.classList.contains('min')) openWin('w-browser');
-  focusWin(w); loadSite('home', true);
+  const w = document.getElementById("w-browser");
+  if (!w.classList.contains("open") || w.classList.contains("min")) openWin("w-browser");
+  focusWin(w);
+  loadSite("home", true);
 }
+
 function imSend() {
-  const i = document.getElementById('imin'); const v = i.value.trim(); if (!v) return;
-  imLine(v.replace(/[<>&]/g, ''), 'me'); i.value = '';
-  setTimeout(() => { imLine((SEIZED ? ['i still cant believe it', 'see u at the premiere', 'summer 2027!!', 'lol'] : ['lol just go look', 'GO TO THE SITE', 'hurry it already started', 'omg its happening'])[Math.random() * 4 | 0]); play('im', .5); }, 1200);
+  const i = document.getElementById("imin");
+  const v = i.value.trim();
+  if (!v) return;
+  imLine(v.replace(/[<>&]/g, ""), "me");
+  i.value = "";
+  setTimeout((() => {
+    imLine((SEIZED ? [ "i still cant believe it", "see u at the premiere", "summer 2027!!", "lol" ] : [ "lol just go look", "GO TO THE SITE", "hurry it already started", "omg its happening" ])[Math.random() * 4 | 0]);
+    play("im", .5);
+  }), 1200);
 }
-document.getElementById('imsend').addEventListener('click', imSend);
-document.getElementById('imin').addEventListener('keydown', e => { if (e.key === 'Enter') imSend(); });
 
-/* Watching the live broadcast: the site crashes, the title card plays, then the computer crashes and reboots */
+document.getElementById("imsend").addEventListener("click", imSend);
+
+document.getElementById("imin").addEventListener("keydown", (e => {
+  if (e.key === "Enter") imSend();
+}));
+
 function bigCrash() {
-  // 1. the computer freezes: input is swallowed, the hourglass shows, the screen stutters
   Object.keys(SND).forEach(stopSnd);
-  const fr = document.createElement('div'); fr.id = 'freeze'; document.body.appendChild(fr);
-  const d = document.getElementById('desktop');
-  [300, 700, 950, 1300].forEach((t, k) => setTimeout(() => { d.style.transform = k % 2 ? 'translate(-3px, 1px)' : 'translate(4px, -2px)'; d.style.filter = k % 2 ? '' : 'contrast(1.4) hue-rotate(20deg)'; setTimeout(() => { d.style.transform = ''; d.style.filter = ''; }, 90); }, t));
-  setTimeout(() => { fr.remove(); filmCrash(); }, 1800);
+  const fr = document.createElement("div");
+  fr.id = "freeze";
+  document.body.appendChild(fr);
+  const d = document.getElementById("desktop");
+  [ 300, 700, 950, 1300 ].forEach(((t, k) => setTimeout((() => {
+    d.style.transform = k % 2 ? "translate(-3px, 1px)" : "translate(4px, -2px)";
+    d.style.filter = k % 2 ? "" : "contrast(1.4) hue-rotate(20deg)";
+    setTimeout((() => {
+      d.style.transform = "";
+      d.style.filter = "";
+    }), 90);
+  }), t)));
+  setTimeout((() => {
+    fr.remove();
+    filmCrash();
+  }), 1800);
 }
 
-/* ================= AD POP-UPS (and the occasional scare) ================= */
-const SPAM = [
-  { t: 'CONGRATULATIONS!!!', h: 'YOU ARE A WINNER!', b: 'You are our <b>1,000,000th</b> visitor!<br>You have WON a <b>FREE Pentium III</b> computer!!', btn: 'CLAIM MY PRIZE', c: '#ff0', bg: '#c00' },
-  { t: 'WARNING - System Alert', h: 'YOUR PC IS RUNNING SLOW', b: 'Your computer may be infected with <b>37 VIRUSES</b>.<br>Click below to scan now. FREE!', btn: 'SCAN NOW', c: '#fff', bg: '#004' },
-  { t: 'FREE SMILEYS!!', h: '&#9786; 1000s OF FREE SMILEYS &#9786;', b: 'Add FREE smileys and animated cursors to your e-mail!<br>No catch!!', btn: 'DOWNLOAD FREE', c: '#000', bg: '#ff0' },
-  { t: 'Special Offer', h: 'MINI SPY CAMERA $79.99', b: 'See what your neighbors are REALLY doing.<br>Fits in the palm of your hand!', btn: 'ORDER NOW', c: '#0f0', bg: '#111' },
-  { t: 'You have (1) new message', h: 'SOMEONE HAS A CRUSH ON YOU!', b: 'Find out WHO by entering your e-mail address.<br>100% FREE and anonymous!', btn: 'FIND OUT', c: '#fff', bg: '#c06' },
-  { t: 'AMMOWORLD', h: 'BULK AMMO BLOWOUT', b: 'Prices so low they are <b>ILLEGAL</b>.*<br><span style="font-size:10px">*not actually illegal</span>', btn: 'SHOP NOW', c: '#fc0', bg: '#2b3a14' }
-];
+const SPAM = [ {
+  t: "CONGRATULATIONS!!!",
+  h: "YOU ARE A WINNER!",
+  b: "You are our <b>1,000,000th</b> visitor!<br>You have WON a <b>FREE Pentium III</b> computer!!",
+  btn: "CLAIM MY PRIZE",
+  c: "#ff0",
+  bg: "#c00"
+}, {
+  t: "WARNING - System Alert",
+  h: "YOUR PC IS RUNNING SLOW",
+  b: "Your computer may be infected with <b>37 VIRUSES</b>.<br>Click below to scan now. FREE!",
+  btn: "SCAN NOW",
+  c: "#fff",
+  bg: "#004"
+}, {
+  t: "FREE SMILEYS!!",
+  h: "&#9786; 1000s OF FREE SMILEYS &#9786;",
+  b: "Add FREE smileys and animated cursors to your e-mail!<br>No catch!!",
+  btn: "DOWNLOAD FREE",
+  c: "#000",
+  bg: "#ff0"
+}, {
+  t: "Special Offer",
+  h: "MINI SPY CAMERA $79.99",
+  b: "See what your neighbors are REALLY doing.<br>Fits in the palm of your hand!",
+  btn: "ORDER NOW",
+  c: "#0f0",
+  bg: "#111"
+}, {
+  t: "You have (1) new message",
+  h: "SOMEONE HAS A CRUSH ON YOU!",
+  b: "Find out WHO by entering your e-mail address.<br>100% FREE and anonymous!",
+  btn: "FIND OUT",
+  c: "#fff",
+  bg: "#c06"
+}, {
+  t: "AMMOWORLD",
+  h: "BULK AMMO BLOWOUT",
+  b: 'Prices so low they are <b>ILLEGAL</b>.*<br><span style="font-size:10px">*not actually illegal</span>',
+  btn: "SHOP NOW",
+  c: "#fc0",
+  bg: "#2b3a14"
+} ];
+
 let popN = 0;
+
 function makePopup(html, w, h, title) {
-  const el = document.createElement('div');
-  el.className = 'win open popup'; popN++;
+  const el = document.createElement("div");
+  el.className = "win open popup";
+  popN++;
   const maxL = Math.max(10, innerWidth - w - 10), maxT = Math.max(10, innerHeight - h - 40);
   el.style.cssText = `left:${Math.random() * maxL | 0}px; top:${Math.random() * maxT | 0}px; width:${w}px; z-index:${++z};`;
   el.innerHTML = `<div class="title"><span class="t">${title}</span><button class="tb x">✕</button></div>${html}`;
-  el.querySelector('.tb.x').addEventListener('click', () => el.remove());
-  el.addEventListener('mousedown', () => { el.style.zIndex = ++z; });
-  document.getElementById('desktop').appendChild(el);
+  el.querySelector(".tb.x").addEventListener("click", (() => el.remove()));
+  el.addEventListener("mousedown", (() => {
+    el.style.zIndex = ++z;
+  }));
+  document.getElementById("desktop").appendChild(el);
   return el;
 }
+
 function spamPopup() {
-  if (document.querySelectorAll('.popup').length >= 8) return;
+  if (document.querySelectorAll(".popup").length >= 8) return;
   const a = SPAM[Math.random() * SPAM.length | 0];
   const el = makePopup(`<div class="spam" style="background:${a.bg};color:${a.c}"><div class="sh">${a.h}</div><div class="sb">${a.b}</div><button class="sbtn">${a.btn}</button></div>`, 300, 200, a.t);
-  el.querySelector('.sbtn').addEventListener('click', () => { el.remove(); play('ding', .5); spamPopup(); setTimeout(spamPopup, 250); });
-  play('ding', .5);
+  el.querySelector(".sbtn").addEventListener("click", (() => {
+    el.remove();
+    play("ding", .5);
+    spamPopup();
+    setTimeout(spamPopup, 250);
+  }));
+  play("ding", .5);
 }
+
 function scarePopup() {
-  const el = makePopup(`<div class="scare"><div class="sface"></div><div class="sgrain"></div><div class="stxt">loading image...</div></div>`, 340, 300, 'free_webcam_preview.jpg');
-  setTimeout(() => { el.querySelector('.scare').classList.add('go'); el.querySelector('.stxt').textContent = ''; play('static', .7); }, 900);
-  setTimeout(() => el.remove(), 2300);
+  const el = makePopup(`<div class="scare"><div class="sface"></div><div class="sgrain"></div><div class="stxt">loading image...</div></div>`, 340, 300, "free_webcam_preview.jpg");
+  setTimeout((() => {
+    el.querySelector(".scare").classList.add("go");
+    el.querySelector(".stxt").textContent = "";
+    play("static", .7);
+  }), 900);
+  setTimeout((() => el.remove()), 2300);
 }
+
 function adClick(e) {
   e.preventDefault();
   spamPopup();
 }
 
-/* VGA 9x16 text-mode font: 'Px437 IBM VGA 9x16' from The Ultimate Oldschool PC Font Pack by VileR
-   (int10h.org), CC BY-SA 4.0. Bitmap extraction via pcface by Susam Pal. */
-const VGA9x16 = {"32":"0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0","33":"0.0.30.78.78.78.30.30.30.0.30.30.0.0.0.0","34":"0.cc.cc.cc.48.0.0.0.0.0.0.0.0.0.0.0","35":"0.0.0.d8.d8.1fc.d8.d8.d8.1fc.d8.d8.0.0.0.0","36":"30.30.f8.18c.184.180.f8.c.c.10c.18c.f8.30.30.0.0","37":"0.0.0.0.184.18c.18.30.60.c0.18c.10c.0.0.0.0","38":"0.0.70.d8.d8.70.ec.1b8.198.198.198.ec.0.0.0.0","39":"0.60.60.60.c0.0.0.0.0.0.0.0.0.0.0.0","40":"0.0.18.30.60.60.60.60.60.60.30.18.0.0.0.0","41":"0.0.60.30.18.18.18.18.18.18.30.60.0.0.0.0","42":"0.0.0.0.0.cc.78.1fe.78.cc.0.0.0.0.0.0","43":"0.0.0.0.0.30.30.fc.30.30.0.0.0.0.0.0","44":"0.0.0.0.0.0.0.0.0.30.30.30.60.0.0.0","45":"0.0.0.0.0.0.0.1fc.0.0.0.0.0.0.0.0","46":"0.0.0.0.0.0.0.0.0.0.30.30.0.0.0.0","47":"0.0.0.0.4.c.18.30.60.c0.180.100.0.0.0.0","48":"0.0.78.cc.186.186.1b6.1b6.186.186.cc.78.0.0.0.0","49":"0.0.30.70.f0.30.30.30.30.30.30.fc.0.0.0.0","50":"0.0.f8.18c.c.18.30.60.c0.180.18c.1fc.0.0.0.0","51":"0.0.f8.18c.c.c.78.c.c.c.18c.f8.0.0.0.0","52":"0.0.18.38.78.d8.198.1fc.18.18.18.3c.0.0.0.0","53":"0.0.1fc.180.180.180.1f8.c.c.c.18c.f8.0.0.0.0","54":"0.0.70.c0.180.180.1f8.18c.18c.18c.18c.f8.0.0.0.0","55":"0.0.1fc.18c.c.c.18.30.60.60.60.60.0.0.0.0","56":"0.0.f8.18c.18c.18c.f8.18c.18c.18c.18c.f8.0.0.0.0","57":"0.0.f8.18c.18c.18c.fc.c.c.c.18.f0.0.0.0.0","58":"0.0.0.0.30.30.0.0.0.30.30.0.0.0.0.0","59":"0.0.0.0.30.30.0.0.0.30.30.60.0.0.0.0","60":"0.0.0.c.18.30.60.c0.60.30.18.c.0.0.0.0","61":"0.0.0.0.0.fc.0.0.fc.0.0.0.0.0.0.0","62":"0.0.0.c0.60.30.18.c.18.30.60.c0.0.0.0.0","63":"0.0.f8.18c.18c.18.30.30.30.0.30.30.0.0.0.0","64":"0.0.0.f8.18c.18c.1bc.1bc.1bc.1b8.180.f8.0.0.0.0","65":"0.0.20.70.d8.18c.18c.1fc.18c.18c.18c.18c.0.0.0.0","66":"0.0.1f8.cc.cc.cc.f8.cc.cc.cc.cc.1f8.0.0.0.0","67":"0.0.78.cc.184.180.180.180.180.184.cc.78.0.0.0.0","68":"0.0.1f0.d8.cc.cc.cc.cc.cc.cc.d8.1f0.0.0.0.0","69":"0.0.1fc.cc.c4.d0.f0.d0.c0.c4.cc.1fc.0.0.0.0","70":"0.0.1fc.cc.c4.d0.f0.d0.c0.c0.c0.1e0.0.0.0.0","71":"0.0.78.cc.184.180.180.1bc.18c.18c.cc.74.0.0.0.0","72":"0.0.18c.18c.18c.18c.1fc.18c.18c.18c.18c.18c.0.0.0.0","73":"0.0.78.30.30.30.30.30.30.30.30.78.0.0.0.0","74":"0.0.3c.18.18.18.18.18.198.198.198.f0.0.0.0.0","75":"0.0.1cc.cc.cc.d8.f0.f0.d8.cc.cc.1cc.0.0.0.0","76":"0.0.1e0.c0.c0.c0.c0.c0.c0.c4.cc.1fc.0.0.0.0","77":"0.0.186.1ce.1fe.1fe.1b6.186.186.186.186.186.0.0.0.0","78":"0.0.18c.1cc.1ec.1fc.1bc.19c.18c.18c.18c.18c.0.0.0.0","79":"0.0.f8.18c.18c.18c.18c.18c.18c.18c.18c.f8.0.0.0.0","80":"0.0.1f8.cc.cc.cc.f8.c0.c0.c0.c0.1e0.0.0.0.0","81":"0.0.f8.18c.18c.18c.18c.18c.18c.1ac.1bc.f8.18.1c.0.0","82":"0.0.1f8.cc.cc.cc.f8.d8.cc.cc.cc.1cc.0.0.0.0","83":"0.0.f8.18c.18c.c0.70.18.c.18c.18c.f8.0.0.0.0","84":"0.0.1fe.1b6.132.30.30.30.30.30.30.78.0.0.0.0","85":"0.0.18c.18c.18c.18c.18c.18c.18c.18c.18c.f8.0.0.0.0","86":"0.0.186.186.186.186.186.186.186.cc.78.30.0.0.0.0","87":"0.0.186.186.186.186.186.1b6.1b6.1fe.cc.cc.0.0.0.0","88":"0.0.186.186.cc.78.30.30.78.cc.186.186.0.0.0.0","89":"0.0.186.186.186.cc.78.30.30.30.30.78.0.0.0.0","90":"0.0.1fe.186.10c.18.30.60.c0.182.186.1fe.0.0.0.0","91":"0.0.78.60.60.60.60.60.60.60.60.78.0.0.0.0","92":"0.0.0.100.180.1c0.e0.70.38.1c.c.4.0.0.0.0","93":"0.0.78.18.18.18.18.18.18.18.18.78.0.0.0.0","94":"20.70.d8.18c.0.0.0.0.0.0.0.0.0.0.0.0","95":"0.0.0.0.0.0.0.0.0.0.0.0.0.1fe.0.0","96":"60.60.30.0.0.0.0.0.0.0.0.0.0.0.0.0","97":"0.0.0.0.0.f0.18.f8.198.198.198.ec.0.0.0.0","98":"0.0.1c0.c0.c0.f0.d8.cc.cc.cc.cc.f8.0.0.0.0","99":"0.0.0.0.0.f8.18c.180.180.180.18c.f8.0.0.0.0","100":"0.0.38.18.18.78.d8.198.198.198.198.ec.0.0.0.0","101":"0.0.0.0.0.f8.18c.1fc.180.180.18c.f8.0.0.0.0","102":"0.0.70.d8.c8.c0.1e0.c0.c0.c0.c0.1e0.0.0.0.0","103":"0.0.0.0.0.ec.198.198.198.198.198.f8.18.198.f0.0","104":"0.0.1c0.c0.c0.d8.ec.cc.cc.cc.cc.1cc.0.0.0.0","105":"0.0.30.30.0.70.30.30.30.30.30.78.0.0.0.0","106":"0.0.c.c.0.1c.c.c.c.c.c.c.cc.cc.78.0","107":"0.0.1c0.c0.c0.cc.d8.f0.f0.d8.cc.1cc.0.0.0.0","108":"0.0.70.30.30.30.30.30.30.30.30.78.0.0.0.0","109":"0.0.0.0.0.1cc.1fe.1b6.1b6.1b6.1b6.1b6.0.0.0.0","110":"0.0.0.0.0.1b8.cc.cc.cc.cc.cc.cc.0.0.0.0","111":"0.0.0.0.0.f8.18c.18c.18c.18c.18c.f8.0.0.0.0","112":"0.0.0.0.0.1b8.cc.cc.cc.cc.cc.f8.c0.c0.1e0.0","113":"0.0.0.0.0.ec.198.198.198.198.198.f8.18.18.3c.0","114":"0.0.0.0.0.1b8.ec.cc.c0.c0.c0.1e0.0.0.0.0","115":"0.0.0.0.0.f8.18c.c0.70.18.18c.f8.0.0.0.0","116":"0.0.20.60.60.1f8.60.60.60.60.6c.38.0.0.0.0","117":"0.0.0.0.0.198.198.198.198.198.198.ec.0.0.0.0","118":"0.0.0.0.0.186.186.186.186.cc.78.30.0.0.0.0","119":"0.0.0.0.0.186.186.186.1b6.1b6.1fe.cc.0.0.0.0","120":"0.0.0.0.0.186.cc.78.30.78.cc.186.0.0.0.0","121":"0.0.0.0.0.18c.18c.18c.18c.18c.18c.fc.c.18.1f0.0","122":"0.0.0.0.0.1fc.198.30.60.c0.18c.1fc.0.0.0.0","123":"0.0.1c.30.30.30.e0.30.30.30.30.1c.0.0.0.0","124":"0.0.30.30.30.30.0.30.30.30.30.30.0.0.0.0","125":"0.0.e0.30.30.30.1c.30.30.30.30.e0.0.0.0.0","126":"0.0.ec.1b8.0.0.0.0.0.0.0.0.0.0.0.0","176":"22.88.22.88.22.88.22.88.22.88.22.88.22.88.22.88","177":"aa.154.aa.154.aa.154.aa.154.aa.154.aa.154.aa.154.aa.154","178":"1ba.ee.1ba.ee.1ba.ee.1ba.ee.1ba.ee.1ba.ee.1ba.ee.1ba.ee","219":"1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff","220":"0.0.0.0.0.0.0.1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff","221":"1e0.1e0.1e0.1e0.1e0.1e0.1e0.1e0.1e0.1e0.1e0.1e0.1e0.1e0.1e0.1e0","222":"1f.1f.1f.1f.1f.1f.1f.1f.1f.1f.1f.1f.1f.1f.1f.1f","223":"1ff.1ff.1ff.1ff.1ff.1ff.1ff.0.0.0.0.0.0.0.0.0","254":"0.0.0.0.f8.f8.f8.f8.f8.f8.f8.0.0.0.0.0"};
+const VGA9x16 = {
+  32: "0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",
+  33: "0.0.30.78.78.78.30.30.30.0.30.30.0.0.0.0",
+  34: "0.cc.cc.cc.48.0.0.0.0.0.0.0.0.0.0.0",
+  35: "0.0.0.d8.d8.1fc.d8.d8.d8.1fc.d8.d8.0.0.0.0",
+  36: "30.30.f8.18c.184.180.f8.c.c.10c.18c.f8.30.30.0.0",
+  37: "0.0.0.0.184.18c.18.30.60.c0.18c.10c.0.0.0.0",
+  38: "0.0.70.d8.d8.70.ec.1b8.198.198.198.ec.0.0.0.0",
+  39: "0.60.60.60.c0.0.0.0.0.0.0.0.0.0.0.0",
+  40: "0.0.18.30.60.60.60.60.60.60.30.18.0.0.0.0",
+  41: "0.0.60.30.18.18.18.18.18.18.30.60.0.0.0.0",
+  42: "0.0.0.0.0.cc.78.1fe.78.cc.0.0.0.0.0.0",
+  43: "0.0.0.0.0.30.30.fc.30.30.0.0.0.0.0.0",
+  44: "0.0.0.0.0.0.0.0.0.30.30.30.60.0.0.0",
+  45: "0.0.0.0.0.0.0.1fc.0.0.0.0.0.0.0.0",
+  46: "0.0.0.0.0.0.0.0.0.0.30.30.0.0.0.0",
+  47: "0.0.0.0.4.c.18.30.60.c0.180.100.0.0.0.0",
+  48: "0.0.78.cc.186.186.1b6.1b6.186.186.cc.78.0.0.0.0",
+  49: "0.0.30.70.f0.30.30.30.30.30.30.fc.0.0.0.0",
+  50: "0.0.f8.18c.c.18.30.60.c0.180.18c.1fc.0.0.0.0",
+  51: "0.0.f8.18c.c.c.78.c.c.c.18c.f8.0.0.0.0",
+  52: "0.0.18.38.78.d8.198.1fc.18.18.18.3c.0.0.0.0",
+  53: "0.0.1fc.180.180.180.1f8.c.c.c.18c.f8.0.0.0.0",
+  54: "0.0.70.c0.180.180.1f8.18c.18c.18c.18c.f8.0.0.0.0",
+  55: "0.0.1fc.18c.c.c.18.30.60.60.60.60.0.0.0.0",
+  56: "0.0.f8.18c.18c.18c.f8.18c.18c.18c.18c.f8.0.0.0.0",
+  57: "0.0.f8.18c.18c.18c.fc.c.c.c.18.f0.0.0.0.0",
+  58: "0.0.0.0.30.30.0.0.0.30.30.0.0.0.0.0",
+  59: "0.0.0.0.30.30.0.0.0.30.30.60.0.0.0.0",
+  60: "0.0.0.c.18.30.60.c0.60.30.18.c.0.0.0.0",
+  61: "0.0.0.0.0.fc.0.0.fc.0.0.0.0.0.0.0",
+  62: "0.0.0.c0.60.30.18.c.18.30.60.c0.0.0.0.0",
+  63: "0.0.f8.18c.18c.18.30.30.30.0.30.30.0.0.0.0",
+  64: "0.0.0.f8.18c.18c.1bc.1bc.1bc.1b8.180.f8.0.0.0.0",
+  65: "0.0.20.70.d8.18c.18c.1fc.18c.18c.18c.18c.0.0.0.0",
+  66: "0.0.1f8.cc.cc.cc.f8.cc.cc.cc.cc.1f8.0.0.0.0",
+  67: "0.0.78.cc.184.180.180.180.180.184.cc.78.0.0.0.0",
+  68: "0.0.1f0.d8.cc.cc.cc.cc.cc.cc.d8.1f0.0.0.0.0",
+  69: "0.0.1fc.cc.c4.d0.f0.d0.c0.c4.cc.1fc.0.0.0.0",
+  70: "0.0.1fc.cc.c4.d0.f0.d0.c0.c0.c0.1e0.0.0.0.0",
+  71: "0.0.78.cc.184.180.180.1bc.18c.18c.cc.74.0.0.0.0",
+  72: "0.0.18c.18c.18c.18c.1fc.18c.18c.18c.18c.18c.0.0.0.0",
+  73: "0.0.78.30.30.30.30.30.30.30.30.78.0.0.0.0",
+  74: "0.0.3c.18.18.18.18.18.198.198.198.f0.0.0.0.0",
+  75: "0.0.1cc.cc.cc.d8.f0.f0.d8.cc.cc.1cc.0.0.0.0",
+  76: "0.0.1e0.c0.c0.c0.c0.c0.c0.c4.cc.1fc.0.0.0.0",
+  77: "0.0.186.1ce.1fe.1fe.1b6.186.186.186.186.186.0.0.0.0",
+  78: "0.0.18c.1cc.1ec.1fc.1bc.19c.18c.18c.18c.18c.0.0.0.0",
+  79: "0.0.f8.18c.18c.18c.18c.18c.18c.18c.18c.f8.0.0.0.0",
+  80: "0.0.1f8.cc.cc.cc.f8.c0.c0.c0.c0.1e0.0.0.0.0",
+  81: "0.0.f8.18c.18c.18c.18c.18c.18c.1ac.1bc.f8.18.1c.0.0",
+  82: "0.0.1f8.cc.cc.cc.f8.d8.cc.cc.cc.1cc.0.0.0.0",
+  83: "0.0.f8.18c.18c.c0.70.18.c.18c.18c.f8.0.0.0.0",
+  84: "0.0.1fe.1b6.132.30.30.30.30.30.30.78.0.0.0.0",
+  85: "0.0.18c.18c.18c.18c.18c.18c.18c.18c.18c.f8.0.0.0.0",
+  86: "0.0.186.186.186.186.186.186.186.cc.78.30.0.0.0.0",
+  87: "0.0.186.186.186.186.186.1b6.1b6.1fe.cc.cc.0.0.0.0",
+  88: "0.0.186.186.cc.78.30.30.78.cc.186.186.0.0.0.0",
+  89: "0.0.186.186.186.cc.78.30.30.30.30.78.0.0.0.0",
+  90: "0.0.1fe.186.10c.18.30.60.c0.182.186.1fe.0.0.0.0",
+  91: "0.0.78.60.60.60.60.60.60.60.60.78.0.0.0.0",
+  92: "0.0.0.100.180.1c0.e0.70.38.1c.c.4.0.0.0.0",
+  93: "0.0.78.18.18.18.18.18.18.18.18.78.0.0.0.0",
+  94: "20.70.d8.18c.0.0.0.0.0.0.0.0.0.0.0.0",
+  95: "0.0.0.0.0.0.0.0.0.0.0.0.0.1fe.0.0",
+  96: "60.60.30.0.0.0.0.0.0.0.0.0.0.0.0.0",
+  97: "0.0.0.0.0.f0.18.f8.198.198.198.ec.0.0.0.0",
+  98: "0.0.1c0.c0.c0.f0.d8.cc.cc.cc.cc.f8.0.0.0.0",
+  99: "0.0.0.0.0.f8.18c.180.180.180.18c.f8.0.0.0.0",
+  100: "0.0.38.18.18.78.d8.198.198.198.198.ec.0.0.0.0",
+  101: "0.0.0.0.0.f8.18c.1fc.180.180.18c.f8.0.0.0.0",
+  102: "0.0.70.d8.c8.c0.1e0.c0.c0.c0.c0.1e0.0.0.0.0",
+  103: "0.0.0.0.0.ec.198.198.198.198.198.f8.18.198.f0.0",
+  104: "0.0.1c0.c0.c0.d8.ec.cc.cc.cc.cc.1cc.0.0.0.0",
+  105: "0.0.30.30.0.70.30.30.30.30.30.78.0.0.0.0",
+  106: "0.0.c.c.0.1c.c.c.c.c.c.c.cc.cc.78.0",
+  107: "0.0.1c0.c0.c0.cc.d8.f0.f0.d8.cc.1cc.0.0.0.0",
+  108: "0.0.70.30.30.30.30.30.30.30.30.78.0.0.0.0",
+  109: "0.0.0.0.0.1cc.1fe.1b6.1b6.1b6.1b6.1b6.0.0.0.0",
+  110: "0.0.0.0.0.1b8.cc.cc.cc.cc.cc.cc.0.0.0.0",
+  111: "0.0.0.0.0.f8.18c.18c.18c.18c.18c.f8.0.0.0.0",
+  112: "0.0.0.0.0.1b8.cc.cc.cc.cc.cc.f8.c0.c0.1e0.0",
+  113: "0.0.0.0.0.ec.198.198.198.198.198.f8.18.18.3c.0",
+  114: "0.0.0.0.0.1b8.ec.cc.c0.c0.c0.1e0.0.0.0.0",
+  115: "0.0.0.0.0.f8.18c.c0.70.18.18c.f8.0.0.0.0",
+  116: "0.0.20.60.60.1f8.60.60.60.60.6c.38.0.0.0.0",
+  117: "0.0.0.0.0.198.198.198.198.198.198.ec.0.0.0.0",
+  118: "0.0.0.0.0.186.186.186.186.cc.78.30.0.0.0.0",
+  119: "0.0.0.0.0.186.186.186.1b6.1b6.1fe.cc.0.0.0.0",
+  120: "0.0.0.0.0.186.cc.78.30.78.cc.186.0.0.0.0",
+  121: "0.0.0.0.0.18c.18c.18c.18c.18c.18c.fc.c.18.1f0.0",
+  122: "0.0.0.0.0.1fc.198.30.60.c0.18c.1fc.0.0.0.0",
+  123: "0.0.1c.30.30.30.e0.30.30.30.30.1c.0.0.0.0",
+  124: "0.0.30.30.30.30.0.30.30.30.30.30.0.0.0.0",
+  125: "0.0.e0.30.30.30.1c.30.30.30.30.e0.0.0.0.0",
+  126: "0.0.ec.1b8.0.0.0.0.0.0.0.0.0.0.0.0",
+  176: "22.88.22.88.22.88.22.88.22.88.22.88.22.88.22.88",
+  177: "aa.154.aa.154.aa.154.aa.154.aa.154.aa.154.aa.154.aa.154",
+  178: "1ba.ee.1ba.ee.1ba.ee.1ba.ee.1ba.ee.1ba.ee.1ba.ee.1ba.ee",
+  219: "1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff",
+  220: "0.0.0.0.0.0.0.1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff.1ff",
+  221: "1e0.1e0.1e0.1e0.1e0.1e0.1e0.1e0.1e0.1e0.1e0.1e0.1e0.1e0.1e0.1e0",
+  222: "1f.1f.1f.1f.1f.1f.1f.1f.1f.1f.1f.1f.1f.1f.1f.1f",
+  223: "1ff.1ff.1ff.1ff.1ff.1ff.1ff.0.0.0.0.0.0.0.0.0",
+  254: "0.0.0.0.f8.f8.f8.f8.f8.f8.f8.0.0.0.0.0"
+};
 
-/* ================= TEXT-MODE CRASH SCREEN (80x25, VGA 9x16) ================= */
-const TM = { cols: 80, rows: 25, cw: 9, chh: 16, grid: [], cur: null, curOn: true, ctx: null, img: null, buf: null, glyph: {} };
-const VGA_COL = { blue: '#0000aa', white: '#ffffff', gray: '#aaaaaa', black: '#000000', cyan: '#55ffff', magenta: '#ff55ff', yellow: '#ffff55', red: '#aa0000', ltblue: '#5555ff' };
+const TM = {
+  cols: 80,
+  rows: 25,
+  cw: 9,
+  chh: 16,
+  grid: [],
+  cur: null,
+  curOn: true,
+  ctx: null,
+  img: null,
+  buf: null,
+  glyph: {}
+};
+
+const VGA_COL = {
+  blue: "#0000aa",
+  white: "#ffffff",
+  gray: "#aaaaaa",
+  black: "#000000",
+  cyan: "#55ffff",
+  magenta: "#ff55ff",
+  yellow: "#ffff55",
+  red: "#aa0000",
+  ltblue: "#5555ff"
+};
+
 (function initTM() {
-  for (const k in VGA9x16) TM.glyph[k] = VGA9x16[k].split('.').map(v => parseInt(v, 16));
-  const cv = document.getElementById('bsod'); TM.ctx = cv.getContext('2d');
-  TM.img = TM.ctx.createImageData(720, 400); TM.buf = new Uint32Array(TM.img.data.buffer);
+  for (const k in VGA9x16) TM.glyph[k] = VGA9x16[k].split(".").map((v => parseInt(v, 16)));
+  const cv = document.getElementById("bsod");
+  TM.ctx = cv.getContext("2d");
+  TM.img = TM.ctx.createImageData(720, 400);
+  TM.buf = new Uint32Array(TM.img.data.buffer);
 })();
-const rgba = hex => { const n = parseInt(hex.slice(1), 16); return (255 << 24) | ((n & 255) << 16) | (((n >> 8) & 255) << 8) | (n >> 16); };
+
+const rgba = hex => {
+  const n = parseInt(hex.slice(1), 16);
+  return 255 << 24 | (n & 255) << 16 | (n >> 8 & 255) << 8 | n >> 16;
+};
+
 function tmClear(bg = VGA_COL.blue) {
-  TM.grid = Array.from({ length: TM.rows }, () => Array.from({ length: TM.cols }, () => ({ c: 32, fg: VGA_COL.white, bg })));
+  TM.grid = Array.from({
+    length: TM.rows
+  }, (() => Array.from({
+    length: TM.cols
+  }, (() => ({
+    c: 32,
+    fg: VGA_COL.white,
+    bg: bg
+  })))));
 }
+
 function tmPut(x, y, s, fg = VGA_COL.white, bg = VGA_COL.blue) {
   if (y < 0 || y >= TM.rows) return;
-  [...s].forEach((ch, i) => { const cx = x + i; if (cx >= 0 && cx < TM.cols) TM.grid[y][cx] = { c: ch.charCodeAt(0), fg, bg }; });
+  [ ...s ].forEach(((ch, i) => {
+    const cx = x + i;
+    if (cx >= 0 && cx < TM.cols) TM.grid[y][cx] = {
+      c: ch.charCodeAt(0),
+      fg: fg,
+      bg: bg
+    };
+  }));
 }
+
 const tmCenter = (y, s, fg, bg) => tmPut(Math.floor((TM.cols - s.length) / 2), y, s, fg, bg);
+
 function tmDraw() {
   const b = TM.buf;
   for (let y = 0; y < TM.rows; y++) for (let x = 0; x < TM.cols; x++) {
     let cell = TM.grid[y][x];
-    if (TM.cur && TM.curOn && TM.cur.x === x && TM.cur.y === y) cell = Object.assign({}, cell, { c: 95 });
+    if (TM.cur && TM.curOn && TM.cur.x === x && TM.cur.y === y) cell = Object.assign({}, cell, {
+      c: 95
+    });
     const g = TM.glyph[cell.c] || TM.glyph[32], f = rgba(cell.fg), bk = rgba(cell.bg);
     for (let r = 0; r < 16; r++) {
       const bits = g[r], o = (y * 16 + r) * 720 + x * 9;
-      for (let c = 0; c < 9; c++) b[o + c] = (bits >> (8 - c)) & 1 ? f : bk;
+      for (let c = 0; c < 9; c++) b[o + c] = bits >> 8 - c & 1 ? f : bk;
     }
   }
   TM.ctx.putImageData(TM.img, 0, 0);
 }
+
 let tmBlink = null;
+
 function tmCursor(x, y) {
-  TM.cur = x == null ? null : { x, y }; clearInterval(tmBlink);
-  if (TM.cur) tmBlink = setInterval(() => { TM.curOn = !TM.curOn; tmDraw(); }, 270);
+  TM.cur = x == null ? null : {
+    x: x,
+    y: y
+  };
+  clearInterval(tmBlink);
+  if (TM.cur) tmBlink = setInterval((() => {
+    TM.curOn = !TM.curOn;
+    tmDraw();
+  }), 270);
   tmDraw();
 }
+
 function drawBSOD() {
   tmClear();
-  tmCenter(7, ' Kestrel ', VGA_COL.blue, VGA_COL.gray);
-  const L = [
-    'A fatal exception 0E has occurred at 0028:C0011E36 in VXD BROADCAST(01) +',
-    '00010E36. The current application will be terminated.',
-    '',
-    '*  live.cutoffmyfeet.net is not responding.',
-    '*  Too many users are connected.',
-    '*  Press CTRL+ALT+DEL again to restart your computer. You will',
-    '   lose any unsaved information in all applications.'
-  ];
-  L.forEach((l, i) => tmPut(3, 9 + i, l));
-  tmCenter(17, 'Press any key to continue  ');
+  tmCenter(7, " Kestrel ", VGA_COL.blue, VGA_COL.gray);
+  const L = [ "A fatal exception 0E has occurred at 0028:C0011E36 in VXD BROADCAST(01) +", "00010E36. The current application will be terminated.", "", "*  live.cutoffmyfeet.net is not responding.", "*  Too many users are connected.", "*  Press CTRL+ALT+DEL again to restart your computer. You will", "   lose any unsaved information in all applications." ];
+  L.forEach(((l, i) => tmPut(3, 9 + i, l)));
+  tmCenter(17, "Press any key to continue  ");
   tmCursor(52, 17);
 }
+
 function showCrash() {
-  document.querySelectorAll('.popup').forEach(x => x.remove());
-  const c = document.getElementById('crash'); c.classList.add('on'); drawBSOD();
+  document.querySelectorAll(".popup").forEach((x => x.remove()));
+  const c = document.getElementById("crash");
+  c.classList.add("on");
+  drawBSOD();
   return c;
 }
+
 function rebootNow() {
-  try { sessionStorage.setItem('cmf_seized', '1'); } catch (e) {}
-  clearInterval(tmBlink); tmClear(VGA_COL.black); TM.cur = null; tmDraw();
-  document.getElementById('crash').style.background = '#000';
-  setTimeout(() => location.reload(), 900);
+  try {
+    sessionStorage.setItem("cmf_seized", "1");
+  } catch (e) {}
+  clearInterval(tmBlink);
+  tmClear(VGA_COL.black);
+  TM.cur = null;
+  tmDraw();
+  document.getElementById("crash").style.background = "#000";
+  setTimeout((() => location.reload()), 900);
 }
 
-/* the broadcast crash: blue screen -> glitch -> title types out -> reboot */
 function filmCrash() {
-  showCrash(); play('error');
-  setTimeout(() => {
+  showCrash();
+  play("error");
+  setTimeout((() => {
     tmCursor(null);
-    const glyphs = [176, 177, 178, 219, 220, 221, 222, 223, 254, 35, 37, 38, 64, 33, 47, 92, 60, 62, 61, 43];
-    const cols = [VGA_COL.white, VGA_COL.cyan, VGA_COL.magenta, VGA_COL.yellow, VGA_COL.ltblue];
+    const glyphs = [ 176, 177, 178, 219, 220, 221, 222, 223, 254, 35, 37, 38, 64, 33, 47, 92, 60, 62, 61, 43 ];
+    const cols = [ VGA_COL.white, VGA_COL.cyan, VGA_COL.magenta, VGA_COL.yellow, VGA_COL.ltblue ];
     let k = 0;
-    const iv = setInterval(() => {
-      const shift = Array.from({ length: TM.rows }, () => Math.random() < .25 ? (Math.random() * 8 - 4 | 0) : 0);
-      TM.grid = TM.grid.map((row, y) => {
+    const iv = setInterval((() => {
+      const shift = Array.from({
+        length: TM.rows
+      }, (() => Math.random() < .25 ? Math.random() * 8 - 4 | 0 : 0));
+      TM.grid = TM.grid.map(((row, y) => {
         const r = shift[y] ? row.slice(-shift[y]).concat(row.slice(0, -shift[y])) : row;
-        return r.map(cell => Math.random() < .03 + k * .03
-          ? { c: glyphs[Math.random() * glyphs.length | 0], fg: cols[Math.random() * cols.length | 0], bg: Math.random() < .15 ? VGA_COL.black : VGA_COL.blue }
-          : cell);
-      });
+        return r.map((cell => Math.random() < .03 + k * .03 ? {
+          c: glyphs[Math.random() * glyphs.length | 0],
+          fg: cols[Math.random() * cols.length | 0],
+          bg: Math.random() < .15 ? VGA_COL.black : VGA_COL.blue
+        } : cell));
+      }));
       tmDraw();
-      if (++k > 12) { clearInterval(iv); typeTitle(); }
-    }, 70);
-  }, 2600);
+      if (++k > 12) {
+        clearInterval(iv);
+        typeTitle();
+      }
+    }), 70);
+  }), 2600);
   function typeTitle() {
-    tmClear(); tmDraw();
-    const lines = [[9, ' CUT OFF MY FEET ', VGA_COL.blue, VGA_COL.gray], [12, 'a short film by Bradley Geiger'], [15, 'Summer 2027']];
+    tmClear();
+    tmDraw();
+    const lines = [ [ 9, " CUT OFF MY FEET ", VGA_COL.blue, VGA_COL.gray ], [ 12, "a short film by Bradley Geiger" ], [ 15, "Summer 2027" ] ];
     let li = 0, ci = 0;
     const step = () => {
       const [y, text, fg, bg] = lines[li];
       const x = Math.floor((TM.cols - text.length) / 2);
       tmPut(x, y, text.slice(0, ci + 1), fg, bg);
-      TM.cur = { x: x + ci + 1, y }; TM.curOn = true; tmDraw();
+      TM.cur = {
+        x: x + ci + 1,
+        y: y
+      };
+      TM.curOn = true;
+      tmDraw();
       ci++;
-      if (ci >= text.length) { li++; ci = 0; if (li >= lines.length) { tmCursor(TM.cur.x, TM.cur.y); setTimeout(rebootNow, 3800); return; } setTimeout(step, 260); }
-      else setTimeout(step, 45);
+      if (ci >= text.length) {
+        li++;
+        ci = 0;
+        if (li >= lines.length) {
+          tmCursor(TM.cur.x, TM.cur.y);
+          setTimeout(rebootNow, 3800);
+          return;
+        }
+        setTimeout(step, 260);
+      } else setTimeout(step, 45);
     };
     step();
   }
 }
-/* the older crash path: blue screen, any key (or 8 seconds) reboots */
+
 let crashed = false;
+
 function crashNow() {
-  if (crashed) return; crashed = true;
-  if (typeof tcTimers !== 'undefined') { tcTimers.forEach(clearTimeout); tcTimers = []; }
-  document.getElementById('titlecard').classList.remove('on');
-  const c = showCrash(); play('error');
-  const t = setTimeout(rebootNow, 8000);
-  setTimeout(() => {
-    const go = () => { clearTimeout(t); rebootNow(); };
-    addEventListener('keydown', go, { once: true }); c.addEventListener('click', go, { once: true });
-  }, 600);
+  if (crashed) return;
+  crashed = true;
+  if (typeof tcTimers !== "undefined") {
+    tcTimers.forEach(clearTimeout);
+    tcTimers = [];
+  }
+  document.getElementById("titlecard").classList.remove("on");
+  const c = showCrash();
+  play("error");
+  const t = setTimeout(rebootNow, 8e3);
+  setTimeout((() => {
+    const go = () => {
+      clearTimeout(t);
+      rebootNow();
+    };
+    addEventListener("keydown", go, {
+      once: true
+    });
+    c.addEventListener("click", go, {
+      once: true
+    });
+  }), 600);
 }
 
-/* ================= BOOT ================= */
-function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); }
+function show(id) {
+  document.querySelectorAll(".screen").forEach((s => s.classList.toggle("on", s.id === id)));
+}
+
 let skipping = false;
+
 async function bios() {
-  show('bios'); play('post', .6); play2('hdd', .45);
-  const t = document.getElementById('biostext');
-  const line = async (html, wait = 60) => { if (!skipping) await sleep(wait); t.innerHTML = t.innerHTML.replace(/<span class="cursor"><\/span>$/, '') + html + '\n<span class="cursor"></span>'; };
+  show("bios");
+  play("post", .6);
+  play2("hdd", .45);
+  const t = document.getElementById("biostext");
+  const line = async (html, wait = 60) => {
+    if (!skipping) await sleep(wait);
+    t.innerHTML = t.innerHTML.replace(/<span class="cursor"><\/span>$/, "") + html + '\n<span class="cursor"></span>';
+  };
   t.innerHTML = '<span class="cursor"></span>';
   await line('<span class="hi">Kestrel Modular BIOS v4.51PG</span>, An Energy Star Ally', 150);
-  await line('Copyright (C) 1984-2001, Kestrel Systems, Inc.', 40);
-  await line('', 40);
-  await line('Pentium-II CPU at 400MHz', 100);
-  t.innerHTML = t.innerHTML.replace(/<span class="cursor"><\/span>$/, '') + 'Memory Test :  <span id="mem">0</span>K';
-  const mem = document.getElementById('mem');
-  for (let k = 0; k <= 131072; k += 8192) { mem.textContent = k; if (!skipping) await sleep(18); }
+  await line("Copyright (C) 1984-2001, Kestrel Systems, Inc.", 40);
+  await line("", 40);
+  await line("Pentium-II CPU at 400MHz", 100);
+  t.innerHTML = t.innerHTML.replace(/<span class="cursor"><\/span>$/, "") + 'Memory Test :  <span id="mem">0</span>K';
+  const mem = document.getElementById("mem");
+  for (let k = 0; k <= 131072; k += 8192) {
+    mem.textContent = k;
+    if (!skipping) await sleep(18);
+  }
   mem.innerHTML = '131072 <span class="ok">OK</span>';
   t.innerHTML += '\n<span class="cursor"></span>';
-  await line('', 60);
-  await line('Kestrel Plug and Play BIOS Extension v1.0A', 60);
+  await line("", 60);
+  await line("Kestrel Plug and Play BIOS Extension v1.0A", 60);
   await line('  Detecting IDE Primary Master  ... <span class="hi">QUANTUM FIREBALL 6.4GB</span>', 160);
-  await line('  Detecting IDE Primary Slave   ... None', 90);
+  await line("  Detecting IDE Primary Slave   ... None", 90);
   await line('  Detecting IDE Secondary Master... <span class="hi">CD-ROM 32X</span>', 120);
-  await line('  Detecting IDE Secondary Slave ... None', 80);
-  await line('', 40);
+  await line("  Detecting IDE Secondary Slave ... None", 80);
+  await line("", 40);
   await line('Verifying DMI Pool Data ........ <span class="ok">Update Success</span>', 200);
-  await line('Starting Kestrel 98...', 150);
+  await line("Starting Kestrel 98...", 150);
   await sleep(skipping ? 50 : 300);
 }
+
 async function splash() {
-  stopSnd('hdd'); show('splash');
-  const sp = document.getElementById('splash'); sp.querySelectorAll('.cloud').forEach(c => c.remove());
+  stopSnd("hdd");
+  show("splash");
+  const sp = document.getElementById("splash");
+  sp.querySelectorAll(".cloud").forEach((c => c.remove()));
   for (let i = 0; i < 9; i++) {
-    const c = document.createElement('div'); c.className = 'cloud'; const w = 120 + Math.random() * 260;
-    Object.assign(c.style, { width: w + 'px', height: w * .45 + 'px', left: Math.random() * 100 - 10 + '%', top: Math.random() * 85 + '%' });
+    const c = document.createElement("div");
+    c.className = "cloud";
+    const w = 120 + Math.random() * 260;
+    Object.assign(c.style, {
+      width: w + "px",
+      height: w * .45 + "px",
+      left: Math.random() * 100 - 10 + "%",
+      top: Math.random() * 85 + "%"
+    });
     sp.insertBefore(c, sp.firstChild);
   }
   await sleep(skipping ? 500 : 1800);
-  show('desktop'); const d = document.getElementById('desktop');
-  d.style.visibility = 'hidden'; document.body.style.cursor = 'wait';
-  await sleep(250); d.style.visibility = 'visible'; play2('startup', .8);
-  await sleep(700); document.body.style.cursor = '';
-  openWin('w-browser');
+  show("desktop");
+  const d = document.getElementById("desktop");
+  d.style.visibility = "hidden";
+  document.body.style.cursor = "wait";
+  await sleep(250);
+  d.style.visibility = "visible";
+  play2("startup", .8);
+  await sleep(700);
+  document.body.style.cursor = "";
+  openWin("w-browser");
 }
-async function boot() { await splash(); }
 
-/* Browsers block sound until the visitor clicks or presses a key.
-   play2() remembers the last sound that was blocked and plays it on the first interaction if it's still relevant. */
+async function boot() {
+  await splash();
+}
+
 let audioOK = false, pendingSnd = null;
+
 function play2(n, vol) {
   if (audioOK) return play(n, vol);
-  pendingSnd = { n, vol, at: Date.now() };
-  try { SND[n].volume = vol; SND[n].currentTime = 0; SND[n].play().then(() => { audioOK = true; pendingSnd = null; }).catch(() => {}); } catch (e) {}
+  pendingSnd = {
+    n: n,
+    vol: vol,
+    at: Date.now()
+  };
+  try {
+    SND[n].volume = vol;
+    SND[n].currentTime = 0;
+    SND[n].play().then((() => {
+      audioOK = true;
+      pendingSnd = null;
+    })).catch((() => {}));
+  } catch (e) {}
 }
+
 function unlockAudio() {
-  if (audioOK) return; audioOK = true;
+  if (audioOK) return;
+  audioOK = true;
   if (pendingSnd && !muted) {
-    const { n, vol, at } = pendingSnd;
-    if (n === 'dialup' ? dialing : Date.now() - at < 4000) play(n, vol);
+    const {n: n, vol: vol, at: at} = pendingSnd;
+    if (n === "dialup" ? dialing : Date.now() - at < 4e3) play(n, vol);
   }
   pendingSnd = null;
 }
-addEventListener('pointerdown', unlockAudio, { once: true, capture: true });
-addEventListener('keydown', unlockAudio, { once: true, capture: true });
 
-paintIcons(); wireVol(); tick(); setInterval(tick, 10000);
-addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Delete') skipping = true; });
-document.getElementById('bios').addEventListener('click', () => skipping = true);
-document.getElementById('splash').addEventListener('click', () => skipping = true);
+addEventListener("pointerdown", unlockAudio, {
+  once: true,
+  capture: true
+});
+
+addEventListener("keydown", unlockAudio, {
+  once: true,
+  capture: true
+});
+
+paintIcons();
+
+wireVol();
+
+tick();
+
+setInterval(tick, 1e4);
+
+addEventListener("keydown", (e => {
+  if (e.key === "Escape" || e.key === "Delete") skipping = true;
+}));
+
+document.getElementById("bios").addEventListener("click", (() => skipping = true));
+
+document.getElementById("splash").addEventListener("click", (() => skipping = true));
+
 boot();
 </script>
 </body>
